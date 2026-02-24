@@ -1,0 +1,6 @@
+node_modules/
+feedback.json
+.env
+.DS_Store
+app_error.log
+app_out.log
