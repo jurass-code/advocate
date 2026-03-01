@@ -151,7 +151,11 @@ const getCurrentPage = () => {
   const currentPage = window.location.pathname.split("/").pop() || "/";
   switch (currentPage) {
     case "about":
+    case "about.html":
       return "/about";
+    case "services":
+    case "services.html":
+      return "/services";
     default:
       return "/";
   }
