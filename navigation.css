@@ -316,7 +316,7 @@
 
 @media (max-width: 480px) {
     .burger-dropdown {
-        right: 10px;
+        right: 40px;
         padding: 20px;
         width: 280px;
     }
