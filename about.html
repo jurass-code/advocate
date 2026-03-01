@@ -1,0 +1,565 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Обо мне | Адвокат Юлия Летягина</title>
+        <meta
+            name="description"
+            content="Юлия Летягина — адвокат по уголовным и семейным делам. Образование, опыт работы в следственных органах, специализация."
+        />
+        <meta
+            name="keywords"
+            content="адвокат санкт петербург обо мне, летягина юлия андреевна, адвокат с опытом следствия"
+        />
+        <meta property="og:title" content="Обо мне | Адвокат Юлия Летягина" />
+        <meta
+            property="og:description"
+            content="Адвокат с опытом работы в следственных органах. Реестровый номер 47/3057."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:url"
+            content="https://www.advocate-letyagina.ru/about"
+        />
+        <meta
+            property="og:image"
+            content="https://www.advocate-letyagina.ru/photo.jpg"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link rel="canonical" href="https://www.advocate-letyagina.ru/about" />
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="https://www.advocate-letyagina.ru/favicon.svg"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        />
+        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="navigation.css" />
+
+        <style>
+            /* Дополнительные стили для страницы "Обо мне" */
+            .about-section {
+                width: 100%;
+            }
+            .about-card {
+                background: white;
+                border-radius: 0 0 32px 32px;
+                padding: 48px 40px;
+                box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+                border: 1px solid #f0f0f0;
+            }
+            .back-link {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: #6b6b70;
+                text-decoration: none;
+                font-size: 0.95rem;
+                margin-bottom: 32px;
+                transition: color 0.2s;
+            }
+            .back-link:hover {
+                color: #0066cc;
+            }
+            .back-link i {
+                font-size: 0.9rem;
+            }
+            .about-header {
+                display: flex;
+                align-items: center;
+                gap: 24px;
+                margin-bottom: 32px;
+                flex-wrap: wrap;
+            }
+            .about-avatar {
+                width: 100px;
+                height: 100px;
+                border-radius: 50%;
+                object-fit: cover;
+                background: #e8e8ed;
+                border: 3px solid white;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            }
+            .about-title {
+                font-size: 2.4rem;
+                font-weight: 500;
+                letter-spacing: -0.02em;
+                color: #000;
+                line-height: 1.1;
+            }
+            .about-subtitle {
+                font-size: 1rem;
+                color: #6b6b70;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-top: 4px;
+            }
+            .badge-about {
+                display: inline-block;
+                background: #f3f3f5;
+                padding: 8px 16px;
+                border-radius: 40px;
+                font-size: 0.9rem;
+                color: #1d1d1f;
+                margin-top: 12px;
+                border: 1px solid #eaeaea;
+            }
+            .badge-about i {
+                color: #2a6c9e;
+                margin-right: 8px;
+            }
+            .about-text {
+                font-size: 1rem;
+                line-height: 1.7;
+                color: #2c2c2e;
+                margin: 32px 0;
+            }
+            .about-text p {
+                margin-bottom: 20px;
+                text-align: justify;
+            }
+            .about-highlight {
+                background: #f9f9fb;
+                border-left: 4px solid #2a6c9e;
+                padding: 20px 24px;
+                border-radius: 0 16px 16px 0;
+                margin: 32px 0;
+                font-style: normal;
+            }
+            .about-highlight p {
+                margin-bottom: 0;
+                font-weight: 400;
+                text-align: justify;
+            }
+            .divider-about {
+                height: 1px;
+                background: #efeff1;
+                margin: 32px 0;
+            }
+            .experience-grid {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 24px;
+                margin: 24px 0 32px;
+            }
+            .exp-card {
+                background: #f9f9fb;
+                border-radius: 20px;
+                padding: 24px;
+            }
+            .exp-card h3 {
+                font-size: 1.2rem;
+                font-weight: 500;
+                margin-bottom: 16px;
+                color: #1d1d1f;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .exp-card h3 i {
+                color: #2a6c9e;
+                width: 24px;
+            }
+            .exp-card ul {
+                list-style: none;
+            }
+            .exp-card li {
+                margin-bottom: 12px;
+                color: #3a3a3c;
+                font-size: 0.95rem;
+                display: flex;
+                gap: 10px;
+                align-items: baseline;
+            }
+            .exp-card li i {
+                color: #2a6c9e;
+                width: 18px;
+                margin-top: 3px;
+            }
+            .principles {
+                display: flex;
+                flex-wrap: wrap;
+                gap: 16px;
+                margin: 24px 0;
+            }
+            .principle-item {
+                flex: 1 1 180px;
+                background: white;
+                border: 1px solid #f0f0f0;
+                border-radius: 20px;
+                padding: 20px;
+                text-align: center;
+                transition: all 0.2s;
+            }
+            .principle-item:hover {
+                border-color: #2a6c9e;
+                box-shadow: 0 4px 12px rgba(42, 108, 158, 0.1);
+            }
+            .principle-item i {
+                font-size: 2rem;
+                color: #2a6c9e;
+                margin-bottom: 12px;
+            }
+            .principle-item h4 {
+                font-size: 1.1rem;
+                font-weight: 500;
+                margin-bottom: 8px;
+            }
+            .principle-item p {
+                font-size: 0.9rem;
+                color: #6b6b70;
+            }
+            .nav-links {
+                display: flex;
+                gap: 16px;
+                margin-top: 40px;
+                flex-wrap: wrap;
+            }
+            .nav-button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background: #f3f3f5;
+                color: #1d1d1f;
+                text-decoration: none;
+                padding: 14px 28px;
+                border-radius: 40px;
+                font-weight: 450;
+                font-size: 1rem;
+                transition: all 0.2s;
+                border: 1px solid #eaeaea;
+                flex: 1 1 auto;
+                cursor: pointer;
+            }
+            .nav-button:hover {
+                background: #e9e9ed;
+                border-color: #cdcdd1;
+                transform: translateY(-1px);
+            }
+            .nav-button.primary {
+                background: #1d1d1f;
+                color: white;
+                border: none;
+            }
+            .nav-button.primary:hover {
+                background: #000;
+            }
+            @media (max-width: 750px) {
+                .about-card {
+                    padding: 32px 24px;
+                }
+                .about-header {
+                    flex-direction: column;
+                    text-align: center;
+                    gap: 16px;
+                }
+                .experience-grid {
+                    grid-template-columns: 1fr;
+                }
+            }
+            @media (max-width: 480px) {
+                .about-card {
+                    padding: 24px 18px;
+                }
+                .about-title {
+                    font-size: 1.9rem;
+                }
+                .principles {
+                    flex-direction: column;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container about-section">
+            <header class="nav-header">
+                <a href="/" class="nav-logo">
+                    <span class="logo-icon">ЮЛ</span>
+                    <span>Адвокат СПб</span>
+                </a>
+                <nav class="nav-menu">
+                    <ul>
+                        <li>
+                            <a href="/" class="nav-link">Главная</a>
+                        </li>
+                        <li>
+                            <a href="/about" class="nav-link">Обо мне</a>
+                        </li>
+                        <!--<li>
+                            <a href="services.html" class="nav-link">Услуги</a>
+                        </li>-->
+                    </ul>
+                </nav>
+                <div class="nav-contact">
+                    <a href="tel:+79512126396" class="nav-phone"
+                        ><i class="fas fa-phone-alt"></i> +7 (951) 212-63-96</a
+                    >
+                    <button
+                        class="booking-button open-modal-btn"
+                        aria-label="Оставить заявку"
+                    >
+                        <i class="fas fa-calendar-check"></i>
+                    </button>
+                    <button
+                        class="burger-icon"
+                        id="burgerToggle"
+                        aria-label="Меню"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </header>
+            <!-- Выпадающее меню для мобильных -->
+            <div class="burger-dropdown" id="burgerDropdown">
+                <nav class="burger-nav">
+                    <ul>
+                        <li>
+                            <a href="/" class="nav-link">Главная</a>
+                        </li>
+                        <li>
+                            <a href="/about" class="nav-link">Обо мне</a>
+                        </li>
+                        <!--<li>
+                            <a href="services.html" class="nav-link">Услуги</a>
+                        </li>-->
+                    </ul>
+                </nav>
+                <div class="burger-contacts">
+                    <a href="tel:+79512126396" class="burger-phone">
+                        <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
+                    </a>
+                    <button class="booking-button open-modal-btn">
+                        <i class="fas fa-calendar-check"></i> Оставить заявку
+                    </button>
+                </div>
+            </div>
+            <div class="card about-card">
+                <div class="about-header">
+                    <img
+                        src="https://www.advocate-letyagina.ru/photo.jpg"
+                        alt="Юлия Летягина"
+                        class="about-avatar"
+                    />
+                    <div>
+                        <h1 class="about-title">Юлия Летягина</h1>
+                        <div class="about-subtitle">
+                            Адвокат по уголовным делам
+                        </div>
+                        <div class="badge-about">
+                            <i class="fas fa-scale-balanced"></i> Реестровый
+                            номер 47/3057 • Удостоверение №3414
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Основной текст -->
+                <div class="about-text">
+                    <p>
+                        Я, <strong>Летягина Юлия Андреевна</strong>, являюсь
+                        членом адвокатской палаты Ленинградской области.
+                        Реестровый номер 47/3057, удостоверение №3414 выдано
+                        Главным управлением Минюста России по Санкт-Петербургу и
+                        Ленинградской области.
+                    </p>
+
+                    <p>
+                        До приобретения статуса адвоката проходила службу в
+                        следственных органах, а также осуществляла
+                        профессиональную деятельность в сфере юридического
+                        консалтинга и правового сопровождения деятельности
+                        коммерческих организаций.
+                    </p>
+                </div>
+
+                <!-- Выделенный блок с опытом в следственных органах -->
+                <div class="about-highlight">
+                    <p>
+                        <i
+                            class="fas fa-gavel"
+                            style="color: #2a6c9e; margin-right: 8px"
+                        ></i>
+                        <strong
+                            >Федеральная государственная служба в органах
+                            предварительного следствия</strong
+                        >
+                        сформировала глубокое понимание специфики
+                        уголовно-процессуальной деятельности и механизмов
+                        принятия процессуальных решений, что используется мною в
+                        интересах доверителей при осуществлении защиты по
+                        уголовным делам. Совокупность полученного опыта
+                        позволяет мне комплексно подходить к решению правовых
+                        задач и всесторонне оценивать обстоятельства дела.
+                    </p>
+                </div>
+
+                <div class="about-text">
+                    <p>
+                        Основным направлением моей деятельности является
+                        оказание квалифицированной юридической помощи по
+                        уголовным делам на всех стадиях процесса. Понимание
+                        правоприменительной системы изнутри способствует
+                        эффективному выстраиванию правовой позиции и надежной
+                        защите законных интересов доверителей.
+                    </p>
+
+                    <p>
+                        Разрабатываю стратегию защиты, основанную на лучшем
+                        опыте и практике. Я всегда на связи с доверителями,
+                        открыто взаимодействую и предоставляю понятные
+                        объяснения юридических процессов и возможных перспектив
+                        дел.
+                    </p>
+
+                    <p>
+                        <strong>Гарантирую</strong> индивидуальный подход,
+                        адвокатскую тайну и полную конфиденциальность. Ваша
+                        проблема — моя профессиональная задача.
+                    </p>
+                </div>
+
+                <div class="divider-about"></div>
+
+                <!-- Принципы работы (гарантии) -->
+                <div>
+                    <h3
+                        style="
+                            font-size: 1.2rem;
+                            font-weight: 500;
+                            margin-bottom: 20px;
+                        "
+                    >
+                        Принципы работы
+                    </h3>
+                    <div class="principles">
+                        <div class="principle-item">
+                            <i class="fas fa-shield"></i>
+                            <h4>Адвокатская тайна</h4>
+                            <p>Полная конфиденциальность</p>
+                        </div>
+                        <div class="principle-item">
+                            <i class="fas fa-user-check"></i>
+                            <h4>Индивидуальный подход</h4>
+                            <p>Личное ведение каждого дела</p>
+                        </div>
+                        <div class="principle-item">
+                            <i class="fas fa-phone-alt"></i>
+                            <h4>Всегда на связи</h4>
+                            <p>Открытое взаимодействие</p>
+                        </div>
+                        <div class="principle-item">
+                            <i class="fas fa-chart-line"></i>
+                            <h4>Стратегия защиты</h4>
+                            <p>Основанная на опыте и практике</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="nav-links">
+                    <a href="/" class="nav-button">
+                        <i class="fas fa-home"></i> На главную
+                    </a>
+                    <button class="nav-button primary" id="openModalBtn">
+                        <i class="fas fa-calendar-check"></i> Заявка на обратную
+                        связь
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно (копия из index.html) -->
+        <div class="modal" id="feedbackModal">
+            <div class="modal-content">
+                <div class="modal-close" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </div>
+                <h2 class="modal-title">Обратная связь</h2>
+                <p class="modal-subtitle">
+                    Заполните форму, и я свяжусь с вами в ближайшее время
+                </p>
+
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label class="form-label" for="name"
+                            >Ваше имя
+                            <span style="color: #d93030">*</span></label
+                        >
+                        <input
+                            type="text"
+                            class="form-input"
+                            id="name"
+                            name="name"
+                            placeholder="Например: Иван Петров"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone"
+                            >Номер телефона
+                            <span style="color: #d93030">*</span></label
+                        >
+                        <input
+                            type="tel"
+                            class="form-input"
+                            id="phone"
+                            name="phone"
+                            placeholder="+7 (999) 123-45-67"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="message"
+                            >Описание вопроса</label
+                        >
+                        <textarea
+                            class="form-textarea"
+                            id="message"
+                            name="message"
+                            placeholder="Опишите кратко вашу ситуацию или вопрос..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        <i class="fas fa-paper-plane"></i> Отправить заявку
+                    </button>
+                </form>
+
+                <p
+                    style="
+                        font-size: 0.75rem;
+                        color: #9e9ea6;
+                        margin-top: 16px;
+                        text-align: center;
+                    "
+                >
+                    Нажимая "Отправить", вы соглашаетесь на обработку
+                    персональных данных
+                </p>
+            </div>
+        </div>
+
+        <!-- Попап-уведомление -->
+        <div class="toast" id="successToast">
+            <i class="fas fa-check-circle"></i>
+            <div class="toast-content">
+                <div class="toast-title">Заявка отправлена!</div>
+                <div class="toast-message">
+                    Спасибо! Я свяжусь с вами в ближайшее время.
+                </div>
+            </div>
+            <div class="toast-close" id="closeToastBtn">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+
+        <script src="main.js"></script>
+    </body>
+</html>

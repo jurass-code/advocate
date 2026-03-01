@@ -1,0 +1,329 @@
+/* Хедер навигации – сетка 3 колонки */
+.nav-header {
+    background: white;
+    border-radius: 32px 32px 0 0;
+    padding: 16px 24px;
+    margin-bottom: 0;
+    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+    border: 1px solid #f0f0f0;
+    border-bottom: none;
+
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* три колонки: лого, меню, контакты */
+    align-items: center;
+    gap: 16px 24px;
+    transition: all 0.2s ease;
+}
+
+.nav-logo {
+    font-size: 1.4rem;
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    color: #000;
+    line-height: 1.2;
+    text-decoration: none;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: start; /* прижимаем логотип к левому краю */
+}
+
+/* Иконка логотипа */
+.nav-logo .logo-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 40px;
+    height: 40px;
+    background: #1d1d1f;
+    color: white;
+    border-radius: 12px;
+    font-weight: 600;
+    font-size: 1.2rem;
+}
+
+/* Меню навигации */
+.nav-menu {
+    justify-self: center; /* центрируем блок меню внутри своей ячейки */
+    width: 100%; /* чтобы дочерний список мог растянуться */
+}
+
+.nav-menu ul {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    justify-content: center; /* центрируем пункты при переносе */
+}
+
+.nav-menu a {
+    color: #3a3a3c;
+    text-decoration: none;
+    font-weight: 450;
+    font-size: 1rem;
+    transition: color 0.2s;
+    padding: 6px 0;
+    border-bottom: 2px solid transparent;
+}
+
+.nav-menu a:hover {
+    color: #0066cc;
+    border-bottom-color: #0066cc;
+}
+
+.nav-menu a.active {
+    color: #0066cc;
+    border-bottom-color: #0066cc;
+    font-weight: 500;
+}
+
+/* Блок контактов */
+.nav-contact {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    justify-self: end; /* прижимаем к правому краю */
+}
+
+.nav-phone {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    color: #1d1d1f;
+    text-decoration: none;
+    padding: 10px 20px;
+    border-radius: 40px;
+    font-weight: 450;
+    font-size: 0.95rem;
+    transition: all 0.2s;
+    white-space: nowrap;
+}
+
+.nav-phone i {
+    font-size: 1rem;
+    color: #2a6c9e;
+}
+
+.nav-phone:hover {
+    background: #e9e9ed;
+    border-color: #cdcdd1;
+    transform: translateY(-1px);
+}
+
+/* Мини‑кнопка обратной связи в хедере */
+.nav-contact .booking-button {
+    width: 44px;
+    height: 44px;
+    cursor: pointer;
+    min-width: unset;
+}
+
+/* Адаптивность: на узких экранах перестраиваем в колонку */
+@media (max-width: 800px) {
+    .nav-header {
+        grid-template-columns: auto auto; /* одна колонка */
+        justify-items: center; /* все ячейки по центру */
+        text-align: center;
+        padding: 20px;
+        justify-content: space-between;
+    }
+
+    .nav-logo {
+        justify-self: center; /* центрируем лого */
+    }
+
+    .nav-menu {
+        justify-self: center;
+        width: auto;
+    }
+
+    .nav-contact {
+        justify-self: center;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .nav-phone {
+        white-space: normal;
+        text-align: center;
+    }
+}
+
+@media (max-width: 480px) {
+    .nav-header {
+        position: relative; /* добавить эту строку */
+        background: white;
+        border-radius: 24px 24px 0 0;
+        padding: 16px;
+    }
+
+    .nav-menu ul {
+        gap: 12px;
+    }
+
+    .nav-menu a {
+        font-size: 0.9rem;
+    }
+}
+
+/* Бургер-иконка */
+.burger-icon {
+    display: none;
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 21px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.burger-icon span {
+    width: 100%;
+    height: 3px;
+    background: #1d1d1f;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+}
+
+/* Анимация бургера в крестик */
+.burger-icon.open span:nth-child(1) {
+    transform: translateY(9px) rotate(45deg);
+}
+.burger-icon.open span:nth-child(2) {
+    opacity: 0;
+}
+.burger-icon.open span:nth-child(3) {
+    transform: translateY(-9px) rotate(-45deg);
+}
+
+/* Выпадающее меню (справа) */
+.burger-dropdown {
+    position: absolute;
+    right: 20px;
+    width: 300px;
+    max-width: calc(100vw - 40px); /* чтобы не прилипало к краям */
+    background: white;
+    border-radius: 24px;
+    padding: 24px;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    border: 1px solid #f0f0f0;
+    z-index: 1000;
+
+    /* По умолчанию скрыто */
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(20px);
+    transition:
+        opacity 0.3s ease,
+        transform 0.3s ease,
+        visibility 0.3s;
+}
+
+/* Показываем меню */
+.burger-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Навигация внутри бургера */
+.burger-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 20px 0;
+}
+
+.burger-nav li {
+    margin-bottom: 16px;
+}
+
+.burger-nav a {
+    display: block;
+    font-size: 1.1rem;
+    font-weight: 500;
+    color: #1d1d1f;
+    text-decoration: none;
+    padding: 8px 0;
+    border-bottom: 1px solid #f0f0f0;
+    transition: color 0.2s;
+}
+
+.burger-nav a:hover {
+    color: #0066cc;
+}
+
+.burger-nav a.active {
+    color: #0066cc;
+    border-bottom-color: #0066cc;
+}
+
+/* Контакты в бургере */
+.burger-contacts {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+.burger-phone {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    background: #f3f3f5;
+    color: #1d1d1f;
+    text-decoration: none;
+    padding: 14px 20px;
+    border-radius: 40px;
+    font-weight: 450;
+    border: 1px solid #eaeaea;
+    transition: all 0.2s;
+}
+
+.burger-phone:hover {
+    background: #e9e9ed;
+    border-color: #cdcdd1;
+}
+
+.burger-phone i {
+    color: #2a6c9e;
+}
+
+.burger-contacts .booking-button {
+    width: 100%;
+    margin: 0;
+    padding: 14px 20px;
+}
+
+/* Медиа-запросы для мобильных */
+@media (max-width: 800px) {
+    /* Скрываем основное меню */
+    .nav-menu {
+        display: none;
+    }
+    /* Показываем бургер */
+    .burger-icon {
+        display: flex;
+    }
+
+    .nav-contact .nav-phone,
+    .nav-contact .open-modal-btn {
+        display: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .burger-dropdown {
+        right: 10px;
+        padding: 20px;
+        width: 280px;
+    }
+
+    .burger-nav a {
+        font-size: 1rem;
+        padding: 6px 0;
+    }
+}

@@ -114,523 +114,75 @@
                 }
             }
         </script>
-        <style>
-            * {
-                margin: 0;
-                padding: 0;
-                box-sizing: border-box;
-            }
-            body {
-                background: #fafafa;
-                font-family:
-                    "Inter",
-                    -apple-system,
-                    BlinkMacSystemFont,
-                    "Segoe UI",
-                    Roboto,
-                    sans-serif;
-                min-height: 100vh;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                padding: 20px;
-                line-height: 1.5;
-                color: #1d1d1f;
-                position: relative;
-            }
-            .container {
-                max-width: 1000px;
-                width: 100%;
-            }
-            .card {
-                background: white;
-                border-radius: 32px;
-                padding: 48px 40px;
-                box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-                border: 1px solid #f0f0f0;
-                transition: all 0.2s ease;
-            }
-            .card-grid {
-                display: grid;
-                grid-template-columns: 280px 1fr;
-                gap: 48px;
-                align-items: start;
-            }
-            .photo-col {
-                text-align: center;
-            }
-            .photo-wrapper {
-                position: relative;
-                margin-bottom: 16px;
-            }
-            .avatar {
-                width: 100%;
-                max-width: 240px;
-                aspect-ratio: 1/1;
-                object-fit: cover;
-                border-radius: 24px;
-                background: #e8e8ed;
-                display: block;
-                margin: 0 auto;
-                filter: grayscale(20%);
-                transition: filter 0.3s;
-            }
-            .avatar:hover {
-                filter: grayscale(0%);
-            }
-            .badge {
-                font-size: 13px;
-                letter-spacing: 0.3px;
-                color: #6b6b70;
-                margin-top: 12px;
-                font-weight: 400;
-            }
-            .badge i {
-                margin-right: 6px;
-                color: #8e8e98;
-            }
-            .info-col {
-                display: flex;
-                flex-direction: column;
-                gap: 24px;
-            }
-            .name {
-                font-size: 2.4rem;
-                font-weight: 500;
-                letter-spacing: -0.02em;
-                color: #000;
-                line-height: 1.1;
-                margin-bottom: 4px;
-            }
-            .profession {
-                font-size: 1rem;
-                font-weight: 400;
-                color: #6b6b70;
-                text-transform: uppercase;
-                letter-spacing: 1px;
-                margin-top: 4px;
-            }
-            .divider {
-                height: 2px;
-                background: #d4d4d4;
-                margin: 16px 0 8px;
-            }
-            .contacts-minimal {
-                display: flex;
-                flex-direction: column;
-                gap: 16px;
-                margin: 8px 0 16px;
-            }
-            .contact-row {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                font-size: 1rem;
-                color: #2c2c2e;
-                border-bottom: 1px solid #f0f0f0;
-                padding-bottom: 12px;
-            }
-            .contact-row:last-child {
-                border-bottom: none;
-            }
-            .contact-row i {
-                width: 20px;
-                color: #8e8e98;
-                font-size: 1rem;
-                text-align: center;
-            }
-            .contact-row a {
-                color: #1d1d1f;
-                text-decoration: none;
-                font-weight: 400;
-                transition: color 0.2s;
-            }
-            .contact-row a:hover {
-                color: #0066cc;
-            }
-            .contact-row span {
-                color: #3a3a3c;
-            }
-            .address-minimal {
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                background: #f9f9fb;
-                padding: 14px 18px;
-                border-radius: 16px;
-                font-size: 0.95rem;
-                color: #3a3a3c;
-                margin: 8px 0 12px;
-                transition: all 0.2s;
-                border: 1px solid transparent;
-                text-decoration: none;
-                cursor: pointer;
-            }
-            .address-minimal:hover {
-                background: #f0f0f5;
-                border-color: #e0e0e5;
-            }
-            .address-minimal i {
-                color: #8e8e98;
-                width: 20px;
-                transition: color 0.2s;
-            }
-            .address-minimal:hover i {
-                color: #2a6c9e;
-            }
-            .address-minimal span {
-                color: #3a3a3c;
-                text-decoration: none;
-            }
-            .actions {
-                display: flex;
-                gap: 12px;
-                margin-top: 8px;
-                flex-wrap: wrap;
-            }
-            .tg-link {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 10px;
-                background: #f3f3f5;
-                color: #1d1d1f;
-                text-decoration: none;
-                padding: 14px 24px;
-                border-radius: 40px;
-                font-weight: 450;
-                font-size: 1rem;
-                transition: all 0.2s;
-                border: 1px solid #eaeaea;
-                flex: 1 1 auto;
-                min-width: 160px;
-            }
-            .tg-link i {
-                font-size: 1.2rem;
-                color: #2a6c9e;
-            }
-            .tg-link:hover {
-                background: #e9e9ed;
-                border-color: #cdcdd1;
-                transform: translateY(-1px);
-            }
-            .booking-button {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 10px;
-                background: #1d1d1f;
-                color: white;
-                text-decoration: none;
-                padding: 14px 28px;
-                border-radius: 40px;
-                font-weight: 500;
-                font-size: 1rem;
-                transition: all 0.2s;
-                border: none;
-                flex: 1 1 auto;
-                min-width: 160px;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
-            }
-            .booking-button i {
-                font-size: 1.1rem;
-                color: #f0f0f0;
-            }
-            .booking-button:hover {
-                background: #000;
-                transform: translateY(-2px);
-                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            }
-            .booking-button:active {
-                transform: translateY(0);
-            }
-            /* Стили для кнопки обратной связи */
-            .feedback-button {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 10px;
-                background: #f3f3f5;
-                color: #1d1d1f;
-                text-decoration: none;
-                padding: 14px 24px;
-                border-radius: 40px;
-                font-weight: 450;
-                font-size: 1rem;
-                transition: all 0.2s;
-                border: 1px solid #eaeaea;
-                width: 100%;
-                margin-top: 8px;
-                box-sizing: border-box;
-                cursor: pointer;
-            }
-            .feedback-button i {
-                font-size: 1.1rem;
-                color: #2a6c9e;
-            }
-            .feedback-button:hover {
-                background: #e9e9ed;
-                border-color: #cdcdd1;
-                transform: translateY(-1px);
-            }
-            /* Стили для модального окна */
-            .modal {
-                display: none;
-                position: fixed;
-                z-index: 1000;
-                left: 0;
-                top: 0;
-                width: 100%;
-                height: 100%;
-                background-color: rgba(0, 0, 0, 0.5);
-                backdrop-filter: blur(5px);
-                align-items: center;
-                justify-content: center;
-                opacity: 0;
-                transition: opacity 0.3s ease;
-            }
-            .modal.show {
-                display: flex;
-                opacity: 1;
-            }
-            .modal-content {
-                background: white;
-                border-radius: 32px;
-                padding: 40px;
-                max-width: 500px;
-                width: 90%;
-                position: relative;
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-                transform: scale(0.9);
-                transition: transform 0.3s ease;
-                border: 1px solid #f0f0f0;
-            }
-            .modal.show .modal-content {
-                transform: scale(1);
-            }
-            .modal-close {
-                position: absolute;
-                right: 24px;
-                top: 24px;
-                font-size: 24px;
-                cursor: pointer;
-                color: #8e8e98;
-                transition: color 0.2s;
-                width: 32px;
-                height: 32px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 50%;
-                background: #f3f3f5;
-            }
-            .modal-close:hover {
-                color: #1d1d1f;
-                background: #e9e9ed;
-            }
-            .modal-title {
-                font-size: 1.8rem;
-                font-weight: 500;
-                letter-spacing: -0.02em;
-                color: #000;
-                margin-bottom: 8px;
-            }
-            .modal-subtitle {
-                color: #6b6b70;
-                font-size: 0.95rem;
-                margin-bottom: 28px;
-            }
-            .form-group {
-                margin-bottom: 20px;
-            }
-            .form-label {
-                display: block;
-                font-size: 0.9rem;
-                font-weight: 500;
-                color: #3a3a3c;
-                margin-bottom: 6px;
-            }
-            .form-input,
-            .form-textarea {
-                width: 100%;
-                padding: 14px 18px;
-                border: 1px solid #eaeaea;
-                border-radius: 16px;
-                font-size: 1rem;
-                font-family: inherit;
-                transition: all 0.2s;
-                background: #f9f9fb;
-            }
-            .form-input:focus,
-            .form-textarea:focus {
-                outline: none;
-                border-color: #2a6c9e;
-                background: white;
-                box-shadow: 0 0 0 3px rgba(42, 108, 158, 0.1);
-            }
-            .form-textarea {
-                resize: vertical;
-                min-height: 100px;
-            }
-            .submit-button {
-                display: inline-flex;
-                align-items: center;
-                justify-content: center;
-                gap: 10px;
-                background: #1d1d1f;
-                color: white;
-                border: none;
-                padding: 16px 28px;
-                border-radius: 40px;
-                font-weight: 500;
-                font-size: 1rem;
-                width: 100%;
-                cursor: pointer;
-                transition: all 0.2s;
-                margin-top: 12px;
-            }
-            .submit-button:hover {
-                background: #000;
-                transform: translateY(-2px);
-                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-            }
-            .submit-button:active {
-                transform: translateY(0);
-            }
-            .submit-button i {
-                font-size: 1.1rem;
-            }
-            /* Стили для попап-уведомления */
-            .toast {
-                position: fixed;
-                bottom: 30px;
-                right: 30px;
-                background: #1d1d1f;
-                color: white;
-                padding: 16px 24px;
-                border-radius: 60px;
-                box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
-                display: flex;
-                align-items: center;
-                gap: 12px;
-                transform: translateY(100px);
-                opacity: 0;
-                transition: all 0.3s ease;
-                z-index: 2000;
-                max-width: 400px;
-                border: 1px solid #3a3a3c;
-            }
-            .toast.show {
-                transform: translateY(0);
-                opacity: 1;
-            }
-            .toast i {
-                font-size: 1.3rem;
-                color: #4caf50;
-            }
-            .toast-content {
-                flex: 1;
-            }
-            .toast-title {
-                font-weight: 600;
-                font-size: 1rem;
-                margin-bottom: 4px;
-            }
-            .toast-message {
-                font-size: 0.9rem;
-                color: #b0b0b0;
-            }
-            .toast-close {
-                color: #8e8e98;
-                cursor: pointer;
-                font-size: 1.1rem;
-                transition: color 0.2s;
-                width: 28px;
-                height: 28px;
-                display: flex;
-                align-items: center;
-                justify-content: center;
-                border-radius: 50%;
-                background: #2c2c2e;
-            }
-            .toast-close:hover {
-                color: white;
-                background: #3a3a3c;
-            }
-            .license {
-                margin-top: 24px;
-                font-size: 0.8rem;
-                color: #9e9ea6;
-                border-top: 1px solid #efeff1;
-                padding-top: 20px;
-                display: flex;
-                justify-content: flex-start;
-                flex-wrap: wrap;
-                gap: 20px;
-            }
-            @media (max-width: 750px) {
-                .card-grid {
-                    grid-template-columns: 1fr;
-                    gap: 24px;
-                }
-                .photo-col {
-                    max-width: 260px;
-                    margin: 0 auto;
-                }
-                .card {
-                    padding: 32px 24px;
-                }
-                .name {
-                    font-size: 2.2rem;
-                }
-                .modal-content {
-                    padding: 32px 24px;
-                }
-                .toast {
-                    bottom: 20px;
-                    right: 20px;
-                    left: 20px;
-                    max-width: none;
-                }
-            }
-            @media (max-width: 600px) {
-                .actions {
-                    flex-direction: column;
-                }
-                .tg-link,
-                .booking-button,
-                .feedback-button {
-                    width: 100%;
-                }
-                .modal-title {
-                    font-size: 1.5rem;
-                }
-            }
-            @media (max-width: 480px) {
-                .card {
-                    padding: 24px 18px;
-                    border-radius: 24px;
-                }
-                .name {
-                    font-size: 1.9rem;
-                }
-                .license {
-                    flex-direction: column;
-                    gap: 10px;
-                }
-                .modal-content {
-                    padding: 24px 18px;
-                    border-radius: 24px;
-                }
-            }
-            .text-small {
-                font-size: 0.85rem;
-                color: #7c7c82;
-            }
-        </style>
+        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="navigation.css" />
     </head>
     <body>
         <div class="container">
+            <header class="nav-header">
+                <a href="/" class="nav-logo">
+                    <span class="logo-icon">ЮЛ</span>
+                    <span>Адвокат СПб</span>
+                </a>
+                <nav class="nav-menu">
+                    <ul>
+                        <li>
+                            <a href="/" class="nav-link">Главная</a>
+                        </li>
+                        <li>
+                            <a href="/about" class="nav-link">Обо мне</a>
+                        </li>
+                        <!--<li>
+                            <a href="services.html" class="nav-link">Услуги</a>
+                        </li>-->
+                    </ul>
+                </nav>
+                <div class="nav-contact">
+                    <a href="tel:+79512126396" class="nav-phone"
+                        ><i class="fas fa-phone-alt"></i> +7 (951) 212-63-96</a
+                    >
+                    <button
+                        class="booking-button open-modal-btn"
+                        aria-label="Оставить заявку"
+                    >
+                        <i class="fas fa-calendar-check"></i>
+                    </button>
+                    <button
+                        class="burger-icon"
+                        id="burgerToggle"
+                        aria-label="Меню"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </header>
+            <!-- Выпадающее меню для мобильных -->
+            <div class="burger-dropdown" id="burgerDropdown">
+                <nav class="burger-nav">
+                    <ul>
+                        <li>
+                            <a href="/" class="nav-link">Главная</a>
+                        </li>
+                        <li>
+                            <a href="/about" class="nav-link">Обо мне</a>
+                        </li>
+                        <!--<li>
+                            <a href="services.html" class="nav-link">Услуги</a>
+                        </li>-->
+                    </ul>
+                </nav>
+                <div class="burger-contacts">
+                    <a href="tel:+79512126396" class="burger-phone">
+                        <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
+                    </a>
+                    <button class="booking-button open-modal-btn">
+                        <i class="fas fa-calendar-check"></i> Оставить заявку
+                    </button>
+                </div>
+            </div>
+
             <div class="card">
                 <div class="card-grid">
                     <div class="photo-col">
@@ -692,15 +244,18 @@
                                 href="https://t.me/Julia_Letyagina"
                                 target="_blank"
                                 rel="noopener noreferrer"
-                                class="booking-button"
-                                ><i class="fas fa-calendar-check"></i>
-                                Записаться на консультацию
+                                class="tg-link"
+                                ><i class="fa-solid fa-message"></i>
+                                Написать мне
                             </a>
                         </div>
                         <!-- Кнопка открытия модального окна -->
-                        <button class="feedback-button" id="openModalBtn">
-                            <i class="fas fa-edit"></i> Оставить заявку на
-                            обратную связь
+                        <button
+                            class="booking-button open-modal-btn"
+                            id="openModalBtn"
+                        >
+                            <i class="fas fa-calendar-check"></i> Оставить
+                            заявку на обратную связь
                         </button>
                         <div
                             class="license"
@@ -828,149 +383,6 @@
                 <i class="fas fa-times"></i>
             </div>
         </div>
-
-        <script>
-            // Конфигурация
-            const API_URL = "https://api.advocate-letyagina.ru/api/feedback"; // Замените на реальный URL сервера
-
-            // Получаем элементы модального окна и кнопки
-            const modal = document.getElementById("feedbackModal");
-            const openBtn = document.getElementById("openModalBtn");
-            const closeBtn = document.getElementById("closeModalBtn");
-            const form = document.getElementById("feedbackForm");
-
-            // Элементы для попапа
-            const toast = document.getElementById("successToast");
-            const closeToastBtn = document.getElementById("closeToastBtn");
-
-            // Функция открытия модального окна
-            function openModal() {
-                modal.classList.add("show");
-                document.body.style.overflow = "hidden";
-            }
-
-            // Функция закрытия модального окна
-            function closeModal() {
-                modal.classList.remove("show");
-                document.body.style.overflow = "";
-            }
-
-            // Функция показа попапа
-            function showToast() {
-                toast.classList.add("show");
-
-                setTimeout(function () {
-                    toast.classList.remove("show");
-                }, 5000);
-            }
-
-            // Функция показа ошибки (новое)
-            function showErrorToast(message) {
-                // Можно добавить отдельный попап для ошибок
-                alert("Ошибка: " + message);
-            }
-
-            // Функция скрытия попапа
-            function hideToast() {
-                toast.classList.remove("show");
-            }
-
-            // Функция отправки данных на сервер
-            async function sendFeedbackToServer(formData) {
-                try {
-                    const response = await fetch(API_URL, {
-                        method: "POST",
-                        headers: {
-                            "Content-Type": "application/json",
-                        },
-                        body: JSON.stringify(formData),
-                    });
-
-                    const data = await response.json();
-
-                    if (!response.ok) {
-                        throw new Error(data.message || "Ошибка при отправке");
-                    }
-
-                    return { success: true, data };
-                } catch (error) {
-                    console.error("Ошибка отправки:", error);
-                    return { success: false, error: error.message };
-                }
-            }
-
-            // Открытие по клику на кнопку
-            openBtn.addEventListener("click", openModal);
-
-            // Закрытие по клику на крестик
-            closeBtn.addEventListener("click", closeModal);
-
-            // Закрытие по клику вне модального окна
-            modal.addEventListener("click", function (event) {
-                if (event.target === modal) {
-                    closeModal();
-                }
-            });
-
-            // Закрытие по нажатию клавиши Escape
-            document.addEventListener("keydown", function (event) {
-                if (
-                    event.key === "Escape" &&
-                    modal.classList.contains("show")
-                ) {
-                    closeModal();
-                }
-            });
-
-            // Закрытие попапа по клику на крестик
-            closeToastBtn.addEventListener("click", hideToast);
-
-            // Обработка отправки формы
-            form.addEventListener("submit", async function (event) {
-                event.preventDefault();
-
-                // Блокируем кнопку отправки, чтобы не было двойной отправки
-                const submitButton = form.querySelector(
-                    'button[type="submit"]',
-                );
-                const originalText = submitButton.innerHTML;
-                submitButton.innerHTML =
-                    '<i class="fas fa-spinner fa-spin"></i> Отправка...';
-                submitButton.disabled = true;
-
-                // Получаем значения полей
-                const formData = {
-                    name: document.getElementById("name").value,
-                    phone: document.getElementById("phone").value,
-                    message: document.getElementById("message").value,
-                };
-
-                // Отправляем на сервер
-                const result = await sendFeedbackToServer(formData);
-
-                // Возвращаем кнопку в исходное состояние
-                submitButton.innerHTML = originalText;
-                submitButton.disabled = false;
-
-                if (result.success) {
-                    // Очищаем форму
-                    form.reset();
-
-                    // Закрываем модальное окно
-                    closeModal();
-
-                    // Показываем попап об успешной отправке
-                    showToast();
-
-                    console.log("Заявка успешно отправлена:", result.data);
-                } else {
-                    // Показываем ошибку
-                    showErrorToast(
-                        result.error ||
-                            "Не удалось отправить заявку. Попробуйте позже.",
-                    );
-                }
-            });
-        </script>
+        <script src="main.js"></script>
     </body>
 </html>
