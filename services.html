@@ -1,0 +1,1087 @@
+<!doctype html>
+<html lang="ru">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Услуги | Адвокат Юлия Летягина</title>
+        <meta
+            name="description"
+            content="Юридическая помощь по уголовным делам в Санкт-Петербурге. Защита на всех стадиях: консультация, следствие, суд."
+        />
+        <meta
+            name="keywords"
+            content="адвокат по уголовным делам услуги, защита на следствии, адвокат в суде спб"
+        />
+        <meta property="og:title" content="Услуги | Адвокат Юлия Летягина" />
+        <meta
+            property="og:description"
+            content="Защита по уголовным делам на всех стадиях процесса. Очно и онлайн."
+        />
+        <meta property="og:type" content="website" />
+        <meta
+            property="og:url"
+            content="https://www.advocate-letyagina.ru/services"
+        />
+        <meta
+            property="og:image"
+            content="https://www.advocate-letyagina.ru/photo.jpg"
+        />
+        <meta name="twitter:card" content="summary_large_image" />
+        <link
+            rel="canonical"
+            href="https://www.advocate-letyagina.ru/services"
+        />
+        <link
+            rel="icon"
+            type="image/svg+xml"
+            href="https://www.advocate-letyagina.ru/favicon.svg"
+        />
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+        />
+        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="navigation.css" />
+
+        <style>
+            /* Дополнительные стили для страницы "Услуги" */
+            .services-section {
+                width: 100%;
+            }
+            .services-card {
+                background: white;
+                border-radius: 0 0 32px 32px;
+                padding: 48px 40px;
+                box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
+                border: 1px solid #f0f0f0;
+            }
+            .services-header {
+                margin-bottom: 24px;
+            }
+            .services-title {
+                font-size: 2.4rem;
+                font-weight: 500;
+                letter-spacing: -0.02em;
+                color: #000;
+                line-height: 1.1;
+                margin-bottom: 8px;
+            }
+            .services-subtitle {
+                font-size: 1rem;
+                color: #6b6b70;
+                text-transform: uppercase;
+                letter-spacing: 1px;
+                margin-top: 4px;
+            }
+            .badge-services {
+                display: inline-block;
+                border-radius: 40px;
+                font-size: 0.9rem;
+                color: #1d1d1f;
+                margin-top: 16px;
+            }
+            .badge-services i {
+                color: #2a6c9e;
+                margin-right: 8px;
+            }
+
+            /* Компактное оглавление в виде списка */
+            .table-of-contents {
+                border-radius: 24px;
+                padding: 24px 28px;
+                margin-bottom: 48px;
+                border: 1px solid #eaeaea;
+            }
+            .toc-title {
+                font-size: 1.2rem;
+                font-weight: 500;
+                margin-bottom: 16px;
+                color: #1d1d1f;
+                display: flex;
+                align-items: center;
+                gap: 10px;
+            }
+            .toc-title i {
+                color: #2a6c9e;
+                font-size: 1.3rem;
+            }
+            .toc-list {
+                display: flex;
+                flex-wrap: wrap;
+                flex-direction: column;
+                gap: 4px;
+                list-style: none;
+                padding: 0;
+                margin: 0;
+            }
+            .toc-list li {
+                margin: 0;
+            }
+            .toc-list a {
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+                color: #3a3a3c;
+                text-decoration: none;
+                font-size: 1rem;
+                padding: 4px 0;
+                border-bottom: 2px solid transparent;
+                transition: all 0.2s;
+                font-weight: 450;
+            }
+            .toc-list a:hover {
+                color: #0066cc;
+                border-bottom-color: #0066cc;
+            }
+            .toc-list a i {
+                color: #2a6c9e;
+                font-size: 0.9rem;
+                opacity: 0.7;
+            }
+            .toc-list a:hover i {
+                opacity: 1;
+            }
+
+            /* Стили для категорий услуг */
+            .service-category {
+                margin-bottom: 48px;
+                scroll-margin-top: 30px;
+            }
+            .service-category:last-child {
+                margin-bottom: 0;
+            }
+            .category-title {
+                font-size: 1.6rem;
+                font-weight: 500;
+                letter-spacing: -0.01em;
+                color: #1d1d1f;
+                margin-bottom: 24px;
+                padding-bottom: 8px;
+                border-bottom: 2px solid #efeff1;
+            }
+            .category-description {
+                color: #3a3a3c;
+                font-size: 1rem;
+                margin-bottom: 24px;
+                padding-left: 8px;
+                font-style: italic;
+            }
+            .service-grid {
+                display: grid;
+                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+                gap: 20px;
+            }
+            .service-item {
+                border-radius: 20px;
+                padding: 24px;
+                transition: all 0.2s;
+                border: 1px solid #f0f0f0;
+                display: flex;
+                align-items: flex-start;
+                gap: 16px;
+            }
+            .service-item:hover {
+                background: #ffffff;
+                border-color: #cdcdd1;
+                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                transform: translateY(-2px);
+            }
+            .service-icon {
+                flex-shrink: 0;
+                width: 44px;
+                height: 44px;
+                background: #e8e8ed;
+                border-radius: 14px;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                color: #2a6c9e;
+                font-size: 1.3rem;
+                transition: all 0.2s;
+            }
+            .service-item:hover .service-icon {
+                background: #2a6c9e;
+                color: white;
+            }
+            .service-content {
+                flex: 1;
+            }
+            .service-name {
+                font-weight: 600;
+                font-size: 1.1rem;
+                margin-bottom: 10px;
+                color: #1d1d1f;
+                line-height: 1.3;
+            }
+            .service-desc {
+                font-size: 0.95rem;
+                color: #3a3a3c;
+                line-height: 1.6;
+            }
+
+            /* Блок CTA (призыв к действию) */
+            .cta-block {
+                background: linear-gradient(145deg, #f9f9fb 0%, #ffffff 100%);
+                border-radius: 28px;
+                padding: 36px 32px;
+                margin-top: 48px;
+                border: 1px solid #eaeaea;
+                display: flex;
+                align-items: center;
+                justify-content: space-between;
+                flex-wrap: wrap;
+                gap: 24px;
+            }
+            .cta-text h3 {
+                font-size: 1.6rem;
+                font-weight: 500;
+                margin-bottom: 8px;
+                color: #1d1d1f;
+            }
+            .cta-text p {
+                color: #6b6b70;
+                font-size: 1rem;
+            }
+            .cta-buttons {
+                display: flex;
+                gap: 16px;
+                flex-wrap: wrap;
+            }
+            .cta-button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background: #1d1d1f;
+                color: white;
+                text-decoration: none;
+                padding: 16px 32px;
+                border-radius: 40px;
+                font-weight: 500;
+                font-size: 1rem;
+                transition: all 0.2s;
+                border: none;
+                min-width: 200px;
+            }
+            .cta-button:hover {
+                background: #000;
+                transform: translateY(-2px);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+            }
+            .cta-button.secondary {
+                background: white;
+                color: #1d1d1f;
+                border: 1px solid #eaeaea;
+            }
+            .cta-button.secondary:hover {
+                background: #f3f3f5;
+                border-color: #cdcdd1;
+            }
+            .nav-links {
+                display: flex;
+                gap: 16px;
+                margin-top: 40px;
+                flex-wrap: wrap;
+            }
+            .nav-button {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                gap: 10px;
+                background: #f3f3f5;
+                color: #1d1d1f;
+                text-decoration: none;
+                padding: 14px 28px;
+                border-radius: 40px;
+                font-weight: 450;
+                font-size: 1rem;
+                transition: all 0.2s;
+                border: 1px solid #eaeaea;
+                flex: 1 1 auto;
+                cursor: pointer;
+            }
+            .nav-button:hover {
+                background: #e9e9ed;
+                border-color: #cdcdd1;
+                transform: translateY(-1px);
+            }
+            .nav-button.primary {
+                background: #1d1d1f;
+                color: white;
+                border: none;
+            }
+            .nav-button.primary:hover {
+                background: #000;
+            }
+
+            @media (max-width: 750px) {
+                .services-card {
+                    padding: 32px 24px;
+                }
+                .services-title {
+                    font-size: 2.2rem;
+                }
+                .service-grid {
+                    grid-template-columns: 1fr;
+                }
+                .cta-block {
+                    flex-direction: column;
+                    text-align: center;
+                    padding: 28px 20px;
+                }
+                .cta-buttons {
+                    justify-content: center;
+                }
+            }
+            @media (max-width: 480px) {
+                .services-card {
+                    padding: 24px 18px;
+                }
+                .services-title {
+                    font-size: 1.9rem;
+                }
+                .category-title {
+                    font-size: 1.4rem;
+                }
+                .service-item {
+                    padding: 20px;
+                    flex-direction: column;
+                    align-items: flex-start;
+                }
+                .service-icon {
+                    margin-bottom: 4px;
+                }
+                .cta-button {
+                    width: 100%;
+                }
+                .table-of-contents {
+                    padding: 18px 20px;
+                }
+                .toc-list {
+                    flex-direction: column;
+                    gap: 8px;
+                }
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container services-section">
+            <header class="nav-header">
+                <a href="/" class="nav-logo">
+                    <span class="logo-icon">ЮЛ</span>
+                    <span>Адвокат СПб</span>
+                </a>
+                <nav class="nav-menu">
+                    <ul>
+                        <li>
+                            <a href="/" class="nav-link">Главная</a>
+                        </li>
+                        <li>
+                            <a href="/about" class="nav-link">Обо мне</a>
+                        </li>
+                        <li>
+                            <a href="/services" class="nav-link active"
+                                >Услуги</a
+                            >
+                        </li>
+                    </ul>
+                </nav>
+                <div class="nav-contact">
+                    <a href="tel:+79512126396" class="nav-phone"
+                        ><i class="fas fa-phone-alt"></i> +7 (951) 212-63-96</a
+                    >
+                    <button
+                        class="booking-button open-modal-btn"
+                        aria-label="Оставить заявку"
+                    >
+                        <i class="fas fa-calendar-check"></i>
+                    </button>
+                    <button
+                        class="burger-icon"
+                        id="burgerToggle"
+                        aria-label="Меню"
+                    >
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </button>
+                </div>
+            </header>
+            <!-- Выпадающее меню для мобильных -->
+            <div class="burger-dropdown" id="burgerDropdown">
+                <nav class="burger-nav">
+                    <ul>
+                        <li>
+                            <a href="/" class="nav-link">Главная</a>
+                        </li>
+                        <li>
+                            <a href="/about" class="nav-link">Обо мне</a>
+                        </li>
+                        <li>
+                            <a href="/services" class="nav-link">Услуги</a>
+                        </li>
+                    </ul>
+                </nav>
+                <div class="burger-contacts">
+                    <a href="tel:+79512126396" class="burger-phone">
+                        <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
+                    </a>
+                    <button class="booking-button open-modal-btn">
+                        <i class="fas fa-calendar-check"></i> Оставить заявку
+                    </button>
+                </div>
+            </div>
+
+            <div class="card services-card">
+                <div class="services-header">
+                    <h1 class="services-title">
+                        Юридическая помощь по уголовным делам
+                    </h1>
+                    <div class="services-subtitle">СПЕЦИАЛИЗАЦИЯ</div>
+                    <div class="badge-services">
+                        <i class="fas fa-gavel"></i> Защита на всех стадиях
+                        уголовного процесса
+                    </div>
+                </div>
+
+                <!-- ОГЛАВЛЕНИЕ В ВИДЕ СПИСКА -->
+                <div class="table-of-contents">
+                    <ul class="toc-list">
+                        <li>
+                            <a href="#category-1"
+                                ><i class="fas fa-chevron-right"></i> 1.
+                                Первичная помощь и анализ ситуации</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#category-2"
+                                ><i class="fas fa-chevron-right"></i> 2.
+                                Проверка сообщения о преступлении</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#category-3"
+                                ><i class="fas fa-chevron-right"></i> 3.
+                                Дознание и следствие</a
+                            >
+                        </li>
+                        <li>
+                            <a href="#category-4"
+                                ><i class="fas fa-chevron-right"></i> 4.
+                                Судебная защита</a
+                            >
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Категория 1: Первичная помощь и анализ ситуации -->
+                <div id="category-1" class="service-category">
+                    <h2 class="category-title">
+                        1. Первичная помощь и анализ ситуации
+                    </h2>
+                    <div class="category-description">
+                        На данном этапе осуществляется правовое консультирование
+                        и оценка обстоятельств дела для формирования дальнейшей
+                        стратегии.
+                    </div>
+                    <div class="service-grid">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-video"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Консультация онлайн
+                                </div>
+                                <div class="service-desc">
+                                    Оказание квалифицированной юридической
+                                    помощи посредством видеозвонка, позволяющей
+                                    доверителю оперативно получить разъяснения
+                                    правовых норм вне зависимости от его места
+                                    нахождения.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Консультация в офисе
+                                </div>
+                                <div class="service-desc">
+                                    Личный прием доверителя с детальным анализом
+                                    сложившейся правовой ситуации и разъяснением
+                                    возможных правовых последствий.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-file-signature"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Составление письменного правового заключения
+                                </div>
+                                <div class="service-desc">
+                                    Подготовка мотивированного документа,
+                                    содержащего анализ материалов проверки или
+                                    уголовного дела, оценку судебных перспектив
+                                    и рекомендации по алгоритму действий.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Категория 2: Проверка сообщения о преступлении, заявление о преступлении -->
+                <div id="category-2" class="service-category">
+                    <h2 class="category-title">
+                        2. Проверка сообщения о преступлении, заявление о
+                        преступлении
+                    </h2>
+                    <div class="category-description">
+                        Деятельность на этапе доследственной проверки в порядке
+                        ст. 144-145 УПК РФ направлена на обеспечение законности
+                        при приеме, регистрации и разрешении сообщений о
+                        преступлении.
+                    </div>
+                    <div class="service-grid">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-file-alt"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Подготовка и подача заявления о преступлении
+                                </div>
+                                <div class="service-desc">
+                                    Составление заявления, отвечающего
+                                    требованиям ст. 141 УПК РФ, и его
+                                    регистрация в книге учета сообщений о
+                                    преступлении (КУСП).
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Представление интересов в дознании / на
+                                    следствии
+                                </div>
+                                <div class="service-desc">
+                                    Обеспечение прав доверителя при проведении
+                                    процессуальных проверок органами дознания и
+                                    предварительного следствия.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-map-marked-alt"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Выезд на место происшествия
+                                </div>
+                                <div class="service-desc">
+                                    Оперативное прибытие для фиксации
+                                    обстоятельств, имеющих значение для дела, и
+                                    недопущения нарушений процессуальных прав
+                                    доверителя при осмотре места происшествия.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-comment-medical"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Сопровождение для дачи объяснения в
+                                    следственных органах
+                                </div>
+                                <div class="service-desc">
+                                    Юридическая защита доверителя при получении
+                                    от него объяснения сотрудниками
+                                    правоохранительных органов в рамках
+                                    доследственной проверки.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-balance-scale"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Обжалование постановления об отказе в
+                                    возбуждении уголовного дела
+                                </div>
+                                <div class="service-desc">
+                                    Подготовка и подача жалобы в порядке ст.
+                                    124-125 УПК РФ на незаконное или
+                                    необоснованное решение, принятое по
+                                    результатам проверки сообщения о
+                                    преступлении.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Составление жалобы на действие/бездействие
+                                    сотрудников
+                                </div>
+                                <div class="service-desc">
+                                    Подготовка мотивированной жалобы на действия
+                                    (бездействие) должностных лиц, нарушающие
+                                    права доверителя в ходе проверки.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Ознакомление с материалами проверки
+                                </div>
+                                <div class="service-desc">
+                                    Выезд в следственные органы для ознакомления
+                                    с материалами проверки без вашего участия.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Категория 3: Дознание, следствие (по возбужденному уголовному делу) -->
+                <div id="category-3" class="service-category">
+                    <h2 class="category-title">
+                        3. Дознание, следствие (по возбужденному уголовному
+                        делу)
+                    </h2>
+                    <div class="category-description">
+                        Комплексная защита на стадии предварительного
+                        расследования.
+                    </div>
+                    <div class="service-grid">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-shield"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Защита в дознании / на следствии
+                                </div>
+                                <div class="service-desc">
+                                    Оказание квалифицированной юридической
+                                    помощи подозреваемым и обвиняемым на всех
+                                    этапах производства дознания и
+                                    предварительного следствия.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-heart-broken"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Представление интересов потерпевшего
+                                </div>
+                                <div class="service-desc">
+                                    Обеспечение прав лица, признанного
+                                    потерпевшим (ст. 42 УПК РФ), при
+                                    производстве допросов, очных ставок и иных
+                                    следственных действий.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-eye"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Представление интересов свидетеля
+                                </div>
+                                <div class="service-desc">
+                                    Юридическое сопровождение свидетеля (ст. 56
+                                    УПК РФ) при вызове на допрос и участии в
+                                    иных процессуальных действиях для
+                                    предотвращения давления и нарушения прав.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Срочный выезд на обыск
+                                </div>
+                                <div class="service-desc">
+                                    Незамедлительный выезд для участия в
+                                    производстве обыска или выемки с целью
+                                    контроля за соблюдением процессуального
+                                    закона.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-moon"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Срочный выезд в ночное время по факту
+                                    обыска/задержания
+                                </div>
+                                <div class="service-desc">
+                                    Прибытие на место производства неотложных
+                                    следственных действий, включая случаи
+                                    задержания в порядке ст. 91-92 УПК РФ.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Срочный выезд на следственные действия
+                                </div>
+                                <div class="service-desc">
+                                    Оперативное прибытие для защиты прав
+                                    доверителя при производстве проверки
+                                    показаний на месте, назначении экспертиз и
+                                    других следственных действий.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-child"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Защита, представление интересов
+                                    несовершеннолетних лиц
+                                </div>
+                                <div class="service-desc">
+                                    Специализированная защита прав и законных
+                                    интересов несовершеннолетних подозреваемых,
+                                    обвиняемых, потерпевших и свидетелей с
+                                    учетом требований главы 50 УПК РФ.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Ознакомление с материалами уголовного дела
+                                </div>
+                                <div class="service-desc">
+                                    Реализация права, предусмотренного ст. 217
+                                    УПК РФ, на полное и детальное ознакомление с
+                                    материалами оконченного расследованием
+                                    уголовного дела.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Категория 4: Судебная защита -->
+                <div id="category-4" class="service-category">
+                    <h2 class="category-title">4. Судебная защита</h2>
+                    <div class="category-description">
+                        Защита прав и законных интересов доверителя в судах.
+                    </div>
+                    <div class="service-grid">
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Защита по уголовному делу в суде первой
+                                    инстанции
+                                </div>
+                                <div class="service-desc">
+                                    Участие в судебном разбирательстве,
+                                    поддержание позиции защиты в прениях и
+                                    репликах.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Защита по уголовному делу в суде
+                                    апелляционной инстанции
+                                </div>
+                                <div class="service-desc">
+                                    Отстаивание прав при пересмотре не
+                                    вступивших в законную силу судебных решений.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Защита по уголовному делу в суде
+                                    кассационной инстанции
+                                </div>
+                                <div class="service-desc">
+                                    Обжалование и представление интересов в суде
+                                    кассационной инстанции при пересмотре
+                                    вступивших в законную силу приговоров и
+                                    постановлений.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Защита по уголовному делу в Верховном суде
+                                    РФ
+                                </div>
+                                <div class="service-desc">
+                                    Подготовка кассационных жалоб и
+                                    представлений, а также участие в заседаниях
+                                    Судебной коллегии по уголовным делам
+                                    Верховного Суда РФ.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-folder-open"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Ознакомление с материалами уголовного дела в
+                                    суде
+                                </div>
+                                <div class="service-desc">
+                                    Ознакомление с материалами уголовного дела в
+                                    суде.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-pen-alt"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Подготовка и подача процессуальных
+                                    документов
+                                </div>
+                                <div class="service-desc">
+                                    Составление апелляционных, кассационных,
+                                    надзорных жалоб, ходатайств и иных
+                                    процессуальных документов, отвечающих
+                                    требованиям УПК РФ.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-user-tie"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Представление интересов потерпевшего,
+                                    свидетеля в суде
+                                </div>
+                                <div class="service-desc">
+                                    Обеспечение прав участников процесса со
+                                    стороны обвинения при судебном
+                                    разбирательстве.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="service-item">
+                            <div class="service-icon">
+                                <i class="fas fa-hand-holding-heart"></i>
+                            </div>
+                            <div class="service-content">
+                                <div class="service-name">
+                                    Возмещение имущественного и морального
+                                    вреда. Подача гражданского иска.
+                                </div>
+                                <div class="service-desc">
+                                    Юридическое сопровождение гражданского иска
+                                    в уголовном процессе.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Блок призыва к действию (CTA) -->
+                <div class="cta-block">
+                    <div class="cta-text">
+                        <h3>Нужна консультация?</h3>
+                        <p>
+                            Не ждите, пока ситуация усугубится. Звоните прямо
+                            сейчас или оставьте заявку на обратный звонок.
+                        </p>
+                    </div>
+                    <div class="cta-buttons">
+                        <a href="tel:+79512126396" class="cta-button">
+                            <i class="fas fa-phone-alt"></i> Позвонить
+                        </a>
+                        <button class="cta-button secondary open-modal-btn">
+                            <i class="fas fa-calendar-check"></i> Заявка
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Навигационные ссылки внизу -->
+                <div class="nav-links">
+                    <a href="/" class="nav-button">
+                        <i class="fas fa-home"></i> На главную
+                    </a>
+                    <button class="nav-button primary open-modal-btn">
+                        <i class="fas fa-calendar-check"></i> Заявка на обратную
+                        связь
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Модальное окно -->
+        <div class="modal" id="feedbackModal">
+            <div class="modal-content">
+                <div class="modal-close" id="closeModalBtn">
+                    <i class="fas fa-times"></i>
+                </div>
+                <h2 class="modal-title">Обратная связь</h2>
+                <p class="modal-subtitle">
+                    Заполните форму и я свяжусь с вами в ближайшее время
+                </p>
+
+                <form id="feedbackForm">
+                    <div class="form-group">
+                        <label class="form-label" for="name"
+                            >Ваше имя
+                            <span style="color: #d93030">*</span></label
+                        >
+                        <input
+                            type="text"
+                            class="form-input"
+                            id="name"
+                            name="name"
+                            placeholder="Например: Иван Петров"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="phone"
+                            >Номер телефона
+                            <span style="color: #d93030">*</span></label
+                        >
+                        <input
+                            type="tel"
+                            class="form-input"
+                            id="phone"
+                            name="phone"
+                            placeholder="+7 (999) 123-45-67"
+                            required
+                        />
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label" for="message"
+                            >Описание вопроса</label
+                        >
+                        <textarea
+                            class="form-textarea"
+                            id="message"
+                            name="message"
+                            placeholder="Опишите кратко вашу ситуацию или вопрос..."
+                        ></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">
+                        <i class="fas fa-paper-plane"></i> Отправить заявку
+                    </button>
+                </form>
+
+                <p
+                    style="
+                        font-size: 0.75rem;
+                        color: #9e9ea6;
+                        margin-top: 16px;
+                        text-align: center;
+                    "
+                >
+                    Нажимая "Отправить", вы соглашаетесь на обработку
+                    персональных данных
+                </p>
+            </div>
+        </div>
+
+        <!-- Попап-уведомление -->
+        <div class="toast" id="successToast">
+            <i class="fas fa-check-circle"></i>
+            <div class="toast-content">
+                <div class="toast-title">Заявка отправлена!</div>
+                <div class="toast-message">
+                    Спасибо! Я свяжусь с вами в ближайшее время.
+                </div>
+            </div>
+            <div class="toast-close" id="closeToastBtn">
+                <i class="fas fa-times"></i>
+            </div>
+        </div>
+
+        <script src="main.js"></script>
+        <script>
+            // Плавный скролл для всех якорных ссылок
+            document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+                anchor.addEventListener("click", function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(
+                        this.getAttribute("href"),
+                    );
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: "smooth",
+                            block: "start",
+                        });
+                    }
+                });
+            });
+        </script>
+    </body>
+</html>
