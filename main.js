@@ -136,7 +136,7 @@ form.addEventListener("submit", async function (event) {
 });
 
 document.addEventListener("DOMContentLoaded", function () {
-  const currentPage = window.location.pathname.split("/").pop() || "index.html"; // определяем имя текущего файла
+  const currentPage = getCurrentPage();
   const navLinks = document.querySelectorAll(".nav-link");
 
   navLinks.forEach((link) => {
@@ -146,6 +146,16 @@ document.addEventListener("DOMContentLoaded", function () {
     }
   });
 });
+
+const getCurrentPage = () => {
+  const currentPage = window.location.pathname.split("/").pop() || "/";
+  switch (currentPage) {
+    case "about":
+      return "/about";
+    default:
+      return "/";
+  }
+};
 
 // ========== Бургер-меню ==========
 const burgerToggle = document.getElementById("burgerToggle");
