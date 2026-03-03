@@ -14,6 +14,7 @@ a {
     /* Дополнительно для полноты */
     -webkit-touch-callout: none;
     -webkit-user-select: none;
+    user-select: none;
 }
 
 body {
@@ -523,4 +524,49 @@ body {
 .text-small {
     font-size: 0.85rem;
     color: #7c7c82;
+}
+
+/* ─── Breadcrumb ─── */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.875rem;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+}
+
+.breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #8e8e98;
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+.breadcrumb-link i {
+    font-size: 0.8rem;
+}
+
+.breadcrumb-link:hover {
+    color: #0066cc;
+}
+
+.breadcrumb-sep {
+    color: #d1d1d6;
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.breadcrumb-current {
+    color: #1d1d1f;
+    font-weight: 450;
+    white-space: nowrap;
 }
