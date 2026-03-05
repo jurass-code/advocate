@@ -54,12 +54,18 @@
         <meta name="geo.placename" content="Санкт-Петербург" />
         <meta name="geo.position" content="59.9311;30.3609" />
         <meta name="ICBM" content="59.9311, 30.3609" />
-        <meta name="yandex-verification" content="" />
+
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
         />
-        <link rel="canonical" href="https://www.advocate-letyagina.ru" />
+        <link rel="canonical" href="https://www.advocate-letyagina.ru/" />
+        <link
+            rel="preload"
+            as="image"
+            href="https://www.advocate-letyagina.ru/photo.jpg"
+            fetchpriority="high"
+        />
         <link
             rel="icon"
             type="image/svg+xml"
@@ -79,7 +85,7 @@
         />
         <link
             rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"
+            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         />
         <script type="application/ld+json">
             {
@@ -112,14 +118,14 @@
                         "closes": "20:00"
                     }
                 ],
-                "areaServed": {
-                    "@type": "Place",
-                    "name": [
-                        "Санкт-Петербург",
-                        "Ленинградская область",
-                        "Онлайн по всему миру"
-                    ]
-                },
+                "areaServed": [
+                    { "@type": "City", "name": "Санкт-Петербург" },
+                    {
+                        "@type": "AdministrativeArea",
+                        "name": "Ленинградская область"
+                    },
+                    { "@type": "Place", "name": "Онлайн по всему миру" }
+                ],
                 "hasOfferCatalog": {
                     "@type": "OfferCatalog",
                     "name": "Юридические услуги",
@@ -380,18 +386,80 @@
                                 >
                             </div>
                         </div>
-                        <a
-                            href="https://2gis.ru/spb/firm/70000001111711249"
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            class="address-minimal"
-                            ><i class="fas fa-location-dot"></i
-                            ><span
-                                >Санкт-Петербург, Проспект КИМа, 6, офис
-                                279</span
-                            ></a
-                        >
+                        <div>
+                            <a
+                                href="https://2gis.ru/spb/firm/70000001111711249"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="address-minimal"
+                                ><i class="fas fa-location-dot"></i
+                                ><span
+                                    >Санкт-Петербург, Проспект КИМа, 6</span
+                                ></a
+                            >
+                            <a
+                                href="https://go.2gis.com/KWFff"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="address-minimal"
+                                ><i class="fas fa-location-dot"></i
+                                ><span
+                                    >Санкт-Петербург, Лиговский проспект,
+                                    73</span
+                                ></a
+                            >
+                        </div>
                         <div class="actions">
+                            <a
+                                href="https://t.me/Julia_Letyagina"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="tg-link"
+                                ><i class="fab fa-telegram"></i>
+                                Написать мне в Telegram
+                            </a>
+                            <a
+                                href="https://max.ru/u/f9LHodD0cOIP4poXBn1hm80lYnA66Lh5IZvTQq_Tu7xp1bm8me0ipFZlMsY"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                class="tg-link"
+                                ><svg
+                                    class="max-icon"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                    viewBox="0 0 1000 1000"
+                                    aria-hidden="true"
+                                >
+                                    <defs>
+                                        <linearGradient
+                                            id="maxGrad"
+                                            x1="0%"
+                                            y1="0%"
+                                            x2="100%"
+                                            y2="100%"
+                                        >
+                                            <stop
+                                                offset="0%"
+                                                stop-color="#4DBBFF"
+                                            />
+                                            <stop
+                                                offset="100%"
+                                                stop-color="#0055DD"
+                                            />
+                                        </linearGradient>
+                                    </defs>
+                                    <path
+                                        fill="url(#maxGrad)"
+                                        d="M634.4 0H365.6C64.5 0 0 64.6 0 365.6v268.8C0 935.5 64.6 1000 365.6 1000h268.8c301.1 0 365.6-64.6 365.6-365.6V365.6C1000 64.5 935.4 0 634.4 0"
+                                    />
+                                    <path
+                                        fill="#fff"
+                                        fill-rule="evenodd"
+                                        d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.786 0 375.947 171.001 375.947 381.604.707 207.347-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574z"
+                                        clip-rule="evenodd"
+                                    />
+                                </svg>
+                                Написать мне в MAX
+                            </a>
                             <a
                                 href="https://t.me/advocatLetyaginaJulia"
                                 target="_blank"
@@ -399,14 +467,6 @@
                                 class="tg-link"
                                 ><i class="fab fa-telegram"></i>
                                 Telegram-канал
-                            </a>
-                            <a
-                                href="https://t.me/Julia_Letyagina"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                class="tg-link"
-                                ><i class="fa-solid fa-message"></i>
-                                Написать мне
                             </a>
                         </div>
                         <!-- Кнопка открытия модального окна -->

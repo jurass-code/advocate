@@ -187,6 +187,32 @@ scrollTopBtn.addEventListener("click", function () {
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
 
+// ========== Боковая панель контактов ==========
+const contactSidebar = document.getElementById("contactSidebar");
+const contactSidebarTab = document.getElementById("contactSidebarTab");
+
+if (contactSidebar && contactSidebarTab) {
+  // Открыть/закрыть панель по клику на вкладку
+  contactSidebarTab.addEventListener("click", function (e) {
+    e.stopPropagation();
+    contactSidebar.classList.toggle("open");
+  });
+
+  // Закрыть при клике вне панели
+  document.addEventListener("click", function (e) {
+    if (!contactSidebar.contains(e.target)) {
+      contactSidebar.classList.remove("open");
+    }
+  });
+
+  // Закрыть по нажатию Escape
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") {
+      contactSidebar.classList.remove("open");
+    }
+  });
+}
+
 // ========== Бургер-меню ==========
 const burgerToggle = document.getElementById("burgerToggle");
 const burgerDropdown = document.getElementById("burgerDropdown");
