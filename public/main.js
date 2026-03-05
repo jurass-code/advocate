@@ -161,6 +161,32 @@ const getCurrentPage = () => {
   }
 };
 
+// ========== Кнопка «Наверх» ==========
+// Создаём кнопку динамически и добавляем в body
+const scrollTopBtn = document.createElement("button");
+scrollTopBtn.className = "scroll-top-btn";
+scrollTopBtn.setAttribute("aria-label", "Наверх");
+scrollTopBtn.innerHTML = '<i class="fas fa-chevron-up"></i>';
+document.body.appendChild(scrollTopBtn);
+
+// Показываем кнопку после прокрутки 400px
+window.addEventListener(
+  "scroll",
+  function () {
+    if (window.scrollY > 400) {
+      scrollTopBtn.classList.add("visible");
+    } else {
+      scrollTopBtn.classList.remove("visible");
+    }
+  },
+  { passive: true },
+);
+
+// Плавный скролл наверх по клику
+scrollTopBtn.addEventListener("click", function () {
+  window.scrollTo({ top: 0, behavior: "smooth" });
+});
+
 // ========== Бургер-меню ==========
 const burgerToggle = document.getElementById("burgerToggle");
 const burgerDropdown = document.getElementById("burgerDropdown");
