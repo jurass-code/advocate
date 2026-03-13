@@ -13,7 +13,7 @@
         />
         <meta
             name="keywords"
-            content="услуги адвоката по уголовным делам СПб, адвокат по административным делам Санкт-Петербург, защита по КоАП РФ, обжалование постановления об административном правонарушении, защита при административном задержании, адвокат ГИБДД СПб, защита на следствии Санкт-Петербург, адвокат в суде СПб, консультация уголовного адвоката онлайн, срочный выезд на обыск, защита подозреваемого обвиняемого, адвокат Летягина"
+            content="адвокат, юрист, адвокат в г. Санкт-Петербурге, адвокат в СПб, адвокат в Питере, рейтинг адвокатов, адвокат по уголовным делам, адвокат по наркотикам, адвокат по убийствам, хороший адвокат, грамотный адвокат, лучший адвокат, адвокат по ДТП, адвокат по тяжким преступлениям"
         />
         <meta
             property="og:title"
@@ -83,196 +83,258 @@
             href="https://cdnjs.cloudflare.com"
             crossorigin
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Mulish:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+        />
         <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         />
+        <link rel="stylesheet" href="variables.css" />
         <link rel="stylesheet" href="styles.css" />
         <link rel="stylesheet" href="navigation.css" />
 
         <style>
-            /* Дополнительные стили для страницы "Услуги" */
-            .services-section {
-                width: 100%;
-            }
-            .services-card {
-                background: white;
-                border-radius: 0 0 32px 32px;
-                padding: 24px 40px 48px;
-                box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-                border: 1px solid #f0f0f0;
-            }
-            .services-header {
-                margin-bottom: 24px;
-            }
+            /* ─── Services page specific styles ─── */
             .services-title {
-                font-size: 2.4rem;
+                font-family: var(--font-display);
+                font-size: 2rem;
                 font-weight: 500;
-                letter-spacing: -0.02em;
-                color: #000;
+                letter-spacing: -0.01em;
+                color: var(--text-primary);
                 line-height: 1.1;
                 margin-bottom: 8px;
             }
             .services-subtitle {
-                font-size: 1rem;
-                color: #6b6b70;
+                font-size: 0.78rem;
+                color: var(--accent-gold);
                 text-transform: uppercase;
-                letter-spacing: 1px;
-                margin-top: 4px;
+                letter-spacing: 2px;
+                margin-top: 6px;
+                font-weight: 500;
             }
             .badge-services {
                 display: inline-block;
-                border-radius: 40px;
-                font-size: 0.9rem;
-                color: #1d1d1f;
-                margin-top: 16px;
+                font-size: 0.85rem;
+                color: var(--text-muted);
+                margin-top: 12px;
+                letter-spacing: 0.2px;
             }
             .badge-services i {
-                color: #2a6c9e;
-                margin-right: 8px;
+                color: var(--accent-gold);
+                margin-right: 6px;
+            }
+            .services-header {
+                margin-bottom: 36px;
             }
 
-            /* Компактное оглавление в виде списка */
+            /* Table of Contents */
             .table-of-contents {
-                border-radius: 24px;
+                border-radius: 4px;
                 padding: 24px 28px;
                 margin-bottom: 48px;
-                border: 1px solid #eaeaea;
+                border: 1px solid var(--border-light);
+                background: var(--bg-faq);
             }
             .toc-title {
-                font-size: 1.2rem;
-                font-weight: 500;
+                font-size: 1rem;
+                font-weight: 600;
                 margin-bottom: 16px;
-                color: #1d1d1f;
+                color: var(--text-primary);
                 display: flex;
                 align-items: center;
                 gap: 10px;
+                letter-spacing: 0.2px;
             }
             .toc-title i {
-                color: #2a6c9e;
-                font-size: 1.3rem;
+                color: var(--accent-gold);
             }
             .toc-list {
                 display: flex;
                 flex-wrap: wrap;
                 flex-direction: column;
-                gap: 4px;
+                gap: 2px;
                 list-style: none;
                 padding: 0;
                 margin: 0;
             }
-            .toc-list li {
-                margin: 0;
+            .toc-group-label {
+                font-size: 0.72rem;
+                text-transform: uppercase;
+                letter-spacing: 1.8px;
+                color: var(--accent-gold);
+                padding: 14px 0 4px;
+                margin-top: 4px;
+                border-top: 1px solid var(--border-light);
+                font-weight: 600;
+                pointer-events: none;
+            }
+            .toc-group-label:first-child {
+                border-top: none;
+                padding-top: 0;
+                margin-top: 0;
             }
             .toc-list a {
                 display: inline-flex;
                 align-items: center;
                 gap: 8px;
-                color: #3a3a3c;
+                color: var(--text-secondary);
                 text-decoration: none;
-                font-size: 1rem;
+                font-size: 0.92rem;
                 padding: 4px 0;
-                border-bottom: 2px solid transparent;
+                border-bottom: 1px solid transparent;
                 transition: all 0.2s;
-                font-weight: 450;
+                font-weight: 400;
             }
             .toc-list a:hover {
-                color: #0066cc;
-                border-bottom-color: #0066cc;
+                color: var(--link-color);
+                border-bottom-color: var(--accent-gold);
             }
             .toc-list a i {
-                color: #2a6c9e;
-                font-size: 0.9rem;
+                color: var(--accent-gold);
+                font-size: 0.75rem;
                 opacity: 0.7;
             }
-            .toc-list a:hover i {
-                opacity: 1;
-            }
 
-            /* Стили для категорий услуг */
+            /* Service categories */
             .service-category {
-                margin-bottom: 48px;
+                margin-bottom: 52px;
                 scroll-margin-top: 30px;
             }
-            .service-category:last-child {
+            .service-category:last-of-type {
                 margin-bottom: 0;
             }
             .category-title {
-                font-size: 1.6rem;
+                font-family: var(--font-display);
+                font-size: 1.4rem;
                 font-weight: 500;
+                color: var(--text-primary);
+                margin-bottom: 8px;
+                padding-bottom: 10px;
+                border-bottom: 1px solid var(--border-light);
                 letter-spacing: -0.01em;
-                color: #1d1d1f;
-                margin-bottom: 24px;
-                padding-bottom: 8px;
-                border-bottom: 2px solid #efeff1;
+            }
+            .category-title::before {
+                content: "";
+                display: inline-block;
+                width: 3px;
+                height: 1em;
+                background: var(--accent-gold);
+                margin-right: 12px;
+                vertical-align: middle;
+                border-radius: 2px;
             }
             .category-description {
-                color: #3a3a3c;
-                font-size: 1rem;
+                color: var(--text-muted);
+                font-size: 0.88rem;
                 margin-bottom: 24px;
-                padding-left: 8px;
+                padding-left: 4px;
                 font-style: italic;
+                letter-spacing: 0.1px;
             }
             .service-grid {
                 display: grid;
-                grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
-                gap: 20px;
+                grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+                gap: 16px;
             }
             .service-item {
-                border-radius: 20px;
-                padding: 24px;
-                transition: all 0.2s;
-                border: 1px solid #f0f0f0;
+                border-radius: 4px;
+                padding: 22px;
+                transition: all 0.25s;
+                border: 1px solid var(--border-color);
                 display: flex;
                 align-items: flex-start;
                 gap: 16px;
+                background: var(--bg-card);
             }
             .service-item:hover {
-                background: #ffffff;
-                border-color: #cdcdd1;
-                box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+                background: var(--bg-faq);
+                border-color: var(--accent-gold);
+                box-shadow: var(--shadow-button);
                 transform: translateY(-2px);
             }
             .service-icon {
                 flex-shrink: 0;
-                width: 44px;
-                height: 44px;
-                background: #e8e8ed;
-                border-radius: 14px;
+                width: 40px;
+                height: 40px;
+                background: var(--bg-card);
+                border-radius: 4px;
                 display: flex;
                 align-items: center;
                 justify-content: center;
-                color: #2a6c9e;
-                font-size: 1.3rem;
-                transition: all 0.2s;
+                color: var(--accent-gold);
+                font-size: 1.1rem;
+                border: 1px solid var(--border-light);
+                transition: all 0.25s;
             }
             .service-item:hover .service-icon {
-                background: #2a6c9e;
-                color: white;
+                background: var(--accent-gold);
+                color: #fff;
+                border-color: var(--accent-gold);
             }
             .service-content {
                 flex: 1;
             }
             .service-name {
                 font-weight: 600;
-                font-size: 1.1rem;
-                margin-bottom: 10px;
-                color: #1d1d1f;
+                font-size: 0.95rem;
+                margin-bottom: 8px;
+                color: var(--text-primary);
                 line-height: 1.3;
+                letter-spacing: 0.1px;
             }
             .service-desc {
-                font-size: 0.95rem;
-                color: #3a3a3c;
-                line-height: 1.6;
+                font-size: 0.88rem;
+                color: var(--text-muted);
+                line-height: 1.7;
             }
 
-            /* Блок CTA (призыв к действию) */
+            /* Section divider */
+            .section-divider {
+                display: flex;
+                align-items: center;
+                gap: 16px;
+                margin: 64px 0 52px;
+            }
+            .section-divider::before,
+            .section-divider::after {
+                content: "";
+                flex: 1;
+                height: 1px;
+                background: var(--border-light);
+            }
+            .section-divider-label {
+                font-size: 0.72rem;
+                letter-spacing: 2px;
+                text-transform: uppercase;
+                color: var(--accent-gold);
+                white-space: nowrap;
+                font-weight: 600;
+            }
+
+            /* Admin intro */
+            .admin-intro {
+                font-size: 0.92rem;
+                color: var(--text-secondary);
+                line-height: 1.8;
+                margin-top: 20px;
+                padding: 20px 24px;
+                background: var(--bg-faq);
+                border-radius: 4px;
+                border-left: 3px solid var(--accent-gold);
+            }
+
+            /* CTA block */
             .cta-block {
-                background: linear-gradient(145deg, #f9f9fb 0%, #ffffff 100%);
-                border-radius: 28px;
+                background: var(--bg-faq);
+                border-radius: 4px;
                 padding: 36px 32px;
-                margin-top: 48px;
-                border: 1px solid #eaeaea;
+                margin-top: 52px;
+                border: 1px solid var(--border-light);
+                border-top: 3px solid var(--accent-gold);
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
@@ -280,18 +342,20 @@
                 gap: 24px;
             }
             .cta-text h3 {
-                font-size: 1.6rem;
+                font-family: var(--font-display);
+                font-size: 1.5rem;
                 font-weight: 500;
                 margin-bottom: 8px;
-                color: #1d1d1f;
+                color: var(--text-primary);
+                letter-spacing: -0.01em;
             }
             .cta-text p {
-                color: #6b6b70;
-                font-size: 1rem;
+                color: var(--text-muted);
+                font-size: 0.92rem;
             }
             .cta-buttons {
                 display: flex;
-                gap: 16px;
+                gap: 12px;
                 flex-wrap: wrap;
             }
             .cta-button {
@@ -299,34 +363,47 @@
                 align-items: center;
                 justify-content: center;
                 gap: 10px;
-                background: #1d1d1f;
-                color: white;
+                background: var(--btn-primary-bg);
+                color: var(--btn-icon-color);
                 text-decoration: none;
-                padding: 16px 32px;
-                border-radius: 40px;
-                font-weight: 500;
-                font-size: 1rem;
-                transition: all 0.2s;
+                padding: 14px 28px;
+                border-radius: var(--radius-button);
+                font-weight: 600;
+                font-size: 0.85rem;
+                letter-spacing: 0.8px;
+                text-transform: uppercase;
+                transition: all 0.25s;
                 border: none;
-                min-width: 200px;
+                cursor: pointer;
+                box-shadow: var(--shadow-button);
+            }
+            .cta-button i {
+                color: var(--btn-icon-color);
             }
             .cta-button:hover {
-                background: #000;
+                background: var(--btn-primary-hover);
                 transform: translateY(-2px);
-                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+                box-shadow: var(--shadow-button-hover);
             }
             .cta-button.secondary {
-                background: white;
-                color: #1d1d1f;
-                border: 1px solid #eaeaea;
+                background: var(--bg-card);
+                color: var(--text-primary);
+                border: 1px solid var(--border-light);
+                box-shadow: none;
+            }
+            .cta-button.secondary i {
+                color: var(--text-primary);
             }
             .cta-button.secondary:hover {
-                background: #f3f3f5;
-                border-color: #cdcdd1;
+                background: var(--btn-secondary-hover);
+                border-color: var(--accent-gold);
+                box-shadow: none;
             }
+
+            /* Nav links */
             .nav-links {
                 display: flex;
-                gap: 16px;
+                gap: 12px;
                 margin-top: 40px;
                 flex-wrap: wrap;
             }
@@ -335,39 +412,35 @@
                 align-items: center;
                 justify-content: center;
                 gap: 10px;
-                background: #f3f3f5;
-                color: #1d1d1f;
+                background: var(--bg-badge);
+                color: var(--text-primary);
                 text-decoration: none;
-                padding: 14px 28px;
-                border-radius: 40px;
-                font-weight: 450;
-                font-size: 1rem;
-                transition: all 0.2s;
-                border: 1px solid #eaeaea;
+                padding: 13px 24px;
+                border-radius: var(--radius-button);
+                font-weight: 500;
+                font-size: 0.9rem;
+                transition: all 0.25s;
+                border: 1px solid var(--border-light);
                 flex: 1 1 auto;
                 cursor: pointer;
             }
             .nav-button:hover {
-                background: #e9e9ed;
-                border-color: #cdcdd1;
+                background: var(--btn-secondary-hover);
+                border-color: var(--accent-gold);
                 transform: translateY(-1px);
             }
             .nav-button.primary {
-                background: #1d1d1f;
-                color: white;
-                border: none;
+                background: var(--btn-primary-bg);
+                color: var(--btn-icon-color);
+                border-color: transparent;
+                box-shadow: var(--shadow-button);
             }
             .nav-button.primary:hover {
-                background: #000;
+                background: var(--btn-primary-hover);
+                box-shadow: var(--shadow-button-hover);
             }
 
             @media (max-width: 750px) {
-                .services-card {
-                    padding: 32px 24px;
-                }
-                .services-title {
-                    font-size: 2.2rem;
-                }
                 .service-grid {
                     grid-template-columns: 1fr;
                 }
@@ -379,87 +452,26 @@
                 .cta-buttons {
                     justify-content: center;
                 }
+                .cta-button {
+                    min-width: 200px;
+                }
             }
             @media (max-width: 480px) {
-                .services-card {
-                    padding: 24px 18px;
-                }
-                .services-title {
-                    font-size: 1.9rem;
-                }
-                .category-title {
-                    font-size: 1.4rem;
-                }
                 .service-item {
-                    padding: 20px;
-                    flex-direction: column;
-                    align-items: flex-start;
-                }
-                .service-icon {
-                    margin-bottom: 4px;
+                    padding: 18px;
                 }
                 .cta-button {
+                    width: 100%;
+                }
+                .nav-links {
+                    flex-direction: column;
+                }
+                .nav-button {
                     width: 100%;
                 }
                 .table-of-contents {
                     padding: 18px 20px;
                 }
-                .toc-list {
-                    flex-direction: column;
-                    gap: 8px;
-                }
-            }
-
-            /* ────── Группы в TOC ────── */
-            .toc-group-label {
-                font-size: 0.78rem;
-                text-transform: uppercase;
-                letter-spacing: 1.5px;
-                color: #9e9ea6;
-                padding: 12px 0 4px;
-                margin-top: 4px;
-                border-top: 1px solid #eaeaea;
-                font-weight: 500;
-                pointer-events: none;
-            }
-            .toc-group-label:first-child {
-                border-top: none;
-                padding-top: 0;
-                margin-top: 0;
-            }
-
-            /* ────── Разделитель разделов ────── */
-            .section-divider {
-                display: flex;
-                align-items: center;
-                gap: 16px;
-                margin: 64px 0 56px;
-            }
-            .section-divider::before,
-            .section-divider::after {
-                content: "";
-                flex: 1;
-                height: 1px;
-                background: #e0e0e5;
-            }
-            .section-divider-label {
-                font-size: 0.75rem;
-                letter-spacing: 2px;
-                text-transform: uppercase;
-                color: #b0b0b8;
-                white-space: nowrap;
-            }
-
-            /* ────── Вводный блок административного раздела ────── */
-            .admin-intro {
-                font-size: 1rem;
-                color: #3a3a3c;
-                line-height: 1.75;
-                margin-top: 20px;
-                padding: 20px 24px;
-                background: #f9f9fb;
-                border-radius: 16px;
-                border-left: 3px solid #2a6c9e;
             }
         </style>
         <script type="application/ld+json">
@@ -632,7 +644,6 @@
                 "https://mc.yandex.ru/metrika/tag.js?id=107096183",
                 "ym",
             );
-
             ym(107096183, "init", {
                 ssr: true,
                 webvisor: true,
@@ -652,23 +663,18 @@
                     alt=""
                 /></div
         ></noscript>
-        <!-- /Yandex.Metrika counter -->
     </head>
-    <body>
-        <div class="container services-section">
+    <body class="theme-light">
+        <div class="container">
             <header class="nav-header">
                 <a href="/" class="nav-logo">
                     <span class="logo-icon">ЮЛ</span>
-                    <span>Адвокат СПб</span>
+                    <span>Юлия Летягина</span>
                 </a>
                 <nav class="nav-menu">
                     <ul>
-                        <li>
-                            <a href="/" class="nav-link">Главная</a>
-                        </li>
-                        <li>
-                            <a href="/about" class="nav-link">Обо мне</a>
-                        </li>
+                        <li><a href="/" class="nav-link">Главная</a></li>
+                        <li><a href="/about" class="nav-link">Обо мне</a></li>
                         <li>
                             <a href="/services" class="nav-link active"
                                 >Услуги</a
@@ -677,9 +683,9 @@
                     </ul>
                 </nav>
                 <div class="nav-contact">
-                    <a href="tel:+79512126396" class="nav-phone"
-                        ><i class="fas fa-phone-alt"></i> +7 (951) 212-63-96</a
-                    >
+                    <a href="tel:+79512126396" class="nav-phone">
+                        <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
+                    </a>
                     <button
                         class="booking-button open-modal-btn"
                         aria-label="Оставить заявку"
@@ -691,55 +697,56 @@
                         id="burgerToggle"
                         aria-label="Меню"
                     >
-                        <span></span>
-                        <span></span>
-                        <span></span>
+                        <span></span><span></span><span></span>
                     </button>
+                </div>
+                <div class="burger-dropdown" id="burgerDropdown">
+                    <nav class="burger-nav">
+                        <ul>
+                            <li><a href="/" class="nav-link">Главная</a></li>
+                            <li>
+                                <a href="/about" class="nav-link">Обо мне</a>
+                            </li>
+                            <li>
+                                <a href="/services" class="nav-link active"
+                                    >Услуги</a
+                                >
+                            </li>
+                        </ul>
+                    </nav>
+                    <div class="burger-contacts">
+                        <a href="tel:+79512126396" class="burger-phone">
+                            <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
+                        </a>
+                        <button class="booking-button open-modal-btn">
+                            <i class="fas fa-calendar-check"></i> Оставить
+                            заявку
+                        </button>
+                    </div>
                 </div>
             </header>
-            <!-- Выпадающее меню для мобильных -->
-            <div class="burger-dropdown" id="burgerDropdown">
-                <nav class="burger-nav">
-                    <ul>
-                        <li>
-                            <a href="/" class="nav-link">Главная</a>
-                        </li>
-                        <li>
-                            <a href="/about" class="nav-link">Обо мне</a>
-                        </li>
-                        <li>
-                            <a href="/services" class="nav-link">Услуги</a>
-                        </li>
-                    </ul>
-                </nav>
-                <div class="burger-contacts">
-                    <a href="tel:+79512126396" class="burger-phone">
-                        <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
-                    </a>
-                    <button class="booking-button open-modal-btn">
-                        <i class="fas fa-calendar-check"></i> Оставить заявку
-                    </button>
-                </div>
-            </div>
 
-            <div class="card services-card">
+            <div class="card">
                 <nav class="breadcrumb" aria-label="Навигация по сайту">
-                    <a href="/" class="breadcrumb-link">
-                        <i class="fas fa-home"></i>
-                        <span>Главная</span>
-                    </a>
+                    <a href="/" class="breadcrumb-link"
+                        ><i class="fas fa-home"></i><span>Главная</span></a
+                    >
                     <i class="fas fa-chevron-right breadcrumb-sep"></i>
                     <span class="breadcrumb-current">Услуги</span>
                 </nav>
-                <!-- ОГЛАВЛЕНИЕ В ВИДЕ СПИСКА -->
+
+                <!-- TOC -->
                 <div class="table-of-contents">
+                    <div class="toc-title">
+                        <i class="fas fa-list"></i> Содержание
+                    </div>
                     <ul class="toc-list">
                         <li class="toc-group-label">
                             <i
                                 class="fas fa-gavel"
-                                style="color: #2a6c9e; margin-right: 6px"
-                            ></i>
-                            Уголовные дела
+                                style="margin-right: 6px"
+                            ></i
+                            >Уголовные дела
                         </li>
                         <li>
                             <a href="#category-1"
@@ -768,9 +775,9 @@
                         <li class="toc-group-label">
                             <i
                                 class="fas fa-balance-scale"
-                                style="color: #2a6c9e; margin-right: 6px"
-                            ></i>
-                            Дела об административных правонарушениях
+                                style="margin-right: 6px"
+                            ></i
+                            >Дела об административных правонарушениях
                         </li>
                         <li>
                             <a href="#admin-1"
@@ -794,18 +801,20 @@
                         </li>
                     </ul>
                 </div>
+
+                <!-- Header -->
                 <div class="services-header">
                     <h1 class="services-title">
                         Юридическая помощь по уголовным делам
                     </h1>
-                    <div class="services-subtitle">СПЕЦИАЛИЗАЦИЯ</div>
+                    <div class="services-subtitle">Специализация</div>
                     <div class="badge-services">
                         <i class="fas fa-gavel"></i> Защита на всех стадиях
                         уголовного процесса
                     </div>
                 </div>
 
-                <!-- Категория 1: Первичная помощь и анализ ситуации -->
+                <!-- Category 1 -->
                 <div id="category-1" class="service-category">
                     <h2 class="category-title">
                         1. Первичная помощь и анализ ситуации
@@ -867,7 +876,7 @@
                     </div>
                 </div>
 
-                <!-- Категория 2: Проверка сообщения о преступлении, заявление о преступлении -->
+                <!-- Category 2 -->
                 <div id="category-2" class="service-category">
                     <h2 class="category-title">
                         2. Проверка сообщения о преступлении, заявление о
@@ -906,102 +915,35 @@
                                     следствии
                                 </div>
                                 <div class="service-desc">
-                                    Обеспечение прав доверителя при проведении
-                                    процессуальных проверок органами дознания и
-                                    предварительного следствия.
+                                    Участие в проверочных мероприятиях, контроль
+                                    за соблюдением прав лица, в отношении
+                                    которого осуществляется проверка,
+                                    обжалование незаконных действий должностных
+                                    лиц.
                                 </div>
                             </div>
                         </div>
                         <div class="service-item">
                             <div class="service-icon">
-                                <i class="fas fa-map-marked-alt"></i>
+                                <i class="fas fa-search"></i>
                             </div>
                             <div class="service-content">
                                 <div class="service-name">
-                                    Выезд на место происшествия
+                                    Обжалование решений на стадии проверки
                                 </div>
                                 <div class="service-desc">
-                                    Оперативное прибытие для фиксации
-                                    обстоятельств, имеющих значение для дела, и
-                                    недопущения нарушений процессуальных прав
-                                    доверителя при осмотре места происшествия.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-comment-medical"></i>
-                            </div>
-                            <div class="service-content">
-                                <div class="service-name">
-                                    Сопровождение для дачи объяснения в
-                                    следственных органах
-                                </div>
-                                <div class="service-desc">
-                                    Юридическая защита доверителя при получении
-                                    от него объяснения сотрудниками
-                                    правоохранительных органов в рамках
-                                    доследственной проверки.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-balance-scale"></i>
-                            </div>
-                            <div class="service-content">
-                                <div class="service-name">
-                                    Обжалование постановления об отказе в
-                                    возбуждении уголовного дела
-                                </div>
-                                <div class="service-desc">
-                                    Подготовка и подача жалобы в порядке ст.
-                                    124-125 УПК РФ на незаконное или
-                                    необоснованное решение, принятое по
-                                    результатам проверки сообщения о
-                                    преступлении.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-exclamation-triangle"></i>
-                            </div>
-                            <div class="service-content">
-                                <div class="service-name">
-                                    Составление жалобы на действие/бездействие
-                                    сотрудников
-                                </div>
-                                <div class="service-desc">
-                                    Подготовка мотивированной жалобы на действия
-                                    (бездействие) должностных лиц, нарушающие
-                                    права доверителя в ходе проверки.
-                                </div>
-                            </div>
-                        </div>
-                        <div class="service-item">
-                            <div class="service-icon">
-                                <i class="fas fa-folder-open"></i>
-                            </div>
-                            <div class="service-content">
-                                <div class="service-name">
-                                    Ознакомление с материалами проверки
-                                </div>
-                                <div class="service-desc">
-                                    Выезд в следственные органы для ознакомления
-                                    с материалами проверки без вашего участия.
+                                    Обжалование постановлений об отказе в
+                                    возбуждении уголовного дела в прокуратуру
+                                    или в суд в порядке ст. 124-125 УПК РФ.
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
 
-                <!-- Категория 3: Дознание, следствие (по возбужденному уголовному делу) -->
+                <!-- Category 3 -->
                 <div id="category-3" class="service-category">
-                    <h2 class="category-title">
-                        3. Дознание, следствие (по возбужденному уголовному
-                        делу)
-                    </h2>
+                    <h2 class="category-title">3. Дознание и следствие</h2>
                     <div class="category-description">
                         Комплексная защита на стадии предварительного
                         расследования.
@@ -1116,7 +1058,7 @@
                                     Специализированная защита прав и законных
                                     интересов несовершеннолетних подозреваемых,
                                     обвиняемых, потерпевших и свидетелей с
-                                    учетом требований главы 50 УПК РФ.
+                                    учётом требований главы 50 УПК РФ.
                                 </div>
                             </div>
                         </div>
@@ -1139,7 +1081,7 @@
                     </div>
                 </div>
 
-                <!-- Категория 4: Судебная защита -->
+                <!-- Category 4 -->
                 <div id="category-4" class="service-category">
                     <h2 class="category-title">4. Судебная защита</h2>
                     <div class="category-description">
@@ -1168,8 +1110,7 @@
                             </div>
                             <div class="service-content">
                                 <div class="service-name">
-                                    Защита по уголовному делу в суде
-                                    апелляционной инстанции
+                                    Защита в суде апелляционной инстанции
                                 </div>
                                 <div class="service-desc">
                                     Отстаивание прав при пересмотре не
@@ -1183,14 +1124,12 @@
                             </div>
                             <div class="service-content">
                                 <div class="service-name">
-                                    Защита по уголовному делу в суде
-                                    кассационной инстанции
+                                    Защита в суде кассационной инстанции
                                 </div>
                                 <div class="service-desc">
-                                    Обжалование и представление интересов в суде
-                                    кассационной инстанции при пересмотре
-                                    вступивших в законную силу приговоров и
-                                    постановлений.
+                                    Обжалование и представление интересов при
+                                    пересмотре вступивших в законную силу
+                                    приговоров и постановлений.
                                 </div>
                             </div>
                         </div>
@@ -1200,8 +1139,7 @@
                             </div>
                             <div class="service-content">
                                 <div class="service-name">
-                                    Защита по уголовному делу в Верховном суде
-                                    РФ
+                                    Защита в Верховном суде РФ
                                 </div>
                                 <div class="service-desc">
                                     Подготовка кассационных жалоб и
@@ -1217,12 +1155,11 @@
                             </div>
                             <div class="service-content">
                                 <div class="service-name">
-                                    Ознакомление с материалами уголовного дела в
-                                    суде
+                                    Ознакомление с материалами дела в суде
                                 </div>
                                 <div class="service-desc">
-                                    Ознакомление с материалами уголовного дела в
-                                    суде.
+                                    Реализация права на ознакомление с
+                                    материалами уголовного дела в суде.
                                 </div>
                             </div>
                         </div>
@@ -1277,22 +1214,20 @@
                     </div>
                 </div>
 
-                <!-- ====== РАЗДЕЛ: Дела об административных правонарушениях ====== -->
-
-                <!-- Разделитель между разделами -->
+                <!-- Section divider -->
                 <div class="section-divider">
                     <span class="section-divider-label"
                         >Дела об административных правонарушениях</span
                     >
                 </div>
 
-                <!-- Заголовок раздела административных дел -->
+                <!-- Admin header -->
                 <div class="services-header" id="admin-section">
                     <h2 class="services-title">
                         Юридическая помощь по делам об административных
                         правонарушениях
                     </h2>
-                    <div class="services-subtitle">СПЕЦИАЛИЗАЦИЯ</div>
+                    <div class="services-subtitle">Специализация</div>
                     <div class="badge-services">
                         <i class="fas fa-balance-scale"></i> Защита на всех
                         стадиях производства по КоАП РФ
@@ -1309,7 +1244,7 @@
                     </p>
                 </div>
 
-                <!-- Категория admin-1: Досудебный этап -->
+                <!-- Admin Cat 1 -->
                 <div id="admin-1" class="service-category">
                     <h2 class="category-title">
                         1. Досудебный этап / административное расследование
@@ -1320,7 +1255,6 @@
                         административного расследования.
                     </div>
                     <div class="service-grid">
-                        <!-- 1.1 Консультация онлайн -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-video"></i>
@@ -1338,7 +1272,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 1.1 Консультация в офисе -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-building"></i>
@@ -1354,7 +1287,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 1.1 Письменное правовое заключение -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-file-signature"></i>
@@ -1370,7 +1302,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 1.2 Защита при задержании -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-user-lock"></i>
@@ -1387,7 +1318,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 1.3 Процессуальные документы -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-file-alt"></i>
@@ -1404,7 +1334,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 1.4 Ознакомление с материалами -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-folder-open"></i>
@@ -1421,7 +1350,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 1.5 Контроль процедуры -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-tasks"></i>
@@ -1439,7 +1367,7 @@
                     </div>
                 </div>
 
-                <!-- Категория admin-2: Судебная защита -->
+                <!-- Admin Cat 2 -->
                 <div id="admin-2" class="service-category">
                     <h2 class="category-title">
                         2. Судебная защита и рассмотрение дела по существу
@@ -1449,7 +1377,6 @@
                         уполномоченных административных органах.
                     </div>
                     <div class="service-grid">
-                        <!-- 2.1 Подготовка документов -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-pen-alt"></i>
@@ -1464,7 +1391,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 2.2 Представление в суде -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-gavel"></i>
@@ -1480,7 +1406,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 2.3 Представление в административных органах -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-landmark"></i>
@@ -1498,7 +1423,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 2.4 Смягчение наказания -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-balance-scale"></i>
@@ -1511,12 +1435,9 @@
                                     Сбор доказательств смягчающих обстоятельств
                                     (ст. 4.2 КоАП РФ) и обстоятельств,
                                     исключающих производство (ст. 24.5 КоАП РФ).
-                                    Подготовка позиции для назначения наказания
-                                    ниже низшего предела (ст. 4.1 КоАП РФ).
                                 </div>
                             </div>
                         </div>
-                        <!-- 2.5 Освобождение от ответственности -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-check-circle"></i>
@@ -1535,7 +1456,7 @@
                     </div>
                 </div>
 
-                <!-- Категория admin-3: Обжалование решений -->
+                <!-- Admin Cat 3 -->
                 <div id="admin-3" class="service-category">
                     <h2 class="category-title">3. Обжалование решений</h2>
                     <div class="category-description">
@@ -1543,7 +1464,6 @@
                         об административном правонарушении на всех уровнях.
                     </div>
                     <div class="service-grid">
-                        <!-- 3.1 Досудебное обжалование -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-file-upload"></i>
@@ -1560,7 +1480,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 3.2 Судебное обжалование -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-gavel"></i>
@@ -1578,7 +1497,6 @@
                                 </div>
                             </div>
                         </div>
-                        <!-- 3.3 Сопровождение жалобы -->
                         <div class="service-item">
                             <div class="service-icon">
                                 <i class="fas fa-users"></i>
@@ -1597,7 +1515,7 @@
                     </div>
                 </div>
 
-                <!-- Блок призыва к действию (CTA) -->
+                <!-- CTA Block -->
                 <div class="cta-block">
                     <div class="cta-text">
                         <h3>Нужна консультация?</h3>
@@ -1607,21 +1525,24 @@
                         </p>
                     </div>
                     <div class="cta-buttons">
-                        <a href="tel:+79512126396" class="cta-button">
-                            <i class="fas fa-phone-alt"></i> Позвонить
-                        </a>
+                        <a href="tel:+79512126396" class="cta-button"
+                            ><i class="fas fa-phone-alt"></i> Позвонить</a
+                        >
                         <button class="cta-button secondary open-modal-btn">
-                            <i class="fas fa-calendar-check"></i> Заявка
+                            <i class="fas fa-calendar-check"></i> Оставить
+                            заявку
                         </button>
                     </div>
                 </div>
 
-                <!-- Навигационные ссылки внизу -->
                 <div class="nav-links">
-                    <a href="/" class="nav-button">
-                        <i class="fas fa-home"></i> На главную
-                    </a>
-                    <button class="nav-button primary open-modal-btn">
+                    <a href="/" class="nav-button"
+                        ><i class="fas fa-home"></i> На главную</a
+                    >
+                    <button
+                        class="nav-button primary open-modal-btn"
+                        id="openModalBtn"
+                    >
                         <i class="fas fa-calendar-check"></i> Заявка на обратную
                         связь
                     </button>
@@ -1629,7 +1550,7 @@
             </div>
         </div>
 
-        <!-- Модальное окно -->
+        <!-- Modal -->
         <div class="modal" id="feedbackModal">
             <div class="modal-content">
                 <div class="modal-close" id="closeModalBtn">
@@ -1639,12 +1560,13 @@
                 <p class="modal-subtitle">
                     Заполните форму и я свяжусь с вами в ближайшее время
                 </p>
-
                 <form id="feedbackForm">
                     <div class="form-group">
                         <label class="form-label" for="name"
                             >Ваше имя
-                            <span style="color: #d93030">*</span></label
+                            <span style="color: var(--accent-gold)"
+                                >*</span
+                            ></label
                         >
                         <input
                             type="text"
@@ -1655,11 +1577,12 @@
                             required
                         />
                     </div>
-
                     <div class="form-group">
                         <label class="form-label" for="phone"
                             >Номер телефона
-                            <span style="color: #d93030">*</span></label
+                            <span style="color: var(--accent-gold)"
+                                >*</span
+                            ></label
                         >
                         <input
                             type="tel"
@@ -1670,7 +1593,6 @@
                             required
                         />
                     </div>
-
                     <div class="form-group">
                         <label class="form-label" for="message"
                             >Описание вопроса</label
@@ -1682,27 +1604,25 @@
                             placeholder="Опишите кратко вашу ситуацию или вопрос..."
                         ></textarea>
                     </div>
-
                     <button type="submit" class="submit-button">
                         <i class="fas fa-paper-plane"></i> Отправить заявку
                     </button>
                 </form>
-
                 <p
                     style="
                         font-size: 0.75rem;
-                        color: #9e9ea6;
+                        color: var(--text-muted);
                         margin-top: 16px;
                         text-align: center;
                     "
                 >
-                    Нажимая "Отправить", вы соглашаетесь на обработку
+                    Нажимая «Отправить», вы соглашаетесь на обработку
                     персональных данных
                 </p>
             </div>
         </div>
 
-        <!-- Попап-уведомление -->
+        <!-- Toast -->
         <div class="toast" id="successToast">
             <i class="fas fa-check-circle"></i>
             <div class="toast-content">
@@ -1716,31 +1636,29 @@
             </div>
         </div>
 
-        <!-- Боковая панель контактов -->
+        <!-- Contact Sidebar -->
         <div class="contact-sidebar" id="contactSidebar">
             <div class="contact-sidebar-panel">
-                <a href="tel:+79512126396" class="sidebar-btn phone">
-                    <i class="fas fa-phone-alt"></i>
-                    <span>+7 (951) 212-63-96</span>
-                </a>
-                <a
-                    href="https://t.me/advocatLetyaginaJulia"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="sidebar-btn tg"
+                <a href="tel:+79512126396" class="sidebar-btn phone"
+                    ><i class="fas fa-phone-alt"></i
+                    ><span>+7 (951) 212-63-96</span></a
                 >
-                    <i class="fab fa-telegram"></i>
-                    <span>Telegram-канал</span>
-                </a>
                 <a
                     href="https://t.me/Julia_Letyagina"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="sidebar-btn tg"
+                    ><i class="fab fa-telegram"></i
+                    ><span>Написать в Telegram</span></a
                 >
-                    <i class="fab fa-telegram"></i>
-                    <span>Написать в Telegram</span>
-                </a>
+                <a
+                    href="https://t.me/advocatLetyaginaJulia"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="sidebar-btn tg"
+                    ><i class="fab fa-telegram"></i
+                    ><span>Telegram-канал</span></a
+                >
                 <a
                     href="https://max.ru/u/f9LHodD0cOIP4poXBn1hm80lYnA66Lh5IZvTQq_Tu7xp1bm8me0ipFZlMsY"
                     target="_blank"
@@ -1755,7 +1673,7 @@
                     >
                         <defs>
                             <linearGradient
-                                id="maxGrad"
+                                id="maxGrad3"
                                 x1="0%"
                                 y1="0%"
                                 x2="100%"
@@ -1766,7 +1684,7 @@
                             </linearGradient>
                         </defs>
                         <path
-                            fill="url(#maxGrad)"
+                            fill="url(#maxGrad3)"
                             d="M634.4 0H365.6C64.5 0 0 64.6 0 365.6v268.8C0 935.5 64.6 1000 365.6 1000h268.8c301.1 0 365.6-64.6 365.6-365.6V365.6C1000 64.5 935.4 0 634.4 0"
                         />
                         <path
@@ -1787,7 +1705,6 @@
 
         <script src="main.js"></script>
         <script>
-            // Плавный скролл для всех якорных ссылок
             document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
                 anchor.addEventListener("click", function (e) {
                     e.preventDefault();

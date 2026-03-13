@@ -1,3 +1,6 @@
+/* Подключение CSS переменных */
+@import url("./variables.css");
+
 * {
     margin: 0;
     padding: 0;
@@ -12,7 +15,6 @@ button,
 a,
 summary {
     -webkit-tap-highlight-color: transparent;
-    /* Дополнительно для полноты */
     -webkit-touch-callout: none;
     -webkit-user-select: none;
     user-select: none;
@@ -20,261 +22,383 @@ summary {
 
 body {
     overflow-x: hidden;
-    background: #fafafa;
-    font-family:
-        "Inter",
-        -apple-system,
-        BlinkMacSystemFont,
-        "Segoe UI",
-        Roboto,
-        sans-serif;
+    background: var(--bg-body);
+    font-family: var(--font-primary);
     min-height: 100vh;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    padding: 20px;
-    line-height: 1.5;
-    color: #1d1d1f;
-    position: relative;
-    flex-direction: column;
+    display: block;
+    padding: 40px 20px;
+    line-height: 1.6;
+    color: var(--text-primary);
+    transition:
+        background 0.3s ease,
+        color 0.3s ease;
 }
+
+/* Subtle texture overlay */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(
+            ellipse at 20% 50%,
+            rgba(201, 168, 76, 0.04) 0%,
+            transparent 60%
+        ),
+        radial-gradient(
+            ellipse at 80% 20%,
+            rgba(139, 105, 20, 0.03) 0%,
+            transparent 50%
+        );
+    pointer-events: none;
+    z-index: 0;
+}
+
 .container {
-    max-width: 1000px;
+    max-width: 960px;
     width: 100%;
+    position: relative;
+    z-index: 1;
+    margin: 0 auto;
 }
+
+/* Nav header needs relative positioning for burger dropdown */
+.nav-header {
+    position: relative;
+}
+
+/* ─── Gold rule decorative element ─── */
+.gold-rule {
+    width: 48px;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent-gold), transparent);
+    margin: 20px 0;
+}
+
+/* ─── Card ─── */
 .card {
-    background: white;
-    border-radius: 0 0 32px 32px;
-    padding: 48px 40px;
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-    border: 1px solid #f0f0f0;
-    transition: all 0.2s ease;
+    background: var(--bg-card);
+    border-radius: 0 0 var(--radius-card) var(--radius-card);
+    padding: 56px 48px;
+    box-shadow: var(--shadow-card);
+    border: 1px solid var(--border-color);
+    border-top: none;
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
+
+/* Subtle decorative corner */
+.card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 180px;
+    height: 180px;
+    background: radial-gradient(
+        circle at top right,
+        rgba(201, 168, 76, 0.05) 0%,
+        transparent 70%
+    );
+    pointer-events: none;
+}
+
 .card-grid {
     display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 48px;
+    grid-template-columns: 260px 1fr;
+    gap: 56px;
     align-items: start;
 }
+
+/* ─── Photo Column ─── */
 .photo-col {
     text-align: center;
 }
+
 .photo-wrapper {
     position: relative;
-    margin-bottom: 16px;
+    margin-bottom: 20px;
+    display: inline-block;
 }
+
+/* Gold corner frame decoration */
+.photo-wrapper::before,
+.photo-wrapper::after {
+    content: "";
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    border-color: var(--accent-gold);
+    border-style: solid;
+    z-index: 2;
+}
+
+.photo-wrapper::before {
+    top: -6px;
+    left: -6px;
+    border-width: 2px 0 0 2px;
+}
+
+.photo-wrapper::after {
+    bottom: -6px;
+    right: -6px;
+    border-width: 0 2px 2px 0;
+}
+
 .avatar {
     width: 100%;
-    max-width: 240px;
-    max-height: 240px;
-    aspect-ratio: 1/1;
+    max-width: 220px;
+    height: 280px;
     object-fit: cover;
-    border-radius: 24px;
-    background: #e8e8ed;
+    object-position: top center;
+    border-radius: 2px;
+    background: var(--bg-input);
     display: block;
     margin: 0 auto;
-    filter: grayscale(20%);
-    transition: filter 0.3s;
+    filter: grayscale(15%) contrast(1.03);
+    transition: filter 0.4s ease;
 }
+
 .avatar:hover {
-    filter: grayscale(0%);
+    filter: grayscale(0%) contrast(1);
 }
+
 .badge {
-    font-size: 13px;
-    letter-spacing: 0.3px;
-    color: #6b6b70;
-    margin-top: 12px;
-    font-weight: 400;
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-top: 16px;
+    font-weight: 500;
+    font-family: var(--font-primary);
 }
+
 .badge i {
     margin-right: 6px;
-    color: #8e8e98;
+    color: var(--accent-gold);
 }
+
+/* ─── Info Column ─── */
 .info-col {
     display: flex;
     flex-direction: column;
-    gap: 24px;
+    gap: 28px;
+    padding-top: 8px;
 }
+
 .name {
-    font-size: 2.4rem;
+    font-family: var(--font-display);
+    font-size: 3rem;
     font-weight: 500;
-    letter-spacing: -0.02em;
-    color: #000;
-    line-height: 1.1;
-    margin-bottom: 4px;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    line-height: 1.05;
+    margin-bottom: 8px;
 }
+
 .profession {
-    font-size: 1rem;
-    font-weight: 400;
-    color: #6b6b70;
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--accent-gold);
     text-transform: uppercase;
-    letter-spacing: 1px;
-    margin-top: 4px;
+    letter-spacing: 2.5px;
+    margin-top: 6px;
 }
+
 .divider {
-    height: 2px;
-    background: #d4d4d4;
-    margin: 16px 0 8px;
+    height: 1px;
+    background: linear-gradient(
+        90deg,
+        var(--accent-gold) 0%,
+        var(--border-color) 40%,
+        transparent 100%
+    );
+    margin: 4px 0;
 }
+
+/* ─── Contacts ─── */
 .contacts-minimal {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    margin: 8px 0 16px;
+    gap: 12px;
 }
+
 .contact-row {
     display: flex;
     align-items: center;
-    gap: 12px;
-    font-size: 1rem;
-    color: #2c2c2e;
-    border-bottom: 1px solid #f0f0f0;
+    gap: 14px;
+    font-size: 0.95rem;
+    color: var(--text-secondary);
     padding-bottom: 12px;
+    border-bottom: 1px solid var(--border-color);
 }
+
 .contact-row:last-child {
     border-bottom: none;
 }
+
 .contact-row i {
-    width: 20px;
-    color: #8e8e98;
-    font-size: 1rem;
+    width: 18px;
+    color: var(--accent-gold);
+    font-size: 0.9rem;
     text-align: center;
 }
+
 .contact-row a {
-    color: #1d1d1f;
+    color: var(--text-secondary);
     text-decoration: none;
     font-weight: 400;
     transition: color 0.2s;
 }
+
 .contact-row a:hover {
-    color: #0066cc;
+    color: var(--link-color);
 }
-.contact-row span {
-    color: #3a3a3c;
-}
+
+/* ─── Address ─── */
 .address-minimal {
     display: flex;
     align-items: center;
-    gap: 12px;
-    background: #f9f9fb;
+    gap: 14px;
+    background: var(--bg-address);
     padding: 14px 18px;
-    border-radius: 16px;
-    font-size: 0.95rem;
-    color: #3a3a3c;
-    margin: 8px 0 12px;
-    transition: all 0.2s;
-    border: 1px solid transparent;
+    border-radius: var(--radius-card);
+    font-size: 0.9rem;
+    color: var(--text-secondary);
+    margin: 4px 0 8px;
+    transition: all 0.25s;
+    border: 1px solid var(--border-light);
     text-decoration: none;
     cursor: pointer;
 }
+
 .address-minimal:hover {
-    background: #f0f0f5;
-    border-color: #e0e0e5;
+    background: var(--bg-input);
+    border-color: var(--accent-gold);
 }
+
 .address-minimal i {
-    color: #8e8e98;
-    width: 20px;
+    color: var(--accent-gold);
+    width: 18px;
+    font-size: 0.9rem;
     transition: color 0.2s;
+    flex-shrink: 0;
 }
-.address-minimal:hover i {
-    color: #2a6c9e;
-}
+
 .address-minimal span {
-    color: #3a3a3c;
-    text-decoration: none;
+    color: var(--text-secondary);
 }
+
+/* ─── Action Buttons ─── */
 .actions {
     display: flex;
-    gap: 12px;
-    margin-top: 8px;
+    gap: 10px;
+    margin-top: 4px;
     flex-wrap: wrap;
 }
+
 .tg-link {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #f3f3f5;
-    color: #1d1d1f;
+    background: var(--bg-badge);
+    color: var(--text-primary);
     text-decoration: none;
-    padding: 14px 24px;
-    border-radius: 40px;
-    font-weight: 450;
-    font-size: 1rem;
-    transition: all 0.2s;
-    border: 1px solid #eaeaea;
+    padding: 13px 20px;
+    border-radius: var(--radius-button);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    transition: all 0.25s;
+    border: 1px solid var(--border-light);
     flex: 1 1 auto;
-    min-width: 160px;
+    min-width: 150px;
 }
+
 .tg-link i {
-    font-size: 1.2rem;
-    color: #2a6c9e;
+    font-size: 1.1rem;
+    color: var(--accent-gold);
 }
+
 .tg-link:hover {
-    background: #e9e9ed;
-    border-color: #cdcdd1;
+    background: var(--btn-secondary-hover);
+    border-color: var(--accent-gold);
     transform: translateY(-1px);
 }
+
 .booking-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #1d1d1f;
-    color: white;
+    background: var(--btn-primary-bg);
+    color: var(--text-white);
     text-decoration: none;
     padding: 14px 28px;
-    border-radius: 40px;
-    font-weight: 500;
-    font-size: 1rem;
-    transition: all 0.2s;
+    border-radius: var(--radius-button);
+    font-weight: 600;
+    font-size: 0.9rem;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    transition: all 0.25s;
     border: none;
     flex: 1 1 auto;
     min-width: 160px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    box-shadow: var(--shadow-button);
+    cursor: pointer;
 }
+
 .booking-button i {
-    font-size: 1.1rem;
-    color: #f0f0f0;
+    font-size: 1rem;
+    color: var(--btn-icon-color);
 }
+
 .booking-button:hover {
-    background: #000;
+    background: var(--btn-primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    box-shadow: var(--shadow-button-hover);
 }
+
 .booking-button:active {
     transform: translateY(0);
 }
-/* Стили для кнопки обратной связи */
+
+/* ─── Feedback Button ─── */
 .feedback-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #f3f3f5;
-    color: #1d1d1f;
+    background: var(--btn-feedback-bg);
+    color: var(--text-primary);
     text-decoration: none;
     padding: 14px 24px;
-    border-radius: 40px;
-    font-weight: 450;
-    font-size: 1rem;
-    transition: all 0.2s;
-    border: 1px solid #eaeaea;
+    border-radius: var(--radius-button);
+    font-weight: 500;
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
+    transition: all 0.25s;
+    border: 1px solid var(--border-light);
     width: 100%;
     margin-top: 8px;
     box-sizing: border-box;
     cursor: pointer;
 }
+
 .feedback-button i {
-    font-size: 1.1rem;
-    color: #2a6c9e;
+    font-size: 1rem;
+    color: var(--accent-gold);
 }
+
 .feedback-button:hover {
-    background: #e9e9ed;
-    border-color: #cdcdd1;
+    background: var(--btn-feedback-hover);
+    border-color: var(--accent-gold);
     transform: translateY(-1px);
 }
-/* Стили для модального окна */
+
+/* ─── Modal ─── */
 .modal {
     display: none;
     position: fixed;
@@ -283,39 +407,44 @@ body {
     top: 0;
     width: 100%;
     height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    backdrop-filter: blur(5px);
+    background-color: rgba(17, 17, 16, 0.65);
+    backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
+
 .modal.show {
     display: flex;
     opacity: 1;
 }
+
 .modal-content {
-    background: white;
-    border-radius: 32px;
-    padding: 40px;
-    max-width: 500px;
+    background: var(--bg-modal);
+    border-radius: var(--radius-modal);
+    padding: 48px 44px;
+    max-width: 480px;
     width: 90%;
     position: relative;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
-    transform: scale(0.9);
-    transition: transform 0.3s ease;
-    border: 1px solid #f0f0f0;
+    box-shadow: var(--shadow-modal);
+    transform: translateY(16px);
+    transition: transform 0.35s ease;
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-gold);
 }
+
 .modal.show .modal-content {
-    transform: scale(1);
+    transform: translateY(0);
 }
+
 .modal-close {
     position: absolute;
-    right: 24px;
-    top: 24px;
-    font-size: 24px;
+    right: 20px;
+    top: 20px;
+    font-size: 18px;
     cursor: pointer;
-    color: #8e8e98;
+    color: var(--text-light);
     transition: color 0.2s;
     width: 32px;
     height: 32px;
@@ -323,310 +452,219 @@ body {
     align-items: center;
     justify-content: center;
     border-radius: 50%;
-    background: #f3f3f5;
+    background: var(--bg-badge);
 }
+
 .modal-close:hover {
-    color: #1d1d1f;
-    background: #e9e9ed;
+    color: var(--text-primary);
+    background: var(--btn-secondary-hover);
 }
+
 .modal-title {
-    font-size: 1.8rem;
+    font-family: var(--font-display);
+    font-size: 1.9rem;
     font-weight: 500;
-    letter-spacing: -0.02em;
-    color: #000;
-    margin-bottom: 8px;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-bottom: 6px;
 }
+
 .modal-subtitle {
-    color: #6b6b70;
-    font-size: 0.95rem;
-    margin-bottom: 28px;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+    margin-bottom: 32px;
+    letter-spacing: 0.2px;
 }
+
 .form-group {
     margin-bottom: 20px;
 }
+
 .form-label {
     display: block;
-    font-size: 0.9rem;
-    font-weight: 500;
-    color: #3a3a3c;
-    margin-bottom: 6px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+    margin-bottom: 8px;
 }
+
 .form-input,
 .form-textarea {
     width: 100%;
     padding: 14px 18px;
-    border: 1px solid #eaeaea;
-    border-radius: 16px;
-    font-size: 1rem;
-    font-family: inherit;
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-button);
+    font-size: 0.95rem;
+    font-family: var(--font-primary);
     transition: all 0.2s;
-    background: #f9f9fb;
+    background: var(--bg-input);
+    color: var(--text-primary);
 }
+
 .form-input:focus,
 .form-textarea:focus {
     outline: none;
-    border-color: #2a6c9e;
-    background: white;
-    box-shadow: 0 0 0 3px rgba(42, 108, 158, 0.1);
+    border-color: var(--accent-gold);
+    background: var(--bg-card);
+    box-shadow: 0 0 0 3px rgba(201, 168, 76, 0.12);
 }
+
 .form-textarea {
     resize: vertical;
     min-height: 100px;
 }
+
 .submit-button {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     gap: 10px;
-    background: #1d1d1f;
-    color: white;
+    background: var(--btn-primary-bg);
+    color: var(--btn-icon-color);
     border: none;
     padding: 16px 28px;
-    border-radius: 40px;
-    font-weight: 500;
-    font-size: 1rem;
+    border-radius: var(--radius-button);
+    font-weight: 600;
+    font-size: 0.85rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
     width: 100%;
     cursor: pointer;
-    transition: all 0.2s;
-    margin-top: 12px;
+    transition: all 0.25s;
+    box-shadow: var(--shadow-button);
 }
+
 .submit-button:hover {
-    background: #000;
-    transform: translateY(-2px);
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    background: var(--btn-primary-hover);
+    box-shadow: var(--shadow-button-hover);
+    transform: translateY(-1px);
 }
+
 .submit-button:active {
     transform: translateY(0);
 }
-.submit-button i {
-    font-size: 1.1rem;
-}
-/* Стили для попап-уведомления */
+
+/* ─── Toast ─── */
 .toast {
     position: fixed;
-    bottom: 30px;
-    right: 30px;
-    background: #1d1d1f;
-    color: white;
-    padding: 16px 24px;
-    border-radius: 60px;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+    bottom: 32px;
+    right: 32px;
+    max-width: 360px;
+    background: var(--toast-bg);
+    color: var(--toast-title);
+    border-radius: var(--radius-card);
+    padding: 20px 24px;
     display: flex;
-    align-items: center;
-    gap: 12px;
-    transform: translateY(100px);
-    opacity: 0;
-    transition: all 0.3s ease;
+    align-items: flex-start;
+    gap: 14px;
+    box-shadow: var(--shadow-toast);
+    border: 1px solid var(--toast-border);
+    border-left: 3px solid var(--accent-gold);
     z-index: 2000;
-    max-width: 400px;
-    border: 1px solid #3a3a3c;
+    opacity: 0;
+    transform: translateY(12px) scale(0.97);
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease;
+    pointer-events: none;
 }
+
 .toast.show {
-    transform: translateY(0);
     opacity: 1;
+    transform: translateY(0) scale(1);
+    pointer-events: auto;
 }
-.toast i {
+
+.toast > i {
     font-size: 1.3rem;
-    color: #4caf50;
-}
-.toast-content {
-    flex: 1;
-}
-.toast-title {
-    font-weight: 600;
-    font-size: 1rem;
-    margin-bottom: 4px;
-}
-.toast-message {
-    font-size: 0.9rem;
-    color: #b0b0b0;
-}
-.toast-close {
-    color: #8e8e98;
-    cursor: pointer;
-    font-size: 1.1rem;
-    transition: color 0.2s;
-    width: 28px;
-    height: 28px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    background: #2c2c2e;
-}
-.toast-close:hover {
-    color: white;
-    background: #3a3a3c;
-}
-.license {
-    margin-top: 24px;
-    font-size: 0.8rem;
-    color: #9e9ea6;
-    border-top: 1px solid #efeff1;
-    padding-top: 20px;
-    display: flex;
-    justify-content: flex-start;
-    flex-wrap: wrap;
-    gap: 20px;
-}
-@media (max-width: 750px) {
-    .card-grid {
-        grid-template-columns: 1fr;
-        gap: 24px;
-    }
-    .photo-col {
-        max-width: 260px;
-        margin: 0 auto;
-    }
-    .card {
-        padding: 32px 24px;
-    }
-    .name {
-        font-size: 2.2rem;
-    }
-    .modal-content {
-        padding: 32px 24px;
-    }
-    .toast {
-        bottom: 20px;
-        right: 20px;
-        left: 20px;
-        max-width: none;
-    }
-}
-@media (max-width: 600px) {
-    .actions {
-        flex-direction: column;
-    }
-    .tg-link,
-    .booking-button,
-    .feedback-button {
-        width: 100%;
-    }
-    .modal-title {
-        font-size: 1.5rem;
-    }
-}
-@media (max-width: 480px) {
-    .card {
-        padding: 24px 18px;
-        border-radius: 0 0 24px 24px;
-    }
-    .name {
-        font-size: 1.9rem;
-    }
-    .license {
-        flex-direction: column;
-        gap: 10px;
-    }
-    .modal-content {
-        padding: 24px 18px;
-        border-radius: 24px;
-    }
-}
-.text-small {
-    font-size: 0.85rem;
-    color: #7c7c82;
-}
-
-/* ─── Breadcrumb ─── */
-.breadcrumb {
-    display: flex;
-    align-items: center;
-    gap: 8px;
-    font-size: 0.875rem;
-    margin-bottom: 28px;
-    flex-wrap: wrap;
-    list-style: none;
-    padding: 0;
-}
-
-.breadcrumb-link {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    color: #8e8e98;
-    text-decoration: none;
-    font-weight: 400;
-    transition: color 0.2s;
-    white-space: nowrap;
-}
-
-.breadcrumb-link i {
-    font-size: 0.8rem;
-}
-
-.breadcrumb-link:hover {
-    color: #0066cc;
-}
-
-.breadcrumb-sep {
-    color: #d1d1d6;
-    font-size: 0.7rem;
-    display: flex;
-    align-items: center;
+    color: var(--icon-toast);
+    margin-top: 2px;
     flex-shrink: 0;
 }
 
-.breadcrumb-current {
-    color: #1d1d1f;
-    font-weight: 450;
-    white-space: nowrap;
+.toast-content {
+    flex: 1;
 }
 
-/* ─── FAQ карточка (главная страница) ─── */
-.faq-card {
-    background: white;
-    border-radius: 32px;
-    padding: 40px;
-    box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.05);
-    border: 1px solid #f0f0f0;
-    margin-top: 20px;
+.toast-title {
+    font-weight: 600;
+    font-size: 0.95rem;
+    color: var(--toast-title);
+    margin-bottom: 3px;
+    letter-spacing: 0.2px;
 }
 
-.faq-card-title {
-    font-size: 1.4rem;
-    font-weight: 500;
-    letter-spacing: -0.01em;
-    color: #1d1d1f;
-    margin-bottom: 20px;
+.toast-message {
+    font-size: 0.85rem;
+    color: var(--toast-message);
+    line-height: 1.5;
+}
+
+.toast-close {
+    cursor: pointer;
+    color: var(--toast-message);
+    background: var(--toast-close-bg);
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
     display: flex;
     align-items: center;
-    gap: 10px;
+    justify-content: center;
+    font-size: 0.75rem;
+    flex-shrink: 0;
+    transition: background 0.2s;
+}
+
+.toast-close:hover {
+    background: var(--toast-close-hover);
+}
+
+/* ─── FAQ ─── */
+.faq-card-title {
+    font-family: var(--font-display);
+    font-size: 1.5rem;
+    font-weight: 500;
+    letter-spacing: -0.01em;
+    color: var(--text-primary);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .faq-card-title i {
-    color: #2a6c9e;
-    font-size: 1.2rem;
+    color: var(--accent-gold);
+    font-size: 1.1rem;
 }
 
-/* ─── FAQ аккордеон (общие стили) ─── */
 .faq-list {
     display: flex;
     flex-direction: column;
-    gap: 10px;
+    gap: 8px;
 }
 
 details.faq-item {
-    background: #f9f9fb;
-    border: 1px solid #eaeaea;
-    border-radius: 16px;
+    background: var(--faq-bg);
+    border: 1px solid var(--faq-border);
+    border-radius: var(--radius-faq);
     overflow: hidden;
     transition:
-        border-color 0.2s,
-        background 0.2s;
+        border-color 0.25s,
+        background 0.25s;
 }
 
 details.faq-item[open] {
-    border-color: #cdcdd1;
-    background: #ffffff;
+    border-color: var(--faq-open-border);
+    background: var(--faq-open-bg);
 }
 
 summary.faq-question {
-    padding: 18px 20px;
-    font-size: 1rem;
+    padding: 18px 22px;
+    font-size: 0.95rem;
     font-weight: 500;
-    color: #1d1d1f;
+    color: var(--faq-question);
     cursor: pointer;
     list-style: none;
     display: flex;
@@ -635,6 +673,7 @@ summary.faq-question {
     gap: 12px;
     user-select: none;
     -webkit-user-select: none;
+    letter-spacing: 0.1px;
 }
 
 summary.faq-question::-webkit-details-marker {
@@ -645,8 +684,8 @@ summary.faq-question::after {
     content: "\f078";
     font-family: "Font Awesome 6 Free";
     font-weight: 900;
-    font-size: 0.75rem;
-    color: #8e8e98;
+    font-size: 0.7rem;
+    color: var(--accent-gold);
     transition: transform 0.25s ease;
     flex-shrink: 0;
 }
@@ -656,43 +695,33 @@ details.faq-item[open] summary.faq-question::after {
 }
 
 summary.faq-question:hover {
-    color: #0066cc;
+    color: var(--icon-faq-hover);
 }
 
 .faq-answer {
-    padding: 0 20px 18px;
-    font-size: 0.95rem;
-    color: #3a3a3c;
-    line-height: 1.75;
+    padding: 0 22px 20px;
+    font-size: 0.92rem;
+    color: var(--faq-answer);
+    line-height: 1.8;
 }
 
-@media (max-width: 480px) {
-    .faq-card {
-        padding: 24px 18px;
-        border-radius: 24px;
-    }
-    .faq-card-title {
-        font-size: 1.2rem;
-    }
-}
-
-/* ─── Кнопка «Наверх» ─── */
+/* ─── Scroll Top Button ─── */
 .scroll-top-btn {
     position: fixed;
     bottom: 32px;
     right: 32px;
-    width: 48px;
-    height: 48px;
-    background: #1d1d1f;
-    color: white;
+    width: 46px;
+    height: 46px;
+    background: var(--btn-primary-bg);
+    color: var(--btn-icon-color);
     border: none;
     border-radius: 50%;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 1.1rem;
+    font-size: 1rem;
     cursor: pointer;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.18);
+    box-shadow: var(--shadow-button);
     opacity: 0;
     pointer-events: none;
     transform: translateY(12px);
@@ -710,8 +739,8 @@ summary.faq-question:hover {
 }
 
 .scroll-top-btn:hover {
-    background: #000;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    background: var(--btn-primary-hover);
+    box-shadow: var(--shadow-button-hover);
     transform: translateY(-2px);
 }
 
@@ -719,17 +748,7 @@ summary.faq-question:hover {
     transform: translateY(0);
 }
 
-@media (max-width: 480px) {
-    .scroll-top-btn {
-        bottom: 20px;
-        right: 20px;
-        width: 44px;
-        height: 44px;
-        font-size: 1rem;
-    }
-}
-
-/* ─── Боковая панель контактов (services, about) ─── */
+/* ─── Contact Sidebar ─── */
 .contact-sidebar {
     position: fixed;
     right: 0;
@@ -740,12 +759,11 @@ summary.faq-question:hover {
     align-items: center;
 }
 
-/* Вкладка-триггер справа */
 .contact-sidebar-tab {
-    background: #1d1d1f;
-    color: white;
+    background: var(--sidebar-tab-bg);
+    color: var(--text-white);
     padding: 16px 10px;
-    border-radius: 12px 0 0 12px;
+    border-radius: var(--radius-sidebar) 0 0 var(--radius-sidebar);
     cursor: pointer;
     display: flex;
     flex-direction: column;
@@ -754,40 +772,38 @@ summary.faq-question:hover {
     user-select: none;
     -webkit-user-select: none;
     transition: background 0.2s;
-    box-shadow: -4px 0 16px rgba(0, 0, 0, 0.15);
+    box-shadow: var(--shadow-sidebar);
     flex-shrink: 0;
 }
 
 .contact-sidebar-tab:hover {
-    background: #000;
+    background: var(--sidebar-tab-hover);
 }
 
 .contact-sidebar-tab i {
     font-size: 1.1rem;
 }
 
-/* Текст «Связаться» вертикально */
 .contact-sidebar-tab span {
-    font-size: 0.65rem;
+    font-size: 0.6rem;
     writing-mode: vertical-rl;
     text-orientation: mixed;
     transform: rotate(180deg);
-    letter-spacing: 1.5px;
+    letter-spacing: 2px;
     text-transform: uppercase;
-    font-weight: 500;
+    font-weight: 600;
 }
 
-/* Выдвигающаяся панель с кнопками */
 .contact-sidebar-panel {
     display: none;
     flex-direction: column;
     gap: 8px;
-    background: white;
+    background: var(--sidebar-panel-bg);
     padding: 16px;
-    box-shadow: -4px 0 24px rgba(0, 0, 0, 0.1);
-    border: 1px solid #f0f0f0;
+    box-shadow: var(--shadow-sidebar);
+    border: 1px solid var(--sidebar-panel-border);
     border-right: none;
-    border-radius: 16px 0 0 16px;
+    border-radius: var(--radius-sidebar) 0 0 var(--radius-sidebar);
 }
 
 .contact-sidebar.open .contact-sidebar-panel {
@@ -806,21 +822,22 @@ summary.faq-question:hover {
     }
 }
 
-/* Кнопки внутри панели */
 .sidebar-btn {
     display: flex;
     align-items: center;
     gap: 10px;
     padding: 12px 16px;
-    border-radius: 12px;
+    border-radius: var(--radius-sidebar);
     text-decoration: none;
-    font-size: 0.9rem;
-    font-weight: 450;
+    font-size: 0.88rem;
+    font-weight: 500;
+    letter-spacing: 0.2px;
     transition: all 0.2s;
-    background: #1d1d1f;
-    color: white;
-    border: 1px solid #2c2c2e;
+    background: var(--btn-sidebar-bg);
+    color: var(--btn-sidebar-phone-color);
+    border: 1px solid var(--btn-sidebar-border);
     white-space: nowrap;
+    cursor: pointer;
 }
 
 .sidebar-btn i {
@@ -831,17 +848,11 @@ summary.faq-question:hover {
 }
 
 .sidebar-btn:hover {
-    background: #000;
-    border-color: #3a3a3c;
+    background: var(--btn-sidebar-hover);
     transform: translateX(-2px);
 }
 
-.sidebar-btn.phone i,
-.sidebar-btn.tg i {
-    color: white;
-}
-
-/* MAX иконка (инлайн SVG) */
+/* ─── MAX icon ─── */
 .max-icon {
     width: 20px;
     height: 20px;
@@ -854,7 +865,150 @@ summary.faq-question:hover {
     height: 18px;
 }
 
-/* Адаптив для мобильных */
+/* ─── License / Footer info ─── */
+.license {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    letter-spacing: 0.2px;
+    margin-top: 40px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border-color);
+}
+
+.license span {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.license i {
+    color: var(--accent-gold);
+}
+
+/* ─── Text small ─── */
+.text-small {
+    font-size: 0.82rem;
+    color: var(--text-small);
+}
+
+/* ─── Breadcrumb ─── */
+.breadcrumb {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 0.82rem;
+    margin-bottom: 28px;
+    flex-wrap: wrap;
+    list-style: none;
+    padding: 0;
+    letter-spacing: 0.3px;
+}
+
+.breadcrumb-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    color: var(--text-light);
+    text-decoration: none;
+    font-weight: 400;
+    transition: color 0.2s;
+    white-space: nowrap;
+}
+
+.breadcrumb-link:hover {
+    color: var(--link-color);
+}
+
+.breadcrumb-sep {
+    color: var(--border-subtle);
+    font-size: 0.7rem;
+    display: flex;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+.breadcrumb-current {
+    color: var(--text-primary);
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+/* ─── Responsive ─── */
+@media (max-width: 768px) {
+    body {
+        padding: 20px 12px;
+    }
+
+    .card {
+        padding: 36px 28px;
+    }
+
+    .card-grid {
+        grid-template-columns: 1fr;
+        gap: 36px;
+    }
+
+    .photo-col {
+        text-align: center;
+    }
+
+    .photo-wrapper {
+        display: inline-block;
+    }
+
+    .avatar {
+        max-width: 200px;
+        height: 240px;
+    }
+
+    .name {
+        font-size: 2.6rem;
+    }
+}
+
+@media (max-width: 600px) {
+    .actions {
+        flex-direction: column;
+    }
+
+    .tg-link,
+    .booking-button,
+    .feedback-button {
+        width: 100%;
+        min-width: unset;
+    }
+
+    .modal-title {
+        font-size: 1.6rem;
+    }
+
+    .toast {
+        bottom: 16px;
+        right: 16px;
+        left: 16px;
+        max-width: none;
+    }
+}
+
+@media (max-width: 480px) {
+    .card {
+        padding: 28px 20px;
+    }
+
+    .name {
+        font-size: 2.2rem;
+    }
+
+    .modal-content {
+        padding: 32px 24px;
+    }
+
+    .scroll-top-btn {
+        bottom: 20px;
+        right: 20px;
+    }
+}
+
 @media (max-width: 600px) {
     .contact-sidebar-tab {
         padding: 12px 8px;

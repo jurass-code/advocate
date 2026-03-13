@@ -12,7 +12,7 @@
         />
         <meta
             name="keywords"
-            content="адвокат по уголовным делам санкт петербург, адвокат по семейным делам спб, уголовный адвокат онлайн, консультация адвоката"
+            content="адвокат, юрист, адвокат в г. Санкт-Петербурге, адвокат в СПб, адвокат в Питере, рейтинг адвокатов, адвокат по уголовным делам, адвокат по наркотикам, адвокат по убийствам, хороший адвокат, грамотный адвокат, лучший адвокат, адвокат по ДТП, адвокат по тяжким преступлениям"
         />
         <meta
             property="og:title"
@@ -54,7 +54,6 @@
         <meta name="geo.placename" content="Санкт-Петербург" />
         <meta name="geo.position" content="59.9311;30.3609" />
         <meta name="ICBM" content="59.9311, 30.3609" />
-
         <meta
             name="robots"
             content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
@@ -83,10 +82,20 @@
             href="https://cdnjs.cloudflare.com"
             crossorigin
         />
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Mulish:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+        />
         <link
             rel="stylesheet"
             href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
         />
+        <link rel="stylesheet" href="variables.css" />
+        <link rel="stylesheet" href="styles.css" />
+        <link rel="stylesheet" href="navigation.css" />
+
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -187,9 +196,6 @@
                 ]
             }
         </script>
-        <link rel="stylesheet" href="styles.css" />
-        <link rel="stylesheet" href="navigation.css" />
-
         <script type="application/ld+json">
             {
                 "@context": "https://schema.org",
@@ -257,7 +263,6 @@
                 "https://mc.yandex.ru/metrika/tag.js?id=107096183",
                 "ym",
             );
-
             ym(107096183, "init", {
                 ssr: true,
                 webvisor: true,
@@ -279,30 +284,25 @@
         ></noscript>
         <!-- /Yandex.Metrika counter -->
     </head>
-    <body>
+    <body class="theme-light">
         <div class="container">
+            <!-- Navigation Header -->
             <header class="nav-header">
                 <a href="/" class="nav-logo">
                     <span class="logo-icon">ЮЛ</span>
-                    <span>Адвокат СПб</span>
+                    <span>Юлия Летягина</span>
                 </a>
                 <nav class="nav-menu">
                     <ul>
-                        <li>
-                            <a href="/" class="nav-link">Главная</a>
-                        </li>
-                        <li>
-                            <a href="/about" class="nav-link">Обо мне</a>
-                        </li>
-                        <li>
-                            <a href="/services" class="nav-link">Услуги</a>
-                        </li>
+                        <li><a href="/" class="nav-link">Главная</a></li>
+                        <li><a href="/about" class="nav-link">Обо мне</a></li>
+                        <li><a href="/services" class="nav-link">Услуги</a></li>
                     </ul>
                 </nav>
                 <div class="nav-contact">
-                    <a href="tel:+79512126396" class="nav-phone"
-                        ><i class="fas fa-phone-alt"></i> +7 (951) 212-63-96</a
-                    >
+                    <a href="tel:+79512126396" class="nav-phone">
+                        <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
+                    </a>
                     <button
                         class="booking-button open-modal-btn"
                         aria-label="Оставить заявку"
@@ -319,34 +319,35 @@
                         <span></span>
                     </button>
                 </div>
-            </header>
-            <!-- Выпадающее меню для мобильных -->
-            <div class="burger-dropdown" id="burgerDropdown">
-                <nav class="burger-nav">
-                    <ul>
-                        <li>
-                            <a href="/" class="nav-link">Главная</a>
-                        </li>
-                        <li>
-                            <a href="/about" class="nav-link">Обо мне</a>
-                        </li>
-                        <li>
-                            <a href="/services" class="nav-link">Услуги</a>
-                        </li>
-                    </ul>
-                </nav>
-                <div class="burger-contacts">
-                    <a href="tel:+79512126396" class="burger-phone">
-                        <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
-                    </a>
-                    <button class="booking-button open-modal-btn">
-                        <i class="fas fa-calendar-check"></i> Оставить заявку
-                    </button>
+                <!-- Burger Dropdown (inside header for correct absolute positioning) -->
+                <div class="burger-dropdown" id="burgerDropdown">
+                    <nav class="burger-nav">
+                        <ul>
+                            <li><a href="/" class="nav-link">Главная</a></li>
+                            <li>
+                                <a href="/about" class="nav-link">Обо мне</a>
+                            </li>
+                            <li>
+                                <a href="/services" class="nav-link">Услуги</a>
+                            </li>
+                        </ul>
+                    </nav>
+                    <div class="burger-contacts">
+                        <a href="tel:+79512126396" class="burger-phone">
+                            <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
+                        </a>
+                        <button class="booking-button open-modal-btn">
+                            <i class="fas fa-calendar-check"></i> Оставить
+                            заявку
+                        </button>
+                    </div>
                 </div>
-            </div>
+            </header>
 
+            <!-- Main Card -->
             <div class="card">
                 <div class="card-grid">
+                    <!-- Photo Column -->
                     <div class="photo-col">
                         <div class="photo-wrapper">
                             <img
@@ -364,66 +365,73 @@
                             адвокатов № 47/3057
                         </div>
                     </div>
+
+                    <!-- Info Column -->
                     <div class="info-col">
                         <div>
                             <h1 class="name">Юлия Летягина</h1>
                             <div class="profession">
-                                Адвокат по уголовным делам в Санкт-Петербурге
+                                Адвокат по уголовным делам · Санкт-Петербург
                             </div>
                             <div class="divider"></div>
                         </div>
+
                         <div class="contacts-minimal">
                             <div class="contact-row">
-                                <i class="fas fa-phone"></i
-                                ><a href="tel:+79512126396"
+                                <i class="fas fa-phone"></i>
+                                <a href="tel:+79512126396"
                                     >+7 (951) 212-63-96</a
                                 >
                             </div>
                             <div class="contact-row">
-                                <i class="fas fa-envelope"></i
-                                ><a href="mailto:advocate.letyagina@yandex.ru"
+                                <i class="fas fa-envelope"></i>
+                                <a href="mailto:advocate.letyagina@yandex.ru"
                                     >advocate.letyagina@yandex.ru</a
                                 >
                             </div>
                         </div>
+
                         <div>
                             <a
                                 href="https://2gis.ru/spb/firm/70000001111711249"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="address-minimal"
-                                ><i class="fas fa-location-dot"></i
-                                ><span
-                                    >Санкт-Петербург, Проспект КИМа, 6</span
-                                ></a
                             >
+                                <i class="fas fa-location-dot"></i>
+                                <span>Санкт-Петербург, Проспект КИМа, 6</span>
+                            </a>
                             <a
                                 href="https://go.2gis.com/KWFff"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="address-minimal"
-                                ><i class="fas fa-location-dot"></i
-                                ><span
+                            >
+                                <i class="fas fa-location-dot"></i>
+                                <span
                                     >Санкт-Петербург, Лиговский проспект,
                                     73</span
-                                ></a
-                            >
+                                >
+                            </a>
                         </div>
+
                         <div class="actions">
                             <a
                                 href="https://t.me/Julia_Letyagina"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="tg-link"
-                                ><i class="fab fa-telegram"></i>
-                                Написать мне в Telegram
+                            >
+                                <i class="fab fa-telegram"></i>
+                                Написать в Telegram
                             </a>
                             <a
                                 href="https://max.ru/u/f9LHodD0cOIP4poXBn1hm80lYnA66Lh5IZvTQq_Tu7xp1bm8me0ipFZlMsY"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="tg-link"
-                                ><svg
+                            >
+                                <svg
                                     class="max-icon"
                                     xmlns="http://www.w3.org/2000/svg"
                                     viewBox="0 0 1000 1000"
@@ -458,18 +466,19 @@
                                         clip-rule="evenodd"
                                     />
                                 </svg>
-                                Написать мне в MAX
+                                Написать в MAX
                             </a>
                             <a
                                 href="https://t.me/advocatLetyaginaJulia"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 class="tg-link"
-                                ><i class="fab fa-telegram"></i>
+                            >
+                                <i class="fab fa-telegram"></i>
                                 Telegram-канал
                             </a>
                         </div>
-                        <!-- Кнопка открытия модального окна -->
+
                         <button
                             class="booking-button open-modal-btn"
                             id="openModalBtn"
@@ -479,13 +488,9 @@
                         </button>
                     </div>
                 </div>
-                <div
-                    style="
-                        display: flex;
-                        flex-direction: column;
-                        margin-top: 48px;
-                    "
-                >
+
+                <!-- FAQ Section -->
+                <div style="margin-top: 56px">
                     <h2 class="faq-card-title">
                         <i class="fas fa-question-circle"></i>
                         Ответы на часто задаваемые вопросы
@@ -532,32 +537,18 @@
                             </summary>
                             <div class="faq-answer">
                                 Да, можете. Я практикующий адвокат и вся
-                                информация, сообщенная мне защищена адвокатской
+                                информация, сообщенная мне, защищена адвокатской
                                 тайной. Это не просто правило вежливости, а
                                 строгая норма закона (ст. 8 ФЗ «Об адвокатской
                                 деятельности и адвокатуре в Российской
-                                Федерации»). Адвокатской тайной являются любые
-                                сведения, связанные с оказанием адвокатом
-                                юридической помощи своему доверителю. Адвокат не
-                                может быть вызван и допрошен в качестве
-                                свидетеля об обстоятельствах, ставших ему
-                                известными в связи с обращением к нему за
-                                юридической помощью или в связи с ее оказанием.
-                                Проведение оперативно-розыскных мероприятий и
-                                следственных действий в отношении адвоката (в
-                                том числе в жилых и служебных помещениях,
-                                используемых им для осуществления адвокатской
-                                деятельности) допускается только на основании
-                                судебного решения. Полученные в ходе
-                                оперативно-розыскных мероприятий или
-                                следственных действий сведения, предметы и
-                                документы могут быть использованы в качестве
-                                доказательств обвинения только в тех случаях,
-                                когда они не входят в производство адвоката по
-                                делам его доверителей.
+                                Федерации»). Адвокат не может быть вызван и
+                                допрошен в качестве свидетеля об
+                                обстоятельствах, ставших ему известными в связи
+                                с обращением к нему за юридической помощью.
                             </div>
                         </details>
                     </div>
+
                     <div
                         class="license"
                         style="
@@ -566,6 +557,7 @@
                             width: 100%;
                             gap: 14px;
                             text-align: center;
+                            flex-wrap: wrap;
                         "
                     >
                         <span
@@ -577,17 +569,15 @@
                                 display: flex;
                                 justify-content: center;
                                 width: 100%;
-                                gap: 14px;
+                                gap: 20px;
                                 flex-wrap: wrap;
                             "
                         >
                             <span
-                                ><i
-                                    class="far fa-clock"
-                                    style="margin-right: 6px"
-                                ></i>
-                                Пн–Пт: 10:00 – 20:00</span
-                            ><span
+                                ><i class="far fa-clock"></i> Пн–Пт: 10:00 –
+                                20:00</span
+                            >
+                            <span
                                 ><i class="fas fa-globe"></i> Онлайн по всему
                                 миру</span
                             >
@@ -597,7 +587,7 @@
             </div>
         </div>
 
-        <!-- Модальное окно с формой обратной связи -->
+        <!-- Modal -->
         <div class="modal" id="feedbackModal">
             <div class="modal-content">
                 <div class="modal-close" id="closeModalBtn">
@@ -612,7 +602,7 @@
                     <div class="form-group">
                         <label class="form-label" for="name"
                             >Ваше имя
-                            <span style="color: #d93030">*</span></label
+                            <span style="color: #c9a84c">*</span></label
                         >
                         <input
                             type="text"
@@ -623,11 +613,10 @@
                             required
                         />
                     </div>
-
                     <div class="form-group">
                         <label class="form-label" for="phone"
                             >Номер телефона
-                            <span style="color: #d93030">*</span></label
+                            <span style="color: #c9a84c">*</span></label
                         >
                         <input
                             type="tel"
@@ -638,7 +627,6 @@
                             required
                         />
                     </div>
-
                     <div class="form-group">
                         <label class="form-label" for="message"
                             >Описание вопроса</label
@@ -650,7 +638,6 @@
                             placeholder="Опишите кратко вашу ситуацию или вопрос..."
                         ></textarea>
                     </div>
-
                     <button type="submit" class="submit-button">
                         <i class="fas fa-paper-plane"></i> Отправить заявку
                     </button>
@@ -659,18 +646,19 @@
                 <p
                     style="
                         font-size: 0.75rem;
-                        color: #9e9ea6;
+                        color: var(--text-muted);
                         margin-top: 16px;
                         text-align: center;
+                        letter-spacing: 0.2px;
                     "
                 >
-                    Нажимая "Отправить", вы соглашаетесь на обработку
+                    Нажимая «Отправить», вы соглашаетесь на обработку
                     персональных данных
                 </p>
             </div>
         </div>
 
-        <!-- Попап-уведомление об успешной отправке -->
+        <!-- Toast -->
         <div class="toast" id="successToast">
             <i class="fas fa-check-circle"></i>
             <div class="toast-content">
@@ -683,6 +671,7 @@
                 <i class="fas fa-times"></i>
             </div>
         </div>
+
         <script src="main.js"></script>
     </body>
 </html>
