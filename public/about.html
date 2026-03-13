@@ -115,7 +115,6 @@
                 border-radius: 2px;
                 object-fit: cover;
                 object-position: top center;
-                border: 2px solid var(--border-gold);
                 flex-shrink: 0;
             }
             .about-title {
@@ -264,6 +263,13 @@
             }
             .nav-button.primary i {
                 color: var(--btn-icon-color);
+            }
+            @media (max-width: 700px) {
+                .about-avatar {
+                    width: auto;
+                    height: auto;
+                    max-width: 250px;
+                }
             }
             @media (max-width: 600px) {
                 .about-card {
