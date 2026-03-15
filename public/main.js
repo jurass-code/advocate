@@ -135,32 +135,6 @@ form.addEventListener("submit", async function (event) {
   }
 });
 
-document.addEventListener("DOMContentLoaded", function () {
-  const currentPage = getCurrentPage();
-  const navLinks = document.querySelectorAll(".nav-link");
-
-  navLinks.forEach((link) => {
-    const linkPage = link.getAttribute("href");
-    if (linkPage === currentPage) {
-      link.classList.add("active");
-    }
-  });
-});
-
-const getCurrentPage = () => {
-  const currentPage = window.location.pathname.split("/").pop() || "/";
-  switch (currentPage) {
-    case "about":
-    case "about.html":
-      return "/about";
-    case "services":
-    case "services.html":
-      return "/services";
-    default:
-      return "/";
-  }
-};
-
 // ========== Кнопка «Наверх» ==========
 // Создаём кнопку динамически и добавляем в body
 const scrollTopBtn = document.createElement("button");

@@ -1,0 +1,22 @@
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /
+
+    # 1. Редирект с .html на чистый URL (301)
+    #    /about.html → /about
+    #    /blog/article.html → /blog/article
+    RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
+    RewriteRule ^ /%1 [R=301,L]
+
+    # 2. /blog → blog.html (отдельное правило, т.к. /blog/ — директория)
+    RewriteRule ^blog/?$ /blog.html [L]
+
+    # 3. Чистый URL → соответствующий .html файл (внутренний реврайт)
+    #    /about → about.html
+    #    /blog/article → blog/article.html
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteCond %{REQUEST_FILENAME}.html -f
+    RewriteRule ^(.+?)/?$ /$1.html [L]
+
+</IfModule>
