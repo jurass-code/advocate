@@ -141,7 +141,7 @@ document.querySelectorAll(".download-material-btn").forEach((btn) => {
     const file = this.dataset.file;
 
     // Трекинг скачивания
-    fetch("http://localhost:30033/api/downloads", {
+    fetch("https://api.advocate-letyagina.ru/api/downloads", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ file }),
