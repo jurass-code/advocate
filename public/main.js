@@ -135,6 +135,28 @@ form.addEventListener("submit", async function (event) {
   }
 });
 
+// ========== Скачивание материалов ==========
+document.querySelectorAll(".download-material-btn").forEach((btn) => {
+  btn.addEventListener("click", function () {
+    const file = this.dataset.file;
+
+    // Трекинг скачивания
+    fetch("http://localhost:30033/api/downloads", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ file }),
+    }).catch(() => {});
+
+    // Скачивание файла
+    const link = document.createElement("a");
+    link.href = "/files/" + file;
+    link.download = file;
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  });
+});
+
 // ========== Кнопка «Наверх» ==========
 // Создаём кнопку динамически и добавляем в body
 const scrollTopBtn = document.createElement("button");

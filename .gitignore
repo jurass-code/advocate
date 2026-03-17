@@ -4,3 +4,4 @@ feedback.json
 .DS_Store
 app_error.log
 app_out.log
+./downloads.json
