@@ -14,6 +14,9 @@ app.use(express.urlencoded({ extended: true })); // Парсим form-data
 // Путь к файлу для сохранения заявок
 const DATA_FILE = path.join(__dirname, "feedback.json");
 
+// Путь к файлу для счётчика скачиваний
+const DOWNLOADS_FILE = path.join(__dirname, "downloads.json");
+
 // Инициализация файла с данными, если его нет
 async function initDataFile() {
   try {
@@ -27,6 +30,16 @@ async function initDataFile() {
 
 // Вызываем инициализацию при запуске
 initDataFile();
+
+async function initDownloadsFile() {
+  try {
+    await fs.access(DOWNLOADS_FILE);
+  } catch {
+    await fs.writeFile(DOWNLOADS_FILE, JSON.stringify({}, null, 2));
+    console.log("Создан файл downloads.json");
+  }
+}
+initDownloadsFile();
 
 // Функция для получения текущих данных
 async function getFeedbackData() {
@@ -49,6 +62,44 @@ async function saveFeedbackData(data) {
     return false;
   }
 }
+
+// Маршрут для трекинга скачиваний
+app.post("/api/downloads", async (req, res) => {
+  try {
+    const { file } = req.body;
+    if (!file) {
+      return res
+        .status(400)
+        .json({ success: false, message: "Не указан файл" });
+    }
+
+    const raw = await fs.readFile(DOWNLOADS_FILE, "utf8");
+    const data = JSON.parse(raw);
+
+    if (!data[file]) {
+      data[file] = { count: 0, lastDownloadedAt: null };
+    }
+    data[file].count += 1;
+    data[file].lastDownloadedAt = new Date().toISOString();
+
+    await fs.writeFile(DOWNLOADS_FILE, JSON.stringify(data, null, 2));
+
+    res.json({ success: true, file, count: data[file].count });
+  } catch (error) {
+    console.error("Ошибка трекинга скачивания:", error);
+    res.status(500).json({ success: false, message: "Ошибка сервера" });
+  }
+});
+
+// Маршрут для просмотра статистики скачиваний
+app.get("/api/downloads", async (req, res) => {
+  try {
+    const raw = await fs.readFile(DOWNLOADS_FILE, "utf8");
+    res.json({ success: true, data: JSON.parse(raw) });
+  } catch (error) {
+    res.status(500).json({ success: false, message: "Ошибка сервера" });
+  }
+});
 
 // Маршрут для получения всех заявок (только для админки, можно удалить)
 app.get("/api/feedback", async (req, res) => {
