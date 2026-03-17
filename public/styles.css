@@ -1019,3 +1019,111 @@ summary.faq-question:hover {
         font-size: 0.85rem;
     }
 }
+
+/* Free Materials Section */
+.materials-section {
+    margin-top: 48px;
+}
+
+.materials-section--standalone {
+    max-width: 760px;
+    margin: 20px auto 0;
+}
+
+.materials-title {
+    font-family: var(--font-display);
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--text-secondary);
+    margin-bottom: 14px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.materials-title i {
+    color: var(--accent-secondary);
+}
+
+.materials-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 14px;
+}
+
+.material-card {
+    background: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-top: 3px solid var(--accent-secondary);
+    border-radius: var(--radius-card);
+    box-shadow: var(--shadow-card);
+    padding: 22px 20px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.material-card-icon {
+    font-size: 1.8rem;
+    color: var(--accent-secondary);
+    line-height: 1;
+}
+
+.material-card-body {
+    flex: 1;
+}
+
+.material-label {
+    display: inline-block;
+    background: var(--bg-badge);
+    color: var(--accent-secondary);
+    font-size: 0.68rem;
+    font-weight: 600;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 9px;
+    border-radius: 2px;
+    margin-bottom: 8px;
+}
+
+.material-card-title {
+    font-family: var(--font-display);
+    font-size: 1rem;
+    font-weight: 500;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.35;
+}
+
+.material-card-desc {
+    font-size: 0.85rem;
+    color: var(--text-muted);
+    line-height: 1.5;
+}
+
+.material-card-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    background: var(--btn-primary-bg);
+    color: var(--text-white);
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-primary);
+    font-size: 0.85rem;
+    font-weight: 600;
+    padding: 11px 18px;
+    border-radius: var(--radius-button);
+    transition:
+        background 0.2s,
+        box-shadow 0.2s;
+    box-shadow: var(--shadow-button);
+    margin-top: 4px;
+}
+
+.material-card-btn:hover {
+    background: var(--btn-primary-hover);
+    box-shadow: var(--shadow-button-hover);
+}

@@ -6,6 +6,7 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "dev:front": "npx serve public -p 3000",
     "prod:start": "pm2 start ./processes.config.js"
   },
   "dependencies": {
