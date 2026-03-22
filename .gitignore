@@ -1,4 +1,5 @@
 node_modules/
+dist/
 feedback.json
 .env
 .DS_Store
