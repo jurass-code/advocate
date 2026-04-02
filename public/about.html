@@ -290,9 +290,154 @@
                     width: 100%;
                 }
             }
+            .certificates-title {
+                font-family: var(--font-display);
+                font-size: 1.3rem;
+                font-weight: 500;
+                color: var(--text-primary);
+                margin-bottom: 24px;
+            }
+            .cert-slider {
+                position: relative;
+                margin-bottom: 36px;
+                -webkit-user-select: none;
+                -moz-user-select: none;
+                -ms-user-select: none;
+                user-select: none;
+            }
+            .cert-slider::before,
+            .cert-slider::after {
+                content: '';
+                position: absolute;
+                top: 0;
+                bottom: 44px;
+                width: 48px;
+                z-index: 2;
+                pointer-events: none;
+                transition: opacity 0.3s;
+            }
+            .cert-slider::before {
+                left: 0;
+                background: linear-gradient(to right, var(--bg-card), transparent);
+            }
+            .cert-slider::after {
+                right: 0;
+                background: linear-gradient(to left, var(--bg-card), transparent);
+            }
+            .cert-track {
+                display: flex;
+                gap: 20px;
+                overflow-x: auto;
+                scroll-snap-type: x mandatory;
+                scroll-behavior: smooth;
+                -webkit-overflow-scrolling: touch;
+                scrollbar-width: none;
+                padding: 8px 4px 16px;
+                cursor: grab;
+            }
+            .cert-track::-webkit-scrollbar {
+                display: none;
+            }
+            .cert-slide {
+                flex: 0 0 220px;
+                scroll-snap-align: center;
+                border-radius: 6px;
+                overflow: hidden;
+                cursor: pointer;
+                transition: all 0.35s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+                box-shadow: 0 2px 12px rgba(30, 60, 90, 0.08);
+                background: var(--bg-card);
+            }
+            .cert-slide:hover {
+                transform: translateY(-4px) scale(1.02);
+                box-shadow: 0 12px 32px rgba(30, 60, 90, 0.15);
+            }
+            .cert-slide img {
+                width: 100%;
+                height: auto;
+                display: block;
+                transition: transform 0.35s ease;
+            }
+            .cert-slide:hover img {
+                transform: scale(1.03);
+            }
+            .cert-nav {
+                display: flex;
+                justify-content: center;
+                align-items: center;
+                gap: 8px;
+            }
+            .cert-track.grabbing {
+                cursor: grabbing;
+                scroll-snap-type: none;
+                scroll-behavior: auto;
+            }
+            .cert-track.grabbing .cert-slide {
+                pointer-events: none;
+            }
+            .cert-dots {
+                display: flex;
+                gap: 6px;
+                align-items: center;
+            }
+            .cert-dot {
+                width: 6px;
+                height: 6px;
+                border-radius: 50%;
+                background: var(--border-color);
+                transition: all 0.3s;
+            }
+            .cert-dot.active {
+                width: 20px;
+                border-radius: 3px;
+                background: var(--accent-gold);
+            }
+            .cert-lightbox {
+                display: none;
+                position: fixed;
+                inset: 0;
+                background: rgba(10, 20, 30, 0.9);
+                z-index: 9999;
+                align-items: center;
+                justify-content: center;
+                cursor: pointer;
+                backdrop-filter: blur(8px);
+                -webkit-backdrop-filter: blur(8px);
+                animation: lbFadeIn 0.25s ease;
+            }
+            @keyframes lbFadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
+            .cert-lightbox.active {
+                display: flex;
+            }
+            .cert-lightbox img {
+                max-width: 90vw;
+                max-height: 90vh;
+                border-radius: 6px;
+                box-shadow: 0 20px 60px rgba(0, 0, 0, 0.6);
+                animation: lbZoomIn 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+            }
+            @keyframes lbZoomIn {
+                from { transform: scale(0.92); opacity: 0; }
+                to { transform: scale(1); opacity: 1; }
+            }
+            @media (max-width: 600px) {
+                .cert-slide {
+                    flex: 0 0 170px;
+                }
+                .cert-slider::before,
+                .cert-slider::after {
+                    width: 24px;
+                }
+            }
             @media (max-width: 430px) {
                 .principles {
                     grid-template-columns: 1fr;
+                }
+                .cert-slide {
+                    flex: 0 0 150px;
                 }
             }
         </style>
@@ -628,6 +773,38 @@
                     </div>
                 </div>
 
+                <div class="divider-about"></div>
+
+                <h2 class="certificates-title">Сертификаты и благодарности</h2>
+                <div class="cert-slider">
+                    <div class="cert-track" id="certTrack">
+                        <div class="cert-slide">
+                            <img src="/files/sertif4.jpg" alt="Сертификат ФПА РФ, февраль 2026" loading="lazy" />
+                        </div>
+                        <div class="cert-slide">
+                            <img src="/files/sertif2.jpg" alt="Сертификат ФПА РФ, март 2026" loading="lazy" />
+                        </div>
+                        <div class="cert-slide">
+                            <img src="/files/sertif1.jpg" alt="Сертификат ФПА РФ, март 2026" loading="lazy" />
+                        </div>
+                        <div class="cert-slide">
+                            <img src="/files/gratitude.jpg" alt="Благодарность Следственного комитета РФ" loading="lazy" />
+                        </div>
+                        <div class="cert-slide">
+                            <img src="/files/sertif3.jpg" alt="Удостоверение о повышении квалификации — расследование должностных и коррупционных преступлений" loading="lazy" />
+                        </div>
+                    </div>
+                    <div class="cert-nav">
+                        <div class="cert-dots" id="certDots">
+                            <span class="cert-dot active"></span>
+                            <span class="cert-dot"></span>
+                            <span class="cert-dot"></span>
+                            <span class="cert-dot"></span>
+                            <span class="cert-dot"></span>
+                        </div>
+                    </div>
+                </div>
+
                 <div class="nav-links">
                     <a href="/" class="nav-button"
                         ><i class="fas fa-home"></i> На главную</a
@@ -810,6 +987,98 @@
             </div>
         </div>
 
+        <div class="cert-lightbox" id="certLightbox">
+            <img src="" alt="" id="certLightboxImg" />
+        </div>
+
         <script src="/main.js"></script>
+        <script>
+            (function() {
+                var track = document.getElementById('certTrack');
+                var dots = document.querySelectorAll('#certDots .cert-dot');
+                var isDragging = false, startX = 0, scrollStart = 0, moved = false;
+
+                function getActiveIndex() {
+                    var slides = track.querySelectorAll('.cert-slide');
+                    var trackRect = track.getBoundingClientRect();
+                    var center = trackRect.left + trackRect.width / 2;
+                    var closest = 0, minDist = Infinity;
+                    const lastIdx = slides.length - 1;
+                    if(Math.abs(trackRect.left - slides?.[0]?.getBoundingClientRect().left) < 5) return 0;
+                    if(Math.abs(trackRect.right - slides?.[lastIdx]?.getBoundingClientRect().right) < 5) return lastIdx;
+
+                    slides.forEach(function(s, i) {
+                        var r = s.getBoundingClientRect();
+                        var d = Math.round(Math.abs(r.left + r.width / 2 - center));
+                        if (d < minDist) { minDist = d; closest = i; }
+                    });
+                    return closest;
+                }
+
+                function updateDots() {
+                    var idx = getActiveIndex();
+                    dots.forEach(function(d, i) {
+                        d.classList.toggle('active', i === idx);
+                    });
+                }
+
+                track.addEventListener('scroll', updateDots, { passive: true });
+                let slide;
+                track.addEventListener('mousedown', function(e) {
+                    isDragging = true;
+                    moved = false;
+                    startX = e.pageX;
+                    scrollStart = track.scrollLeft;
+                    track.classList.add('grabbing');
+                    slide = e.target
+                });
+
+                document.addEventListener('mousemove', function(e) {
+                    if (!isDragging) return;
+                    var dx = e.pageX - startX;
+                    if (Math.abs(dx) > 3) moved = true;
+                    track.scrollLeft = scrollStart - dx;
+                });
+
+                document.addEventListener('mouseup', function(e) {
+                    if (!isDragging) return;
+                    if(!moved && slide) {
+                      var img = slide.tagName === "IMG" ? slide : slide.querySelector('img');
+                      if (img) {
+                        var lb = document.getElementById('certLightbox');
+                        var lbImg = document.getElementById('certLightboxImg');
+                        lbImg.src = img.src;
+                        lbImg.alt = img.alt;
+                        lb.classList.add('active');
+
+                      }
+                    }
+                    isDragging = false;
+                    track.classList.remove('grabbing');
+                    slide = null;
+                });
+
+                window.openCertLightbox = function(slide) {
+                    if (moved) return;
+                    var img = slide.tagName === "IMG" ? slide : slide.querySelector('img');
+                    if(img)
+                    var lb = document.getElementById('certLightbox');
+                    var lbImg = document.getElementById('certLightboxImg');
+                    lbImg.src = img.src;
+                    lbImg.alt = img.alt;
+                    lb.classList.add('active');
+                };
+
+                document.getElementById('certLightbox').addEventListener('click', function() {
+                    this.classList.remove('active');
+                });
+
+                document.addEventListener('keydown', function(e) {
+                    if (e.key === 'Escape') {
+                        document.getElementById('certLightbox').classList.remove('active');
+                    }
+                });
+            })();
+        </script>
     </body>
 </html>
