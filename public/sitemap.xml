@@ -6,7 +6,7 @@
 
   <!-- Главная страница -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/</loc>
+    <loc>https://advocate-letyagina.ru/</loc>
     <lastmod>2026-03-17</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -14,7 +14,7 @@
 
   <!-- Страница Обо мне -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/about</loc>
+    <loc>https://advocate-letyagina.ru/about</loc>
     <lastmod>2026-03-01</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -22,7 +22,7 @@
 
   <!-- Страница Услуги -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/services</loc>
+    <loc>https://advocate-letyagina.ru/services</loc>
     <lastmod>2026-03-17</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
@@ -30,7 +30,7 @@
 
   <!-- Блог — главная -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog</loc>
+    <loc>https://advocate-letyagina.ru/blog</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -38,14 +38,14 @@
 
   <!-- Блог — Уголовное право -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/advokat-do-vozbuzhdeniya-ugolovnogo-dela</loc>
+    <loc>https://advocate-letyagina.ru/blog/advokat-do-vozbuzhdeniya-ugolovnogo-dela</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/domashniy-arest-vmesto-sizo</loc>
+    <loc>https://advocate-letyagina.ru/blog/domashniy-arest-vmesto-sizo</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -53,7 +53,7 @@
 
   <!-- Блог — Новости -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/telegram-ogranicheniya-kanal-maks</loc>
+    <loc>https://advocate-letyagina.ru/blog/telegram-ogranicheniya-kanal-maks</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
@@ -61,7 +61,7 @@
 
   <!-- Блог — Административные дела -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/bolezni-prepyatstvuyushchie-administrativnomu-arestu</loc>
+    <loc>https://advocate-letyagina.ru/blog/bolezni-prepyatstvuyushchie-administrativnomu-arestu</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -69,7 +69,7 @@
 
   <!-- Блог — Семейное право -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/chek-list-razdel-imushchestva</loc>
+    <loc>https://advocate-letyagina.ru/blog/chek-list-razdel-imushchestva</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -77,14 +77,14 @@
 
   <!-- Блог — Защита прав потребителей -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/skidka-v-avtosalone-strahovka-vs</loc>
+    <loc>https://advocate-letyagina.ru/blog/skidka-v-avtosalone-strahovka-vs</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/podarochnyy-sertifikat-prava-potrebiteley</loc>
+    <loc>https://advocate-letyagina.ru/blog/podarochnyy-sertifikat-prava-potrebiteley</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -92,21 +92,21 @@
 
   <!-- Блог — Уголовное право (новые) -->
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/ubiystvo-bez-trupa</loc>
+    <loc>https://advocate-letyagina.ru/blog/ubiystvo-bez-trupa</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/vpn-ugolovnaya-otvetstvennost</loc>
+    <loc>https://advocate-letyagina.ru/blog/vpn-ugolovnaya-otvetstvennost</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
   </url>
 
   <url>
-    <loc>https://www.advocate-letyagina.ru/blog/lozhnye-svedeniya-kredit-159</loc>
+    <loc>https://advocate-letyagina.ru/blog/lozhnye-svedeniya-kredit-159</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
