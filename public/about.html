@@ -155,6 +155,13 @@
             .about-text p:last-child {
                 margin-bottom: 0;
             }
+            .about-text .about-inline-photo {
+                float: right;
+                margin: 0 0 20px 28px;
+                max-width: 320px;
+                width: 100%;
+                border-radius: 2px;
+            }
             .about-highlight {
                 background: var(--bg-input);
                 border-left: 3px solid var(--accent-gold);
@@ -288,6 +295,14 @@
                 }
                 .nav-button {
                     width: 100%;
+                }
+
+                .about-text .about-inline-photo {
+                    float: right;
+                    margin: 0 0 20px 28px;
+                    max-width: 220px;
+                    width: 100%;
+                    border-radius: 2px;
                 }
             }
             .certificates-title {
@@ -432,12 +447,28 @@
                     width: 24px;
                 }
             }
+            @media (max-width: 480px) {
+                .about-text .about-inline-photo {
+                    max-width: 150px;
+                }
+            }
             @media (max-width: 430px) {
                 .principles {
                     grid-template-columns: 1fr;
                 }
                 .cert-slide {
                     flex: 0 0 150px;
+                }
+                .about-text .about-inline-photo {
+                    max-width: 150px;
+                }
+            }
+
+            @media (max-width: 405px) {
+                .about-text .about-inline-photo {
+                    margin: unset;
+                    padding: 0 20px 15px;
+                    max-width: unset;
                 }
             }
         </style>
@@ -725,6 +756,12 @@
                 </div>
 
                 <div class="about-text">
+                    <img
+                        src="/files/photo3.jpg"
+                        alt="Адвокат Юлия Летягина — консультация"
+                        class="about-inline-photo"
+                        loading="lazy"
+                    />
                     <p>
                         Основным направлением моей деятельности является
                         оказание квалифицированной юридической помощи по
@@ -745,6 +782,7 @@
                         адвокатскую тайну и полную конфиденциальность. Ваша
                         проблема — моя профессиональная задача.
                     </p>
+                    <div style="clear: both;"></div>
                 </div>
 
                 <div class="divider-about"></div>
@@ -1022,7 +1060,17 @@
                     });
                 }
 
-                track.addEventListener('scroll', updateDots, { passive: true });
+                var scrollTicking = false;
+                track.addEventListener('scroll', function() {
+                    if (!scrollTicking) {
+                        requestAnimationFrame(function() {
+                            updateDots();
+                            scrollTicking = false;
+                        });
+                        scrollTicking = true;
+                    }
+                }, { passive: true });
+
                 let slide;
                 track.addEventListener('mousedown', function(e) {
                     isDragging = true;
@@ -1030,14 +1078,22 @@
                     startX = e.pageX;
                     scrollStart = track.scrollLeft;
                     track.classList.add('grabbing');
-                    slide = e.target
+                    slide = e.target;
                 });
 
+                var dragX = 0, dragTicking = false;
                 document.addEventListener('mousemove', function(e) {
                     if (!isDragging) return;
                     var dx = e.pageX - startX;
                     if (Math.abs(dx) > 3) moved = true;
-                    track.scrollLeft = scrollStart - dx;
+                    dragX = dx;
+                    if (!dragTicking) {
+                        requestAnimationFrame(function() {
+                            track.scrollLeft = scrollStart - dragX;
+                            dragTicking = false;
+                        });
+                        dragTicking = true;
+                    }
                 });
 
                 document.addEventListener('mouseup', function(e) {

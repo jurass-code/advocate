@@ -2,9 +2,11 @@ const express = require("express");
 const fs = require("fs").promises;
 const path = require("path");
 const cors = require("cors");
+const { SocksProxyAgent } = require("socks-proxy-agent");
 
 const app = express();
 const PORT = 30033;
+const agent = new SocksProxyAgent("socks5://127.0.0.1:1080");
 
 // Middleware
 app.use(cors()); // Разрешаем запросы с других доменов
@@ -192,6 +194,7 @@ async function sendTelegramNotification(feedback) {
   try {
     const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
     const response = await fetch(url, {
+      agent,
       method: "POST",
       headers: {
         "Content-Type": "application/json",
