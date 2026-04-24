@@ -9,6 +9,7 @@
     "dev:front": "npx serve public -p 3000",
     "dev:front:dist": "npx serve dist -p 3000",
     "build": "node build.js",
+    "build:zip": "node build.js --zip",
     "prod:start": "pm2 start ./processes.config.js"
   },
   "dependencies": {
