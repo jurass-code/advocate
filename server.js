@@ -1,12 +1,26 @@
+require("dotenv").config();
 const express = require("express");
 const fs = require("fs").promises;
 const path = require("path");
 const cors = require("cors");
-const { SocksProxyAgent } = require("socks-proxy-agent");
+const nodemailer = require("nodemailer");
 
 const app = express();
 const PORT = 30033;
-const agent = new SocksProxyAgent("socks5://127.0.0.1:1080");
+
+// SMTP-транспорт для отправки уведомлений на почту (Яндекс)
+const mailTransporter = nodemailer.createTransport({
+  host: "smtp.yandex.ru",
+  port: 465,
+  secure: true,
+  connectionTimeout: 10000,
+  greetingTimeout: 5000,
+  socketTimeout: 10000,
+  auth: {
+    user: process.env.EMAIL_USER,
+    pass: process.env.EMAIL_PASS,
+  },
+});
 
 // Middleware
 app.use(cors()); // Разрешаем запросы с других доменов
@@ -149,8 +163,8 @@ app.post("/api/feedback", async (req, res) => {
     const saved = await saveFeedbackData(feedbacks);
 
     if (saved) {
-      // Отправляем уведомление в Telegram (опционально)
-      await sendTelegramNotification(newFeedback);
+      // Отправляем уведомление на почту
+      await sendEmailNotification(newFeedback);
 
       res.status(201).json({
         success: true,
@@ -172,45 +186,47 @@ app.post("/api/feedback", async (req, res) => {
   }
 });
 
-// Опционально: отправка уведомления в Telegram
-async function sendTelegramNotification(feedback) {
-  // Замените на свои данные
-  const TELEGRAM_BOT_TOKEN = "8424485709:AAEzFhRnMBlpNX180C5C9hW4huodSogfCps"; // Получить у @BotFather
-  const TELEGRAM_CHAT_ID = 745106558; // Узнать у @userinfobot
+// Отправка уведомления на почту
+async function sendEmailNotification(feedback) {
+  const recipient = process.env.NOTIFY_EMAIL || process.env.EMAIL_USER;
 
-  if (!TELEGRAM_BOT_TOKEN || TELEGRAM_BOT_TOKEN === "YOUR_BOT_TOKEN") {
-    return; // Пропускаем, если токен не настроен
+  if (!recipient) {
+    console.warn("NOTIFY_EMAIL не задан — уведомление не отправлено");
+    return;
   }
 
-  const message = `
-🔔 Новая заявка с сайта!
+  const text = `Новая заявка с сайта
 
-👤 Имя: ${feedback.name}
-📞 Телефон: ${feedback.phone}
-📝 Вопрос: ${feedback.message || "не указан"}
-🕐 Время: ${new Date(feedback.date).toLocaleString("ru-RU")}
-    `;
+Имя: ${feedback.name}
+Телефон: ${feedback.phone}
+Вопрос: ${feedback.message || "не указан"}
+Время: ${new Date(feedback.date).toLocaleString("ru-RU")}
+
+--`;
+
+  const html = `<div style="max-width:480px;font-family:Arial,sans-serif;color:#222">
+<h2 style="color:#1a1a1a">Новая заявка с сайта</h2>
+<table style="border-collapse:collapse;width:100%">
+  <tr><td style="padding:8px 12px;color:#555;width:80px">Имя:</td><td style="padding:8px 12px"><strong>${feedback.name}</strong></td></tr>
+  <tr><td style="padding:8px 12px;color:#555">Телефон:</td><td style="padding:8px 12px"><strong>${feedback.phone}</strong></td></tr>
+  <tr><td style="padding:8px 12px;color:#555">Вопрос:</td><td style="padding:8px 12px">${feedback.message || "не указан"}</td></tr>
+  <tr><td style="padding:8px 12px;color:#555">Время:</td><td style="padding:8px 12px">${new Date(feedback.date).toLocaleString("ru-RU")}</td></tr>
+</table>
+<hr style="border:none;border-top:1px solid #e0e0e0;margin:20px 0">
+</div>`;
 
   try {
-    const url = `https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`;
-    const response = await fetch(url, {
-      agent,
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({
-        chat_id: TELEGRAM_CHAT_ID,
-        text: message,
-        parse_mode: "HTML",
-      }),
+    await mailTransporter.sendMail({
+      from: `"Новая заявка с сайта" <${process.env.EMAIL_USER}>`,
+      to: recipient,
+      replyTo: process.env.EMAIL_USER,
+      subject: `Новая заявка: ${feedback.name} — ${feedback.phone}`,
+      text,
+      html,
     });
-
-    if (!response.ok) {
-      console.error("Ошибка отправки в Telegram");
-    }
+    console.log("Уведомление отправлено на почту:", recipient);
   } catch (error) {
-    console.error("Ошибка при отправке в Telegram:", error);
+    console.error("Ошибка при отправке почты:", error);
   }
 }
 

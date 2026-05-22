@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Project Overview
 
-Attorney marketing website for a Russian criminal/family law practice in St. Petersburg. Consists of a static HTML/CSS/JS frontend and a lightweight Node.js/Express backend API for lead capture and download tracking, with Telegram notifications for new inquiries.
+Attorney marketing website for a Russian criminal/family law practice in St. Petersburg. Consists of a static HTML/CSS/JS frontend and a lightweight Node.js/Express backend API for lead capture and download tracking, with email notifications for new inquiries.
 
 ## Commands
 
@@ -23,14 +23,14 @@ No test runner or linter is configured.
 ## Architecture
 
 **Backend** (`server.js`) — Express on port 30033:
-- `POST /api/feedback` — validates name + phone, appends to `feedback.json`, sends Telegram notification
+- `POST /api/feedback` — validates name + phone, appends to `feedback.json`, sends email notification
 - `GET /api/feedback` — returns all stored inquiries
 - `POST /api/downloads` — increments download count in `downloads.json`
 - `GET /api/downloads` — returns download statistics
 
 **Data storage** — flat JSON files (`feedback.json`, `downloads.json`), gitignored. The server reads and writes them on each request using `fs/promises`.
 
-**Telegram notifications** — bot token and chat ID are hardcoded in `server.js`. If moving to env vars, the variables are `TELEGRAM_BOT_TOKEN` and `TELEGRAM_CHAT_ID`.
+**Email notifications** — uses Nodemailer with Yandex SMTP (smtp.yandex.ru:465 SSL). Credentials via env vars: `EMAIL_USER`, `EMAIL_PASS`, and `NOTIFY_EMAIL` (recipient, falls back to `EMAIL_USER`).
 
 **Frontend** (`public/`) — vanilla HTML/CSS/JS, no build step:
 - `main.js` — modal form open/close, form submission to `/api/feedback`, download button tracking
