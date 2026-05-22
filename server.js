@@ -118,17 +118,17 @@ app.get("/api/downloads", async (req, res) => {
 });
 
 // Маршрут для получения всех заявок (только для админки, можно удалить)
-app.get("/api/feedback", async (req, res) => {
-  try {
-    const data = await getFeedbackData();
-    res.json({ success: true, data });
-  } catch (error) {
-    res.status(500).json({
-      success: false,
-      message: "Ошибка при получении данных",
-    });
-  }
-});
+// app.get("/api/feedback", async (req, res) => {
+//   try {
+//     const data = await getFeedbackData();
+//     res.json({ success: true, data });
+//   } catch (error) {
+//     res.status(500).json({
+//       success: false,
+//       message: "Ошибка при получении данных",
+//     });
+//   }
+// });
 
 // Маршрут для отправки заявки
 app.post("/api/feedback", async (req, res) => {
