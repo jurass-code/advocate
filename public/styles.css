@@ -412,6 +412,8 @@ body::before {
     backdrop-filter: blur(8px);
     align-items: center;
     justify-content: center;
+    overflow-y: auto;
+    padding: 40px 16px;
     opacity: 0;
     transition: opacity 0.3s ease;
 }
@@ -426,7 +428,8 @@ body::before {
     border-radius: var(--radius-modal);
     padding: 48px 44px;
     max-width: 480px;
-    width: 90%;
+    width: 100%;
+    margin: auto;
     position: relative;
     box-shadow: var(--shadow-modal);
     transform: translateY(16px);

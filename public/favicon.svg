@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Адвокат Юлия Летягина">
+  <rect width="64" height="64" rx="12" fill="#1a2a3a"/>
+  <g fill="none" stroke="#2e7ab8" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M32 14v6"/>
+    <path d="M20 20h24"/>
+    <path d="M32 20 L19 42"/>
+    <path d="M32 20 L45 42"/>
+    <path d="M14 42 H50"/>
+  </g>
+  <g fill="#2e7ab8">
+    <path d="M19 42 L24.5 42 L21.75 50 Z"/>
+    <path d="M39.5 42 L45 42 L42.25 50 Z"/>
+  </g>
+</svg>

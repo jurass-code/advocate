@@ -158,7 +158,119 @@ function renderAllTemplates() {
   }
 
   console.log(`✅  Отрендерено ${rendered} страниц → public/`);
+
+  generateSitemap();
+
   return rendered;
+}
+
+// --- Sitemap generation ---
+
+const SITEMAP_HOST = "https://advocate-letyagina.ru";
+
+// Per-page overrides keyed by pathname (e.g. "/", "/blog", "/services")
+const SITEMAP_OVERRIDES = {
+  "/": { priority: "1.0", changefreq: "weekly" },
+  "/services": { priority: "1.0", changefreq: "monthly" },
+  "/blog": { priority: "0.9", changefreq: "weekly" },
+  "/about": { priority: "0.8", changefreq: "monthly" },
+};
+
+function extractCanonical(html) {
+  const m = html.match(
+    /<link\s+rel=["']canonical["']\s+href=["']([^"']+)["']/i,
+  );
+  if (!m) return null;
+  return m[1].replace(SITEMAP_HOST, "").replace(/\/$/, "") || "/";
+}
+
+function extractLastmod(html) {
+  // Walk every JSON-LD block and pick the most recent dateModified,
+  // falling back to datePublished. Handles plain objects, arrays,
+  // and {"@graph": [...]} structures.
+  const re = /<script[^>]*application\/ld\+json[^>]*>([\s\S]*?)<\/script>/g;
+  let m;
+  let best = null;
+  while ((m = re.exec(html))) {
+    try {
+      const json = JSON.parse(m[1].trim());
+      const nodes = Array.isArray(json)
+        ? json
+        : json["@graph"] && Array.isArray(json["@graph"])
+          ? json["@graph"]
+          : [json];
+      for (const n of nodes) {
+        if (!n) continue;
+        if (n.dateModified) {
+          best = best && best > n.dateModified ? best : n.dateModified;
+        } else if (n.datePublished && !best) {
+          best = n.datePublished;
+        }
+      }
+    } catch {}
+  }
+  return best;
+}
+
+function generateSitemap() {
+  const htmlFiles = walk(PUBLIC).filter(
+    (f) => f.endsWith(".html") && !f.endsWith("404.html"),
+  );
+
+  const entries = [];
+  for (const file of htmlFiles) {
+    const html = fs.readFileSync(file, "utf8");
+    const pathname = extractCanonical(html);
+    if (pathname === null) continue; // skip pages without canonical (e.g. 404)
+    const override = SITEMAP_OVERRIDES[pathname];
+    const isPost = pathname.startsWith("/blog/");
+    const lastmod = extractLastmod(html);
+
+    entries.push({
+      loc: SITEMAP_HOST + (pathname === "/" ? "/" : pathname),
+      lastmod,
+      priority: override ? override.priority : isPost ? "0.7" : "0.6",
+      changefreq: override ? override.changefreq : "monthly",
+      isPost,
+      sortKey: override
+        ? Object.keys(SITEMAP_OVERRIDES).indexOf(pathname)
+        : 100 + (lastmod ? 0 : 1),
+      lastmodDate: lastmod || "0000-00-00",
+    });
+  }
+
+  // Stable order: main pages (in override order) first,
+  // then posts by descending date (fresh content first)
+  entries.sort((a, b) => {
+    if (a.sortKey !== b.sortKey) return a.sortKey - b.sortKey;
+    return b.lastmodDate.localeCompare(a.lastmodDate);
+  });
+
+  const today = new Date().toISOString().slice(0, 10);
+  const xml = [
+    '<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
+    '        xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"',
+    '        xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9',
+    '        http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">',
+    "",
+  ];
+
+  for (const e of entries) {
+    xml.push("  <url>");
+    xml.push(`    <loc>${e.loc}</loc>`);
+    xml.push(`    <lastmod>${e.lastmod || today}</lastmod>`);
+    xml.push(`    <changefreq>${e.changefreq}</changefreq>`);
+    xml.push(`    <priority>${e.priority}</priority>`);
+    xml.push("  </url>");
+    xml.push("");
+  }
+
+  xml.push("</urlset>");
+
+  const outPath = path.join(PUBLIC, "sitemap.xml");
+  fs.writeFileSync(outPath, xml.join("\n") + "\n", "utf8");
+  console.log(`🗺   sitemap.xml обновлён (${entries.length} URL) → public/`);
 }
 
 // --- Production build (public/ → dist/) ---

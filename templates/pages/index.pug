@@ -143,8 +143,8 @@ block jsonld
     "@context": "https://schema.org",
     "@type": "Organization",
     "@id": "https://advocate-letyagina.ru/#organization",
-    "name": "Адвокат Юлия Летягина",
-    "alternateName": "Ленинградская областная коллегия адвокатов «Закутайло и партнеры»",
+    "name": "Ленинградская областная коллегия адвокатов «Закутайло и партнеры»",
+    "alternateName": "Адвокат Юлия Летягина",
     "description": "Адвокат по уголовным и семейным делам в Санкт-Петербурге. Очно и онлайн по всему миру.",
     "url": "https://advocate-letyagina.ru",
     "logo": "https://advocate-letyagina.ru/photo.jpg",
@@ -189,9 +189,7 @@ block jsonld
     "name": "Адвокатская палата Ленинградской области"
     },
     "worksFor": {
-    "@type": "Organization",
-    "@id": "https://advocate-letyagina.ru/#legalservice",
-    "name": "Ленинградская областная коллегия адвокатов «Закутайло и партнеры»"
+    "@id": "https://advocate-letyagina.ru/#organization"
     },
     "hasCredential": {
     "@type": "EducationalOccupationalCredential",
@@ -220,6 +218,19 @@ block jsonld
     "Преступления против личности"
     ]
     }
+  script(type="application/ld+json").
+    {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    "@id": "https://advocate-letyagina.ru/#website",
+    "name": "Адвокат Юлия Летягина",
+    "alternateName": "Адвокат по уголовным делам в Санкт-Петербурге",
+    "description": "Квалифицированная юридическая помощь по уголовным, административным и семейным делам в Санкт-Петербурге. Очно и онлайн по всему миру.",
+    "url": "https://advocate-letyagina.ru",
+    "inLanguage": "ru-RU",
+    "publisher": { "@id": "https://advocate-letyagina.ru/#organization" }
+    }
+
 
 block content
   main#main-content

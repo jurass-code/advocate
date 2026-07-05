@@ -8,7 +8,7 @@ block head_meta
     | Об адвокате Юлии Летягиной — опыт в следствии, реестр №47/3057 | Санкт-Петербург
   meta(
     name="description"
-    content="Юлия Андреевна Летягина — адвокат по уголовным делам в Санкт-Петербурге. Бывший следователь. Реестровый номер 47/3057, удостоверение №3414. Адвокатская тайна, индивидуальный подход, онлайн по всему миру."
+    content="Юлия Летягина — адвокат по уголовным делам в Санкт-Петербурге с опытом работы в следствии. Реестр №47/3057. Очно и онлайн по всему миру."
   )
   meta(
     name="keywords"
@@ -475,6 +475,102 @@ block inline_style
       }
     }
 
+    /* Experience timeline */
+    .experience-section {
+      margin: 40px 0 8px;
+    }
+    .experience-title {
+      font-family: var(--font-display);
+      font-size: 1.3rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      margin-bottom: 28px;
+    }
+    .experience-timeline {
+      position: relative;
+      padding-left: 36px;
+    }
+    .experience-timeline::before {
+      content: '';
+      position: absolute;
+      left: 13px;
+      top: 10px;
+      bottom: 10px;
+      width: 2px;
+      background: linear-gradient(
+        180deg,
+        var(--accent-gold) 0%,
+        var(--border-color) 100%
+      );
+    }
+    .experience-item {
+      position: relative;
+      margin-bottom: 36px;
+    }
+    .experience-item:last-child {
+      margin-bottom: 0;
+    }
+    .experience-item::before {
+      content: '';
+      position: absolute;
+      left: -30px;
+      top: 14px;
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: var(--bg-card);
+      border: 2px solid var(--accent-gold);
+      z-index: 1;
+    }
+    .experience-item-head {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .experience-icon {
+      width: 38px;
+      height: 38px;
+      flex-shrink: 0;
+      border-radius: 4px;
+      background: var(--bg-input);
+      border: 1px solid var(--border-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--accent-gold);
+      font-size: 1rem;
+    }
+    .experience-name {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--text-primary);
+      letter-spacing: -0.01em;
+    }
+    .experience-desc {
+      font-size: 0.92rem;
+      line-height: 1.8;
+      color: var(--text-secondary);
+    }
+    .experience-desc p {
+      margin-bottom: 14px;
+    }
+    .experience-desc p:last-child {
+      margin-bottom: 0;
+    }
+    .experience-conclusion {
+      margin-top: 36px;
+    }
+    @media (max-width: 600px) {
+      .experience-name {
+        font-size: 1.05rem;
+      }
+      .experience-desc {
+        font-size: 0.88rem;
+      }
+    }
+
 block jsonld
   script(type="application/ld+json").
     {
@@ -633,6 +729,51 @@ block content
         |  индивидуальный подход, адвокатскую тайну и полную конфиденциальность. Ваша проблема — моя профессиональная задача.
       div(style="clear: both;")
 
+    section.experience-section
+      h2.experience-title Опыт работы
+
+      .experience-timeline
+        .experience-item
+          .experience-item-head
+            .experience-icon
+              i.fas.fa-shield-halved
+            h3.experience-name Служба
+          .experience-desc
+            p
+              | Мой профессиональный путь начинался с прохождения федеральной государственной службы в Следственном комитете. В обязанности входило расследование тяжких и особо тяжких преступлений, включая преступления против личности (например, убийства, изнасилования), преступления, совершённые несовершеннолетними или в отношении несовершеннолетних, а также должностные, коррупционные, экономические преступления и посягательства на конституционные права граждан.
+
+        .experience-item
+          .experience-item-head
+            .experience-icon
+              i.fas.fa-building
+            h3.experience-name Инхаус
+          .experience-desc
+            p
+              | В последующем мне удалось поработать юристом в крупной корпорации, в структуру которой входило несколько юридических лиц. Основными направлениями моей деятельности являлись договорная работа и проверка контрагентов. Ключевая задача сводилась к минимизации юридических рисков организации.
+
+        .experience-item
+          .experience-item-head
+            .experience-icon
+              i.fas.fa-briefcase
+            h3.experience-name Консалтинг
+          .experience-desc
+            p
+              | В консалтинге я занималась достаточно узкоспециализированными делами, требующими высокой квалификации и опыта. Например, мы занимались согласованием перепланировок в судебном порядке. Приходилось разбираться в технической, строительной документации, проверять заключения экспертов по строительной экспертизе, а также уметь донести до суда свою позицию (судья тоже юрист и тоже ничего не понимает в архитектуре). Работали мы не только в Петербурге, а по всей России (я вела судебные дела одновременно в Москве, в Казани, в Петербурге).
+            p
+              | Помню, у меня было дело даже в Якутске, где разница во времени равна 6 часам. Благо спор был в арбитражном суде, и я могла участвовать онлайн в 4 утра из дома почти в пижаме. Раньше приходилось в 4 утра работать в отделе, выезжать на трупы, проводить следственные действия, поэтому для меня было не сложно участвовать в ночных судебных заседаниях. Спасибо системе КАД Арбитр, она упростила жизнь многим юристам. Хотелось бы такую же систему и в судах общей юрисдикции, а не только в арбитраже.
+            p
+              | Кстати, арбитражный процесс многих юристов пугает. Когда я сдавала экзамен на адвоката, мне достался вопрос из АПК, и я слышала от коллег, что они были бы рады любой теме, лишь бы не арбитраж. Для меня же этот опыт стал ещё одним преимуществом.
+            p
+              | И это только одна часть дел, которыми мы занимались в консалтинге.
+            p
+              | На заключительном этапе работы в консалтинге я исполняла обязанности заместителя руководителя юридического отдела, осуществляла распределение дел, контролировала качество работы юристов и помощников, а также лично представляла интересы в судебных заседаниях. Я проверяла работу в том числе и тех юристов, чей опыт был больше моего. И я давно поняла, что многолетний опыт оппонента в суде ещё не гарантия его квалификации. Годы практики важны, но они не всегда равны профессионализму. Профессионализм измеряется не годами, а подходом и глубиной понимания.
+
+      .about-highlight.experience-conclusion
+        p
+          i.fas.fa-circle-nodes(style="color: var(--accent-gold); margin-right: 10px;")
+          strong В итоге за плечами оказался довольно редкий для юриста багаж:
+          |  уголовные, гражданские и арбитражные дела — всё в одной практике. Многие коллеги сознательно сужают фокус, и я не исключение: со временем тоже выбрала несколько приоритетных направлений, чтобы расти глубже и быстрее. Но чем больше я работаю, тем отчётливее вижу, что границы между отраслями права на практике стираются. Из уголовного дела рождается гражданский иск, из семейного конфликта — заявление о преступлении. И именно умение видеть эти пересечения, держать в голове сразу несколько картин, не теряя деталей, — это то, что делает юриста действительно сильным.
+
     .divider-about
 
     h2.principles-title Принципы работы
@@ -692,6 +833,9 @@ block content
             span.cert-dot
             span.cert-dot
 
+    #certLightbox.cert-lightbox
+      img#certLightboxImg(alt="")
+
     .nav-links
       a.nav-button(href="/")
         i.fas.fa-home
@@ -702,3 +846,137 @@ block content
       button.nav-button.primary.open-modal-btn
         i.fas.fa-calendar-check
         |  Заявка на обратную связь
+
+block extra_js
+  script.
+    (function () {
+      var track = document.getElementById('certTrack');
+      if (!track) return;
+      var dots = document.querySelectorAll('#certDots .cert-dot');
+      var progressFill = document.getElementById('certProgressFill');
+      var slides = track.querySelectorAll('.cert-slide');
+      var isDragging = false,
+        startX = 0,
+        scrollStart = 0,
+        moved = false,
+        slide = null;
+
+      function getActiveIndex() {
+        var trackRect = track.getBoundingClientRect();
+        var center = trackRect.left + trackRect.width / 2;
+        var closest = 0,
+          minDist = Infinity;
+        var lastIdx = slides.length - 1;
+        if (Math.abs(trackRect.left - slides[0].getBoundingClientRect().left) < 5) return 0;
+        if (Math.abs(trackRect.right - slides[lastIdx].getBoundingClientRect().right) < 5)
+          return lastIdx;
+        slides.forEach(function (s, i) {
+          var r = s.getBoundingClientRect();
+          var d = Math.round(Math.abs(r.left + r.width / 2 - center));
+          if (d < minDist) {
+            minDist = d;
+            closest = i;
+          }
+        });
+        return closest;
+      }
+
+      function updateDots() {
+        var idx = getActiveIndex();
+        dots.forEach(function (d, i) {
+          d.classList.toggle('active', i === idx);
+        });
+        var pct = slides.length > 1 ? (idx / (slides.length - 1)) * 100 : 0;
+        progressFill.style.width = pct + '%';
+      }
+
+      dots.forEach(function (dot, i) {
+        dot.addEventListener('click', function (e) {
+          e.stopPropagation();
+          var s = slides[i];
+          if (s) {
+            s.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+          }
+        });
+      });
+
+      updateDots();
+
+      var scrollTicking = false;
+      track.addEventListener(
+        'scroll',
+        function () {
+          if (!scrollTicking) {
+            requestAnimationFrame(function () {
+              updateDots();
+              scrollTicking = false;
+            });
+            scrollTicking = true;
+          }
+        },
+        { passive: true },
+      );
+
+      track.addEventListener('mousedown', function (e) {
+        isDragging = true;
+        moved = false;
+        startX = e.pageX;
+        scrollStart = track.scrollLeft;
+        track.classList.add('grabbing');
+        slide = e.target;
+      });
+
+      var dragX = 0,
+        dragTicking = false;
+      document.addEventListener('mousemove', function (e) {
+        if (!isDragging) return;
+        var dx = e.pageX - startX;
+        if (Math.abs(dx) > 3) moved = true;
+        dragX = dx;
+        if (!dragTicking) {
+          requestAnimationFrame(function () {
+            track.scrollLeft = scrollStart - dragX;
+            dragTicking = false;
+          });
+          dragTicking = true;
+        }
+      });
+
+      function openLightbox(target) {
+        var img = target.tagName === 'IMG' ? target : target.querySelector('img');
+        if (!img) return;
+        var lb = document.getElementById('certLightbox');
+        var lbImg = document.getElementById('certLightboxImg');
+        lbImg.src = img.src;
+        lbImg.alt = img.alt;
+        lb.classList.add('active');
+      }
+
+      document.addEventListener('mouseup', function () {
+        if (!isDragging) return;
+        isDragging = false;
+        track.classList.remove('grabbing');
+        slide = null;
+      });
+
+      // Touch devices: open lightbox on tap (no drag here)
+      track.addEventListener(
+        'click',
+        function (e) {
+          if (moved) return;
+          openLightbox(e.target);
+        },
+        { capture: true },
+      );
+
+      var lb = document.getElementById('certLightbox');
+      lb.addEventListener('click', function () {
+        this.classList.remove('active');
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape') {
+          lb.classList.remove('active');
+        }
+      });
+    })();

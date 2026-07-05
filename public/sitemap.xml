@@ -4,68 +4,153 @@
         xsi:schemaLocation="http://www.sitemaps.org/schemas/sitemap/0.9
         http://www.sitemaps.org/schemas/sitemap/0.9/sitemap.xsd">
 
-  <!-- Главная страница -->
   <url>
     <loc>https://advocate-letyagina.ru/</loc>
-    <lastmod>2026-07-04</lastmod>
+    <lastmod>2026-07-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Страница Обо мне -->
-  <url>
-    <loc>https://advocate-letyagina.ru/about</loc>
-    <lastmod>2026-07-04</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Страница Услуги -->
   <url>
     <loc>https://advocate-letyagina.ru/services</loc>
-    <lastmod>2026-07-04</lastmod>
+    <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>1.0</priority>
   </url>
 
-  <!-- Блог — главная -->
   <url>
     <loc>https://advocate-letyagina.ru/blog</loc>
-    <lastmod>2026-05-18</lastmod>
+    <lastmod>2026-07-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
 
-  <!-- Блог — Уголовное право -->
   <url>
-    <loc>https://advocate-letyagina.ru/blog/chto-delat-kogda-propal-chelovek</loc>
-    <lastmod>2026-04-29</lastmod>
+    <loc>https://advocate-letyagina.ru/about</loc>
+    <lastmod>2026-07-05</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/kak-obzhalovat-shtraf-za-neoplachennuyu-parkovku</loc>
+    <lastmod>2026-05-18</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://advocate-letyagina.ru/blog/oshibka-rieltorov-zalog-obespechitelniy-platezh</loc>
     <lastmod>2026-05-04</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/chto-delat-kogda-propal-chelovek</loc>
+    <lastmod>2026-04-29</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/kak-podat-zayavlenie-v-politsiyu</loc>
+    <lastmod>2026-04-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/dopolnitelnye-raskhody-na-zhilyo-dlya-rebenka</loc>
+    <lastmod>2026-04-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/komu-dostanetsya-sobaka-posle-razvoda</loc>
+    <lastmod>2026-04-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/konfiskatsiya-avtomobilya-st-264-1</loc>
+    <lastmod>2026-04-08</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/grazhdanskiy-isk-po-ugolovnomu-delu</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/oskorblenie-predstavitelya-vlasti-stat-319</loc>
+    <lastmod>2026-04-03</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/legkiy-vred-zdorovyu-stat-115</loc>
+    <lastmod>2026-03-28</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://advocate-letyagina.ru/blog/advokat-do-vozbuzhdeniya-ugolovnogo-dela</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/bolezni-prepyatstvuyushchie-administrativnomu-arestu</loc>
+    <lastmod>2026-03-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/chek-list-razdel-imushchestva</loc>
+    <lastmod>2026-03-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://advocate-letyagina.ru/blog/domashniy-arest-vmesto-sizo</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
 
-  <!-- Блог — Новости -->
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/lozhnye-svedeniya-kredit-159</loc>
+    <lastmod>2026-03-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/podarochnyy-sertifikat-prava-potrebiteley</loc>
+    <lastmod>2026-03-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://advocate-letyagina.ru/blog/skidka-v-avtosalone-strahovka-vs</loc>
+    <lastmod>2026-03-15</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
   <url>
     <loc>https://advocate-letyagina.ru/blog/telegram-ogranicheniya-kanal-maks</loc>
     <lastmod>2026-03-15</lastmod>
@@ -73,113 +158,18 @@
     <priority>0.7</priority>
   </url>
 
-  <!-- Блог — Административные дела -->
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/kak-obzhalovat-shtraf-za-neoplachennuyu-parkovku</loc>
-    <lastmod>2026-05-18</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/bolezni-prepyatstvuyushchie-administrativnomu-arestu</loc>
-    <lastmod>2026-03-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Блог — Семейное право -->
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/chek-list-razdel-imushchestva</loc>
-    <lastmod>2026-03-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Блог — Защита прав потребителей -->
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/skidka-v-avtosalone-strahovka-vs</loc>
-    <lastmod>2026-03-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/podarochnyy-sertifikat-prava-potrebiteley</loc>
-    <lastmod>2026-03-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/dopolnitelnye-raskhody-na-zhilyo-dlya-rebenka</loc>
-    <lastmod>2026-04-23</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/komu-dostanetsya-sobaka-posle-razvoda</loc>
-    <lastmod>2026-04-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/konfiskatsiya-avtomobilya-st-264-1</loc>
-    <lastmod>2026-04-08</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/kak-podat-zayavlenie-v-politsiyu</loc>
-    <lastmod>2026-04-06</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <!-- Блог — Уголовное право -->
   <url>
     <loc>https://advocate-letyagina.ru/blog/ubiystvo-bez-trupa</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
 
   <url>
     <loc>https://advocate-letyagina.ru/blog/vpn-ugolovnaya-otvetstvennost</loc>
     <lastmod>2026-03-15</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/lozhnye-svedeniya-kredit-159</loc>
-    <lastmod>2026-03-15</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/legkiy-vred-zdorovyu-stat-115</loc>
-    <lastmod>2026-03-28</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/grazhdanskiy-isk-po-ugolovnomu-delu</loc>
-    <lastmod>2026-04-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
-  </url>
-
-  <url>
-    <loc>https://advocate-letyagina.ru/blog/oskorblenie-predstavitelya-vlasti-stat-319</loc>
-    <lastmod>2026-04-03</lastmod>
-    <changefreq>monthly</changefreq>
-    <priority>0.8</priority>
+    <priority>0.7</priority>
   </url>
 
 </urlset>
