@@ -75,24 +75,27 @@ function copyDir(src, dest) {
 // --- Page-specific data ---
 
 function pageData(fileName) {
-  // Determine activePage and basePath from file location/name
+  // Determine activePage and basePath from file location/name.
+  // Top-level pages use basePath "/" so asset URLs resolve to the site root
+  // regardless of a trailing slash (e.g. /blog/ vs /blog). Blog articles live
+  // one level deep (/blog/<slug>) and use "../", which resolves to "/".
   if (fileName.includes("blog/")) {
     return { activePage: "blog", basePath: "../" };
   }
   const name = path.basename(fileName, ".pug");
   switch (name) {
     case "index":
-      return { activePage: "index", basePath: "" };
+      return { activePage: "index", basePath: "/" };
     case "about":
-      return { activePage: "about", basePath: "" };
+      return { activePage: "about", basePath: "/" };
     case "services":
-      return { activePage: "services", basePath: "" };
+      return { activePage: "services", basePath: "/" };
     case "blog":
-      return { activePage: "blog", basePath: "" };
+      return { activePage: "blog", basePath: "/" };
     case "404":
-      return { activePage: "", basePath: "" };
+      return { activePage: "", basePath: "/" };
     default:
-      return { activePage: "", basePath: "" };
+      return { activePage: "", basePath: "/" };
   }
 }
 
