@@ -1,0 +1,154 @@
+extends ../base.pug
+
+block head_meta
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title <ЗАГОЛОВОК> — Юлия Летягина
+    meta(name="description" content="<ОПИСАНИЕ 150-160 СИМВОЛОВ>")
+    meta(name="keywords" content="<5-8 КЛЮЧЕВЫХ ФРАЗ ЧЕРЕЗ ЗАПЯТУЮ>")
+    meta(property="og:title" content="<ЗАГОЛОВОК БЕЗ «— Юлия Летягина»>")
+    meta(property="og:description" content="<ОПИСАНИЕ ДЛЯ СОЦСЕТЕЙ, МОЖЕТ КОРОЧЕ>")
+    meta(property="og:type" content="article")
+    meta(property="og:url" content="https://advocate-letyagina.ru/blog/<SLUG>")
+    meta(property="og:image" content="https://advocate-letyagina.ru/photo.jpg")
+    meta(property="og:image:alt" content="Адвокат по уголовным делам Юлия Летягина — Санкт-Петербург")
+    meta(property="og:image:width" content="800")
+    meta(property="og:image:height" content="1000")
+    meta(property="og:locale" content="ru_RU")
+    meta(property="og:site_name" content="Адвокат Юлия Летягина")
+    meta(property="article:published_time" content="<ГГГГ-ММ-ДД>")
+    meta(property="article:author" content="Юлия Летягина")
+    meta(property="article:section" content="<ARTICLE-TAG ИЗ КАРТЫ КАТЕГОРИЙ>")
+    meta(name="twitter:card" content="summary_large_image")
+    meta(name="twitter:title" content="<ЗАГОЛОВОК>")
+    meta(name="twitter:description" content="<КРАТКОЕ ОПИСАНИЕ ДЛЯ TWITTER>")
+    meta(name="twitter:image" content="https://advocate-letyagina.ru/photo.jpg")
+    meta(name="author" content="Юлия Летягина")
+    meta(name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1")
+    link(rel="canonical" href="https://advocate-letyagina.ru/blog/<SLUG>")
+
+block extra_css
+    link(rel="stylesheet" href="../blog.css")
+
+block jsonld
+  script(type="application/ld+json").
+    {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://advocate-letyagina.ru/blog/<SLUG>#article",
+    "headline": "<ЗАГОЛОВОК>",
+    "description": "<ОПИСАНИЕ>",
+    "datePublished": "<ГГГГ-ММ-ДД>",
+    "dateModified": "<ГГГГ-ММ-ДД>",
+    "author": {
+    "@type": "Person",
+    "@id": "https://advocate-letyagina.ru/#person",
+    "name": "Юлия Андреевна Летягина"
+    },
+    "publisher": {
+    "@id": "https://advocate-letyagina.ru/#organization"
+    },
+    "isPartOf": {
+    "@id": "https://advocate-letyagina.ru/blog#blog"
+    },
+    "url": "https://advocate-letyagina.ru/blog/<SLUG>",
+    "inLanguage": "ru-RU",
+    "articleSection": "<ARTICLESECTION ИЗ КАРТЫ КАТЕГОРИЙ>",
+    "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+    {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Главная",
+    "item": "https://advocate-letyagina.ru/"
+    },
+    {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Блог",
+    "item": "https://advocate-letyagina.ru/blog"
+    },
+    {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "<КОРОТКОЕ НАЗВАНИЕ СТАТЬИ ДЛЯ ХЛЕБНЫХ КРОШЕК>",
+    "item": "https://advocate-letyagina.ru/blog/<SLUG>"
+    }
+    ]
+    }
+    }
+
+block content
+    div.card
+      nav(aria-label="Навигация")
+        ol.breadcrumb
+          li
+            a.breadcrumb-link(href="/")
+              i.fas.fa-home
+              | Главная
+          li.breadcrumb-sep
+            i.fas.fa-chevron-right
+          li
+            a.breadcrumb-link(href="/blog")
+              | Блог
+          li.breadcrumb-sep
+            i.fas.fa-chevron-right
+          li.breadcrumb-current <КОРОТКОЕ НАЗВАНИЕ>
+      a.back-link(href="/blog")
+        i.fas.fa-arrow-left
+        | Вернуться в блог
+      div.article-page
+        div.article-header
+          div.article-header-meta
+            span.article-tag <ARTICLE-TAG ИЗ КАРТЫ>
+          h1 <H1 ЗАГОЛОВОК>
+          div.article-header-info
+            span.article-author
+              i.fas.fa-user-tie
+              | Юлия Летягина, адвокат
+            span.article-meta-item
+              i.far.fa-calendar
+              | <Д МЕСЯЦА ГГГГ>
+            span.article-meta-item
+              i.far.fa-clock
+              | <N> минут чтения
+        div.article-body
+          p <ПЕРВЫЙ АБЗАЦ ТЕКСТА>
+
+          h2 <ПОДЗАГОЛОВОК H2>
+          p <ТЕКСТ>
+
+          ul
+            li <ЭЛЕМЕНТ СПИСКА>
+            li <ЭЛЕМЕНТ СПИСКА>
+
+          div.article-important
+            strong <ЗАГОЛОВОК БЛОКА «ВАЖНО»>
+            | <ТЕКСТ БЛОКА>
+
+          div.article-cta
+            h3 <ЗАГОЛОВОК CTA>
+            p <ТЕКСТ CTA>
+            button.booking-button.open-modal-btn(style="max-width: 300px; margin: 0 auto")
+              i.fas.fa-calendar-check
+              | Получить консультацию
+
+        div.related-articles
+          div.related-articles-title
+            | Читайте также
+          div.related-list
+            a.related-item(href="/blog/<СУЩЕСТВУЮЩИЙ-SLUG-1>")
+              i.fas.fa-file-alt
+              div.related-item-text
+                div.related-item-title
+                  | <ЗАГОЛОВОК СВЯЗАННОЙ СТАТЬИ 1>
+                div.related-item-tag
+                  | <ТЕГ · N мин>
+            a.related-item(href="/blog/<СУЩЕСТВУЮЩИЙ-SLUG-2>")
+              i.fas.fa-file-alt
+              div.related-item-text
+                div.related-item-title
+                  | <ЗАГОЛОВОК СВЯЗАННОЙ СТАТЬИ 2>
+                div.related-item-tag
+                  | <ТЕГ · N мин>
