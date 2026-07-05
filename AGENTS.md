@@ -55,6 +55,15 @@ No test runner, no linter. Verify changes by rebuilding + loading in a browser.
   li.breadcrumb-sep                                ✓ renders an <i> element
     i.fas.fa-chevron-right
   ```
+- **Inline formatting next to plain text needs `#[...]` syntax, not stacked siblings.** A `strong`/`b`/`em` on one line followed by `| text` on the next renders with **no space** between them — the two are glued: `<strong>Важно</strong>текст`. Use Pug's inline form so the trailing space is preserved. This bit the `div.article-important` block across ~14 articles (fixed in July 2026):
+  ```pug
+  div.article-important                           ❌ → <strong>Важно</strong>текст
+    strong Важно
+    | текст следующий
+  div.article-important                           ✓ → <strong>Важно</strong> текст следующий
+    | #[strong Важно] текст следующий
+  ```
+  The same applies to mid-sentence emphasis and trailing punctuation — keep the whole run on one `| ` line with `#[strong ...]` / `#[b ...]` inline.
 - **Two adjacent top-level `script(type="application/ld+json").` blocks** must be separated by a blank line or correct dedent, otherwise Pug merges the second into the first as text and the JSON-LD becomes invalid.
 - **`style.` block** content must be indented under it; mis-indentation silently drops the CSS.
 
