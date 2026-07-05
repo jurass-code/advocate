@@ -1,435 +1,214 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="ru">
-    <head>
-        <meta charset="UTF-8" />
-        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-        <title>Страница не найдена — Адвокат Юлия Летягина</title>
-        <meta
-            name="description"
-            content="Страница не найдена. Вернитесь на главную страницу сайта адвоката Юлии Летягиной."
-        />
-        <meta name="robots" content="noindex, follow" />
-        <link rel="canonical" href="https://advocate-letyagina.ru/404" />
-        <link
-            rel="icon"
-            type="image/svg+xml"
-            href="https://advocate-letyagina.ru/favicon.svg"
-        />
-        <link
-            rel="apple-touch-icon"
-            sizes="180x180"
-            href="https://advocate-letyagina.ru/apple-touch-icon.png"
-        />
-        <link rel="manifest" href="/manifest.json" />
-        <link rel="preconnect" href="https://fonts.googleapis.com" />
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-        <link rel="dns-prefetch" href="https://mc.yandex.ru" />
-        <link
-            href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Mulish:wght@300;400;500;600&display=swap"
-            rel="stylesheet"
-        />
-        <link
-            rel="stylesheet"
-            href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
-        />
-        <link rel="stylesheet" href="/variables.css" />
-        <link rel="stylesheet" href="/styles.css" />
-        <link rel="stylesheet" href="/navigation.css" />
-
-        <!-- Yandex.Metrika counter -->
-        <script type="text/javascript">
-            (function (m, e, t, r, i, k, a) {
-                m[i] =
-                    m[i] ||
-                    function () {
-                        (m[i].a = m[i].a || []).push(arguments);
-                    };
-                m[i].l = 1 * new Date();
-                for (var j = 0; j < document.scripts.length; j++) {
-                    if (document.scripts[j].src === r) {
-                        return;
-                    }
-                }
-                ((k = e.createElement(t)),
-                    (a = e.getElementsByTagName(t)[0]),
-                    (k.async = 1),
-                    (k.src = r),
-                    a.parentNode.insertBefore(k, a));
-            })(
-                window,
-                document,
-                "script",
-                "https://mc.yandex.ru/metrika/tag.js?id=107096183",
-                "ym",
-            );
-            ym(107096183, "init", {
-                ssr: true,
-                webvisor: true,
-                clickmap: true,
-                ecommerce: "dataLayer",
-                referrer: document.referrer,
-                url: location.href,
-                accurateTrackBounce: true,
-                trackLinks: true,
-            });
-        </script>
-        <noscript
-            ><div>
-                <img
-                    src="https://mc.yandex.ru/watch/107096183"
-                    style="position: absolute; left: -9999px"
-                    alt=""
-                /></div
-        ></noscript>
-        <!-- /Yandex.Metrika counter -->
-
-        <style>
-            .error-page {
-                display: flex;
-                flex-direction: column;
-                align-items: center;
-                justify-content: center;
-                text-align: center;
-                padding: 80px 24px;
-                min-height: 60vh;
-            }
-            .error-code {
-                font-family: var(--font-display);
-                font-size: clamp(80px, 15vw, 140px);
-                font-weight: 600;
-                color: var(--accent-gold, #c9a96e);
-                line-height: 1;
-                margin-bottom: 16px;
-                letter-spacing: -0.03em;
-            }
-            .error-title {
-                font-family: var(--font-display);
-                font-size: clamp(1.4rem, 3vw, 2rem);
-                font-weight: 500;
-                color: var(--text-primary);
-                margin-bottom: 12px;
-            }
-            .error-text {
-                font-size: 1rem;
-                color: var(--text-secondary);
-                max-width: 460px;
-                line-height: 1.6;
-                margin-bottom: 40px;
-            }
-            .error-actions {
-                display: flex;
-                flex-wrap: wrap;
-                gap: 12px;
-                justify-content: center;
-            }
-            .error-btn {
-                display: inline-flex;
-                align-items: center;
-                gap: 8px;
-                padding: 12px 24px;
-                border-radius: 8px;
-                font-size: 0.95rem;
-                font-weight: 500;
-                text-decoration: none;
-                transition: opacity 0.2s;
-            }
-            .error-btn:hover {
-                opacity: 0.85;
-            }
-            .error-btn-primary {
-                background: var(--accent-gold, #c9a96e);
-                color: #fff;
-            }
-            .error-btn-secondary {
-                background: var(--bg-card, #f5f5f5);
-                color: var(--text-primary);
-                border: 1px solid var(--border-color, #e0e0e0);
-            }
-        </style>
-    </head>
-    <body class="theme-light">
-        <div class="container">
-            <header class="nav-header">
-                <a href="/" class="nav-logo">
-                    <span class="logo-icon">ЮЛ</span>
-                    <span>Юлия Летягина</span>
-                </a>
-                <nav class="nav-menu">
-                    <ul>
-                        <li><a href="/" class="nav-link">Главная</a></li>
-                        <li><a href="/about" class="nav-link">Обо мне</a></li>
-                        <li><a href="/services" class="nav-link">Услуги</a></li>
-                        <li><a href="/blog" class="nav-link">Блог</a></li>
-                    </ul>
-                </nav>
-                <div class="nav-contact">
-                    <a href="tel:+79512126396" class="nav-phone">
-                        <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
-                    </a>
-                    <button
-                        class="booking-button open-modal-btn"
-                        aria-label="Оставить заявку"
-                    >
-                        <i class="fas fa-calendar-check"></i>
-                    </button>
-                    <button
-                        class="burger-icon"
-                        id="burgerToggle"
-                        aria-label="Меню"
-                    >
-                        <span></span><span></span><span></span>
-                    </button>
-                </div>
-                <div class="burger-dropdown" id="burgerDropdown">
-                    <nav class="burger-nav">
-                        <ul>
-                            <li><a href="/" class="nav-link">Главная</a></li>
-                            <li>
-                                <a href="/about" class="nav-link">Обо мне</a>
-                            </li>
-                            <li>
-                                <a href="/services" class="nav-link">Услуги</a>
-                            </li>
-                            <li><a href="/blog" class="nav-link">Блог</a></li>
-                        </ul>
-                    </nav>
-                    <div class="burger-contacts">
-                        <a href="tel:+79512126396" class="burger-phone">
-                            <i class="fas fa-phone-alt"></i> +7 (951) 212-63-96
-                        </a>
-                        <button class="booking-button open-modal-btn">
-                            <i class="fas fa-calendar-check"></i> Оставить
-                            заявку
-                        </button>
-                    </div>
-                </div>
-            </header>
-
-            <main id="main-content">
-                <div class="error-page">
-                    <div class="error-code">404</div>
-                    <h1 class="error-title">Страница не найдена</h1>
-                    <p class="error-text">
-                        Возможно, ссылка устарела или адрес введён с ошибкой.
-                        Воспользуйтесь навигацией или перейдите на главную
-                        страницу.
-                    </p>
-                    <div class="error-actions">
-                        <a href="/" class="error-btn error-btn-primary">
-                            <i class="fas fa-home"></i> На главную
-                        </a>
-                        <a
-                            href="/services"
-                            class="error-btn error-btn-secondary"
-                        >
-                            <i class="fas fa-scale-balanced"></i> Услуги
-                        </a>
-                        <a href="/blog" class="error-btn error-btn-secondary">
-                            <i class="fas fa-newspaper"></i> Блог
-                        </a>
-                        <a
-                            href="tel:+79512126396"
-                            class="error-btn error-btn-secondary"
-                        >
-                            <i class="fas fa-phone-alt"></i> Позвонить
-                        </a>
-                    </div>
-                </div>
-            </main>
-
-            <!-- Modal -->
-            <div class="modal" id="feedbackModal">
-                <div class="modal-content">
-                    <div class="modal-close" id="closeModalBtn">
-                        <i class="fas fa-times"></i>
-                    </div>
-                    <h3 class="modal-title">Обратная связь</h3>
-                    <p class="modal-subtitle">
-                        Заполните форму и я свяжусь с вами в ближайшее время
-                    </p>
-                    <form id="feedbackForm">
-                        <div class="form-group">
-                            <label class="form-label" for="name"
-                                >Ваше имя
-                                <span style="color: var(--accent-gold)"
-                                    >*</span
-                                ></label
-                            >
-                            <input
-                                type="text"
-                                class="form-input"
-                                id="name"
-                                name="name"
-                                placeholder="Например: Иван Петров"
-                                required
-                            />
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="phone"
-                                >Номер телефона
-                                <span style="color: var(--accent-gold)"
-                                    >*</span
-                                ></label
-                            >
-                            <input
-                                type="tel"
-                                class="form-input"
-                                id="phone"
-                                name="phone"
-                                placeholder="+7 (999) 123-45-67"
-                                required
-                            />
-                        </div>
-                        <div class="form-group">
-                            <label class="form-label" for="message"
-                                >Описание вопроса</label
-                            >
-                            <textarea
-                                class="form-textarea"
-                                id="message"
-                                name="message"
-                                placeholder="Опишите кратко вашу ситуацию или вопрос..."
-                            ></textarea>
-                        </div>
-                        <button type="submit" class="submit-button">
-                            <i class="fas fa-paper-plane"></i> Отправить заявку
-                        </button>
-                    </form>
-                    <p
-                        style="
-                            font-size: 0.75rem;
-                            color: var(--text-muted);
-                            margin-top: 16px;
-                            text-align: center;
-                        "
-                    >
-                        Нажимая «Отправить», вы соглашаетесь на
-                        <a
-                            href="/files/personal-data.pdf"
-                            target="_blank"
-                            rel="noopener"
-                            >обработку персональных данных</a
-                        >.
-                    </p>
-                </div>
-            </div>
-
-            <!-- Toast -->
-            <div class="toast" id="successToast">
-                <i class="fas fa-check-circle"></i>
-                <div class="toast-content">
-                    <div class="toast-title">Заявка отправлена!</div>
-                    <div class="toast-message">
-                        Спасибо! Я свяжусь с вами в ближайшее время.
-                    </div>
-                </div>
-                <div class="toast-close" id="closeToastBtn">
-                    <i class="fas fa-times"></i>
-                </div>
-            </div>
-
-            <!-- Contact Sidebar -->
-            <div class="contact-sidebar" id="contactSidebar">
-                <div class="contact-sidebar-panel">
-                    <a href="tel:+79512126396" class="sidebar-btn phone"
-                        ><i class="fas fa-phone-alt"></i
-                        ><span>+7 (951) 212-63-96</span></a
-                    >
-                    <a
-                        href="https://t.me/Julia_Letyagina"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="sidebar-btn tg"
-                        ><i class="fab fa-telegram"></i
-                        ><span>Написать в Telegram</span></a
-                    >
-                    <a
-                        href="https://t.me/advocatLetyaginaJulia"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="sidebar-btn tg"
-                        ><i class="fab fa-telegram"></i
-                        ><span>Telegram-канал</span></a
-                    >
-                    <a
-                        href="https://max.ru/u/f9LHodD0cOIP4poXBn1hm80lYnA66Lh5IZvTQq_Tu7xp1bm8me0ipFZlMsY"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        class="sidebar-btn max"
-                    >
-                        <svg
-                            class="max-icon"
-                            xmlns="http://www.w3.org/2000/svg"
-                            viewBox="0 0 1000 1000"
-                            aria-hidden="true"
-                        >
-                            <defs>
-                                <linearGradient
-                                    id="maxGrad3"
-                                    x1="0%"
-                                    y1="0%"
-                                    x2="100%"
-                                    y2="100%"
-                                >
-                                    <stop offset="0%" stop-color="#4DBBFF" />
-                                    <stop offset="100%" stop-color="#0055DD" />
-                                </linearGradient>
-                            </defs>
-                            <path
-                                fill="url(#maxGrad3)"
-                                d="M634.4 0H365.6C64.5 0 0 64.6 0 365.6v268.8C0 935.5 64.6 1000 365.6 1000h268.8c301.1 0 365.6-64.6 365.6-365.6V365.6C1000 64.5 935.4 0 634.4 0"
-                            />
-                            <path
-                                fill="#fff"
-                                fill-rule="evenodd"
-                                d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.786 0 375.947 171.001 375.947 381.604.707 207.347-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574z"
-                                clip-rule="evenodd"
-                            />
-                        </svg>
-                        <span>Написать в MAX</span>
-                    </a>
-                </div>
-                <div class="contact-sidebar-tab" id="contactSidebarTab">
-                    <i class="fas fa-address-book"></i>
-                    <span>Связаться</span>
-                </div>
-            </div>
-
-            <footer>
-                <div
-                    class="container"
-                    style="
-                        padding: 24px 0;
-                        text-align: center;
-                        font-size: 0.8rem;
-                        color: var(--text-muted, #888);
-                    "
-                >
-                    <p>
-                        © 2026 Адвокат Юлия Летягина. Член адвокатской палаты
-                        Ленинградской области, реестровый номер 47/3057.
-                    </p>
-                    <p style="margin-top: 6px">
-                        <a href="/" style="color: inherit">Главная</a>
-                        &nbsp;·&nbsp;
-                        <a href="/about" style="color: inherit">Об адвокате</a>
-                        &nbsp;·&nbsp;
-                        <a href="/services" style="color: inherit">Услуги</a>
-                        &nbsp;·&nbsp;
-                        <a href="/blog" style="color: inherit">Блог</a>
-                        &nbsp;·&nbsp;
-                        <a href="tel:+79512126396" style="color: inherit"
-                            >+7 (951) 212-63-96</a
-                        >
-                        &nbsp;·&nbsp;
-                        <a href="/files/policy.pdf" style="color: inherit"
-                            >Политика конфиденциальности</a
-                        >
-                    </p>
-                </div>
-            </footer>
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница не найдена — Адвокат Юлия Летягина</title>
+    <meta name="description" content="Страница не найдена. Вернитесь на главную страницу сайта адвоката Юлии Летягиной.">
+    <meta name="robots" content="noindex, follow">
+    <link rel="canonical" href="https://advocate-letyagina.ru/404">
+    <link rel="icon" type="image/svg+xml" href="https://advocate-letyagina.ru/favicon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="https://advocate-letyagina.ru/apple-touch-icon.png">
+    <link rel="manifest" href="/manifest.json">
+    <link rel="dns-prefetch" href="https://cdnjs.cloudflare.com">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="dns-prefetch" href="https://mc.yandex.ru">
+    <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&amp;family=Mulish:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link rel="stylesheet" href="variables.css">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="navigation.css">
+    <style>
+      .error-page {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        padding: 80px 24px;
+        min-height: 60vh;
+      }
+      .error-code {
+        font-family: var(--font-display);
+        font-size: clamp(80px, 15vw, 140px);
+        font-weight: 600;
+        color: var(--accent-gold, #c9a96e);
+        line-height: 1;
+        margin-bottom: 16px;
+        letter-spacing: -0.03em;
+      }
+      .error-title {
+        font-family: var(--font-display);
+        font-size: clamp(1.4rem, 3vw, 2rem);
+        font-weight: 500;
+        color: var(--text-primary);
+        margin-bottom: 12px;
+      }
+      .error-text {
+        font-size: 1rem;
+        color: var(--text-secondary);
+        max-width: 460px;
+        line-height: 1.6;
+        margin-bottom: 40px;
+      }
+      .error-actions {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+      }
+      .error-btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 12px 24px;
+        border-radius: 8px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        text-decoration: none;
+        transition: opacity 0.2s;
+      }
+      .error-btn:hover {
+        opacity: 0.85;
+      }
+      .error-btn-primary {
+        background: var(--accent-gold, #c9a96e);
+        color: #fff;
+      }
+      .error-btn-secondary {
+        background: var(--bg-card, #f5f5f5);
+        color: var(--text-primary);
+        border: 1px solid var(--border-color, #e0e0e0);
+      }
+      
+    </style>
+    <!-- Yandex.Metrika counter-->
+    <script type="text/javascript">
+      (function(m,e,t,r,i,k,a){m[i]=m[i]||function(){(m[i].a=m[i].a||[]).push(arguments)};
+      m[i].l=1*new Date();
+      for (var j = 0; j < document.scripts.length; j++) {if (document.scripts[j].src === r) { return; }}
+      k=e.createElement(t),a=e.getElementsByTagName(t)[0],k.async=1,k.src=r,a.parentNode.insertBefore(k,a)})
+      (window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=107096183", "ym");
+      
+      ym(107096183, "init", {
+           ssr:true,
+           webvisor:true,
+           clickmap:true,
+           ecommerce:"dataLayer",
+           referrer:document.referrer,
+           url:location.href,
+           accurateTrackBounce:true,
+           trackLinks:true
+      });
+    </script>
+    <noscript>
+      <div><img src="https://mc.yandex.ru/watch/107096183" style="position:absolute; left:-9999px;" alt=""></div>
+    </noscript>
+    <!-- /Yandex.Metrika counter-->
+  </head>
+  <body class="theme-light">
+    <div class="container">
+      <!-- Navigation Header-->
+      <header class="nav-header"><a class="nav-logo" href="/"><span class="logo-icon">ЮЛ</span><span>Юлия Летягина</span></a>
+        <nav class="nav-menu">
+          <ul>
+            <li><a class="nav-link" href="/">Главная</a></li>
+            <li><a class="nav-link" href="/about">Обо мне</a></li>
+            <li><a class="nav-link" href="/services">Услуги</a></li>
+            <li><a class="nav-link" href="/blog">Блог</a></li>
+          </ul>
+        </nav>
+        <div class="nav-contact"><a class="nav-phone" href="tel:+79512126396"><i class="fas fa-phone-alt"></i>+7 (951) 212-63-96</a>
+          <button class="booking-button open-modal-btn" aria-label="Оставить заявку"><i class="fas fa-calendar-check"></i></button>
+          <button class="burger-icon" id="burgerToggle" aria-label="Меню"><span></span><span></span><span></span></button>
         </div>
-
-        <script src="/main.js"></script>
-    </body>
+        <!-- Burger Dropdown-->
+        <div class="burger-dropdown" id="burgerDropdown">
+          <nav class="burger-nav">
+            <ul>
+              <li><a class="nav-link" href="/">Главная</a></li>
+              <li><a class="nav-link" href="/about">Обо мне</a></li>
+              <li><a class="nav-link" href="/services">Услуги</a></li>
+              <li><a class="nav-link" href="/blog">Блог</a></li>
+            </ul>
+          </nav>
+          <div class="burger-contacts"><a class="burger-phone" href="tel:+79512126396"><i class="fas fa-phone-alt"></i>+7 (951) 212-63-96</a>
+            <button class="booking-button open-modal-btn"><i class="fas fa-calendar-check"></i>Оставить заявку</button>
+          </div>
+        </div>
+      </header>
+      <main id="main-content">
+        <div class="error-page">
+          <div class="error-code">404</div>
+          <h1 class="error-title">Страница не найдена</h1>
+          <p class="error-text">
+            Возможно, ссылка устарела или адрес введён с ошибкой.
+            Воспользуйтесь навигацией или перейдите на главную
+            страницу.
+          </p>
+          <div class="error-actions"><a class="error-btn error-btn-primary" href="/"><i class="fas fa-home"></i> На главную</a><a class="error-btn error-btn-secondary" href="/services"><i class="fas fa-scale-balanced"></i> Услуги</a><a class="error-btn error-btn-secondary" href="/blog"><i class="fas fa-newspaper"></i> Блог</a><a class="error-btn error-btn-secondary" href="tel:+79512126396"><i class="fas fa-phone-alt"></i> Позвонить</a></div>
+        </div>
+      </main>
+      <!-- Feedback Modal-->
+      <div class="modal" id="feedbackModal">
+        <div class="modal-content">
+          <div class="modal-close" id="closeModalBtn"><i class="fas fa-times"></i></div>
+          <h3 class="modal-title">Обратная связь</h3>
+          <p class="modal-subtitle">Заполните форму и я свяжусь с вами в ближайшее время</p>
+          <form id="feedbackForm">
+            <div class="form-group">
+              <label class="form-label" for="name">Ваше имя<span style="color: #c9a84c">*</span></label>
+              <input class="form-input" type="text" id="name" name="name" placeholder="Например: Иван Петров" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="phone">Номер телефона<span style="color: #c9a84c">*</span></label>
+              <input class="form-input" type="tel" id="phone" name="phone" placeholder="+7 (999) 123-45-67" required>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="message">Описание вопроса</label>
+              <textarea class="form-textarea" id="message" name="message" placeholder="Опишите кратко вашу ситуацию или вопрос..."></textarea>
+            </div>
+            <div class="form-consent">
+              <label class="form-consent-label">
+                <input type="checkbox" id="consentCheckbox" name="consent" required><span>Я даю согласие на обработку моих персональных данных в соответствии с <a class="consent-link" href="files/personal-data.pdf" target="_blank" rel="noopener">Политикой обработки персональных данных</a></span>
+              </label>
+            </div>
+            <button class="submit-button" type="submit" id="submitFeedbackBtn"><i class="fas fa-paper-plane"></i>Отправить заявку</button>
+          </form>
+        </div>
+      </div>
+      <!-- Success Toast-->
+      <div class="toast" id="successToast"><i class="fas fa-check-circle"></i>
+        <div class="toast-content">
+          <div class="toast-title">Заявка отправлена!</div>
+          <div class="toast-message">Спасибо! Я свяжусь с вами в ближайшее время.</div>
+        </div>
+        <div class="toast-close" id="closeToastBtn"><i class="fas fa-times"></i></div>
+      </div>
+      <!-- Contact Sidebar-->
+      <div class="contact-sidebar" id="contactSidebar">
+        <div class="contact-sidebar-panel"><a class="sidebar-btn phone" href="tel:+79512126396"><i class="fas fa-phone-alt"></i><span>+7 (951) 212-63-96</span></a><a class="sidebar-btn tg" href="https://t.me/Julia_Letyagina" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i><span>Написать в Telegram</span></a><a class="sidebar-btn tg" href="https://t.me/advocatLetyaginaJulia" target="_blank" rel="noopener noreferrer"><i class="fab fa-telegram"></i><span>Telegram-канал</span></a><a class="sidebar-btn max" href="https://max.ru/u/f9LHodD0cOIP4poXBn1hm80lYnA66Lh5IZvTQq_Tu7xp1bm8me0ipFZlMsY" target="_blank" rel="noopener noreferrer">
+            <svg class="max-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000" aria-hidden="true">
+              <defs>
+                <linearGradient id="maxGradS" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#4DBBFF"></stop>
+                  <stop offset="100%" stop-color="#0055DD"></stop>
+                </linearGradient>
+              </defs>
+              <path fill="url(#maxGradS)" d="M634.4 0H365.6C64.5 0 0 64.6 0 365.6v268.8C0 935.5 64.6 1000 365.6 1000h268.8c301.1 0 365.6-64.6 365.6-365.6V365.6C1000 64.5 935.4 0 634.4 0"></path>
+              <path fill="#fff" fill-rule="evenodd" d="M508.211 878.328c-75.007 0-109.864-10.95-170.453-54.75-38.325 49.275-159.686 87.783-164.979 21.9 0-49.456-10.95-91.248-23.36-136.873-14.782-56.21-31.572-118.807-31.572-209.508 0-216.626 177.754-379.597 388.357-379.597 210.786 0 375.947 171.001 375.947 381.604.707 207.347-166.595 376.118-373.94 377.224m3.103-571.585c-102.564-5.292-182.499 65.7-200.201 177.024-14.6 92.162 11.315 204.398 33.397 210.238 10.585 2.555 37.23-18.98 53.837-35.587a189.8 189.8 0 0 0 92.71 33.032c106.273 5.112 197.08-75.794 204.215-181.95 4.154-106.382-77.67-196.486-183.958-202.574z" clip-rule="evenodd"></path>
+            </svg><span>Написать в MAX</span></a></div>
+        <div class="contact-sidebar-tab" id="contactSidebarTab"><i class="fas fa-address-book"></i><span>Связаться</span></div>
+      </div>
+      <footer>
+        <div class="container" style="padding: 24px 0; text-align:center; font-size:0.8rem; color: var(--text-muted, #888);">
+          <p>&copy; 2026 Адвокат Юлия Летягина. Член адвокатской палаты Ленинградской области, реестровый номер 47/3057.</p>
+          <p style="margin-top:6px;"><a href="/" style="color:inherit;">Главная</a> &nbsp;·&nbsp;<a href="/about" style="color:inherit;">Об адвокате</a> &nbsp;·&nbsp;<a href="/services" style="color:inherit;">Услуги</a> &nbsp;·&nbsp;<a href="/blog" style="color:inherit;">Блог</a> &nbsp;·&nbsp;<a href="tel:+79512126396" style="color:inherit;">+7 (951) 212-63-96</a> &nbsp;·&nbsp;<a href="files/policy.pdf" style="color:inherit;">Политика конфиденциальности</a></p>
+        </div>
+      </footer>
+      <script src="main.js"></script>
+    </div>
+  </body>
 </html>

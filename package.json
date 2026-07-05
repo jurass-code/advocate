@@ -9,7 +9,9 @@
     "dev:front": "npx serve public -p 3000",
     "dev:front:dist": "npx serve dist -p 3000",
     "build": "node build.js",
+    "build:html": "node build.js --html-only",
     "build:zip": "node build.js --zip",
+    "watch": "node build.js --watch --html-only",
     "prod:start": "pm2 start ./processes.config.js"
   },
   "dependencies": {
@@ -19,9 +21,11 @@
     "nodemailer": "^8.0.7"
   },
   "devDependencies": {
+    "chokidar": "^3.6.0",
     "clean-css": "^5.3.3",
     "html-minifier-terser": "^7.2.0",
     "nodemon": "^3.0.1",
+    "pug": "^3.0.4",
     "terser": "^5.46.1"
   }
 }

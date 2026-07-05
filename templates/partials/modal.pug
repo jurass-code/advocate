@@ -1,0 +1,55 @@
+// Feedback Modal
+div(class="modal" id="feedbackModal")
+  div(class="modal-content")
+    div(class="modal-close" id="closeModalBtn")
+      i(class="fas fa-times")
+    h3(class="modal-title") Обратная связь
+    p(class="modal-subtitle") Заполните форму и я свяжусь с вами в ближайшее время
+
+    form#feedbackForm
+      div(class="form-group")
+        label(class="form-label" for="name")
+          | Ваше имя
+          span(style="color: #c9a84c") *
+        input(
+          type="text"
+          class="form-input"
+          id="name"
+          name="name"
+          placeholder="Например: Иван Петров"
+          required
+        )
+      div(class="form-group")
+        label(class="form-label" for="phone")
+          | Номер телефона
+          span(style="color: #c9a84c") *
+        input(
+          type="tel"
+          class="form-input"
+          id="phone"
+          name="phone"
+          placeholder="+7 (999) 123-45-67"
+          required
+        )
+      div(class="form-group")
+        label(class="form-label" for="message") Описание вопроса
+        textarea(
+          class="form-textarea"
+          id="message"
+          name="message"
+          placeholder="Опишите кратко вашу ситуацию или вопрос..."
+        )
+
+      div(class="form-consent")
+        label(class="form-consent-label")
+          input(
+            type="checkbox"
+            id="consentCheckbox"
+            name="consent"
+            required
+          )
+          span Я даю согласие на обработку моих персональных данных в соответствии с #[a(href=basePath + "files/personal-data.pdf" target="_blank" rel="noopener" class="consent-link") Политикой обработки персональных данных]
+
+      button(type="submit" class="submit-button" id="submitFeedbackBtn")
+        i(class="fas fa-paper-plane")
+        | Отправить заявку

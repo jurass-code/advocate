@@ -7,3 +7,6 @@ app_error.log
 app_out.log
 downloads.json
 dist.zip
+
+# Build artifacts - generated from templates/
+public/**/*.html

@@ -1,0 +1,36 @@
+// Navigation Header
+header(class="nav-header")
+  a(href="/" class="nav-logo")
+    span(class="logo-icon") ЮЛ
+    span Юлия Летягина
+  nav(class="nav-menu")
+    ul
+      li: a(href="/" class=activePage === 'index' ? 'nav-link active' : 'nav-link') Главная
+      li: a(href="/about" class=activePage === 'about' ? 'nav-link active' : 'nav-link') Обо мне
+      li: a(href="/services" class=activePage === 'services' ? 'nav-link active' : 'nav-link') Услуги
+      li: a(href="/blog" class=activePage === 'blog' ? 'nav-link active' : 'nav-link') Блог
+  div(class="nav-contact")
+    a(href="tel:+79512126396" class="nav-phone")
+      i(class="fas fa-phone-alt")
+      | +7 (951) 212-63-96
+    button(class="booking-button open-modal-btn" aria-label="Оставить заявку")
+      i(class="fas fa-calendar-check")
+    button(class="burger-icon" id="burgerToggle" aria-label="Меню")
+      span
+      span
+      span
+  // Burger Dropdown
+  div(class="burger-dropdown" id="burgerDropdown")
+    nav(class="burger-nav")
+      ul
+        li: a(href="/" class=activePage === 'index' ? 'nav-link active' : 'nav-link') Главная
+        li: a(href="/about" class=activePage === 'about' ? 'nav-link active' : 'nav-link') Обо мне
+        li: a(href="/services" class=activePage === 'services' ? 'nav-link active' : 'nav-link') Услуги
+        li: a(href="/blog" class=activePage === 'blog' ? 'nav-link active' : 'nav-link') Блог
+    div(class="burger-contacts")
+      a(href="tel:+79512126396" class="burger-phone")
+        i(class="fas fa-phone-alt")
+        | +7 (951) 212-63-96
+      button(class="booking-button open-modal-btn")
+        i(class="fas fa-calendar-check")
+        | Оставить заявку

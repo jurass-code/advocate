@@ -133,13 +133,20 @@ app.get("/api/downloads", async (req, res) => {
 // Маршрут для отправки заявки
 app.post("/api/feedback", async (req, res) => {
   try {
-    const { name, phone, message } = req.body;
+    const { name, phone, message, consent } = req.body;
 
     // Валидация
     if (!name || !phone) {
       return res.status(400).json({
         success: false,
         message: "Имя и телефон обязательны для заполнения",
+      });
+    }
+
+    if (!consent) {
+      return res.status(400).json({
+        success: false,
+        message: "Необходимо согласие на обработку персональных данных",
       });
     }
 

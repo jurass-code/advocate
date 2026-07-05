@@ -1,0 +1,521 @@
+extends ../base.pug
+
+
+block head_meta
+  meta(charset="UTF-8")
+  meta(name="viewport" content="width=device-width, initial-scale=1.0")
+  title
+    | Блог адвоката — статьи по уголовным, административным и семейным делам | Юлия Летягина
+  meta(
+    name="description"
+    content="Полезные статьи от адвоката Юлии Летягиной: уголовное право, административные дела, семейное право. Практические советы и разбор ситуаций — Санкт-Петербург."
+  )
+  meta(
+    name="keywords"
+    content="блог адвоката, статьи по уголовному праву, что делать при задержании, лишение водительских прав, алименты, развод с детьми, адвокатская тайна, досудебное соглашение, КоАП обжалование, юридические советы СПб"
+  )
+  meta(
+    property="og:title"
+    content="Блог адвоката Юлии Летягиной — статьи по праву"
+  )
+  meta(
+    property="og:description"
+    content="Практические статьи по уголовному, административному и семейному праву. Советы действующего адвоката из Санкт-Петербурга."
+  )
+  meta(property="og:type" content="website")
+  meta(property="og:url" content="https://advocate-letyagina.ru/blog")
+  meta(
+    property="og:image"
+    content="https://advocate-letyagina.ru/photo.jpg"
+  )
+  meta(
+    property="og:image:alt"
+    content="Адвокат по уголовным делам Юлия Летягина — Санкт-Петербург"
+  )
+  meta(property="og:image:width" content="800")
+  meta(property="og:image:height" content="1000")
+  meta(property="og:locale" content="ru_RU")
+  meta(property="og:site_name" content="Адвокат Юлия Летягина")
+  meta(name="twitter:card" content="summary_large_image")
+  meta(
+    name="twitter:title"
+    content="Блог адвоката Юлии Летягиной — статьи по праву"
+  )
+  meta(
+    name="twitter:description"
+    content="Практические статьи по уголовному, административному и семейному праву."
+  )
+  meta(
+    name="twitter:image"
+    content="https://advocate-letyagina.ru/photo.jpg"
+  )
+  meta(name="author" content="Юлия Летягина")
+  meta(name="geo.region" content="RU-SPE")
+  meta(name="geo.placename" content="Санкт-Петербург")
+  meta(name="geo.position" content="59.9311;30.3609")
+  meta(name="ICBM" content="59.9311, 30.3609")
+  meta(
+    name="robots"
+    content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1"
+  )
+  link(rel="canonical" href="https://advocate-letyagina.ru/blog")
+
+block extra_css
+  link(rel="stylesheet" href="/blog.css")
+
+block jsonld
+  script(type="application/ld+json").
+    {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": "https://advocate-letyagina.ru/blog#blog",
+    "name": "Блог адвоката Юлии Летягиной",
+    "description": "Практические статьи по уголовному, административному и семейному праву от адвоката в Санкт-Петербурге",
+    "url": "https://advocate-letyagina.ru/blog",
+    "author": {
+    "@type": "Person",
+    "@id": "https://advocate-letyagina.ru/#person",
+    "name": "Юлия Андреевна Летягина"
+    },
+    "publisher": {
+    "@id": "https://advocate-letyagina.ru/#person"
+    },
+    "inLanguage": "ru-RU"
+    }
+    script(type="application/ld+json").
+    {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": "https://advocate-letyagina.ru/blog#webpage",
+    "url": "https://advocate-letyagina.ru/blog",
+    "name": "Блог адвоката — статьи по уголовным, административным и семейным делам",
+    "isPartOf": {
+    "@id": "https://advocate-letyagina.ru/#website"
+    },
+    "about": { "@id": "https://advocate-letyagina.ru/#person" },
+    "inLanguage": "ru-RU",
+    "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+    {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Главная",
+    "item": "https://advocate-letyagina.ru/"
+    },
+    {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Блог",
+    "item": "https://advocate-letyagina.ru/blog"
+    }
+    ]
+    }
+    }
+
+block content
+  .card
+    // Breadcrumb
+    nav(aria-label="Навигация")
+      ol.breadcrumb
+        li
+          a.breadcrumb-link(href="/")
+            i.fas.fa-home
+            |
+            |  Главная
+        li.breadcrumb-sep
+          i.fas.fa-chevron-right
+        li.breadcrumb-current Блог
+
+    // Blog Header
+    .blog-header
+      h1 Блог адвоката
+      p
+        | Практические статьи по уголовному, административному и семейному праву. Разбираю реальные ситуации и объясняю, как защитить свои права.
+
+    // Раздел: Уголовное право
+    section.blog-section
+      h2.blog-section-title
+        i.fas.fa-gavel
+        |
+        | Уголовное право
+      .blog-section-line
+      .blog-grid
+        a.article-card(href="/blog/chto-delat-kogda-propal-chelovek")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 29 апреля 2026
+          .article-card-title
+            | Что делать, когда пропал человек? И почему все говорят ждать трое суток?
+          .article-card-excerpt
+            | Миф о «трёх сутках» — опасное заблуждение. Кого теряют чаще и почему первые часы важнее дней. Пошаговая инструкция от адвоката.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  2 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/konfiskatsiya-avtomobilya-st-264-1")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 8 апреля 2026
+          .article-card-title
+            | У ВАС ЗАБЕРУТ АВТОМОБИЛЬ. И ВЫ ОБ ЭТОМ НЕ ЗНАЛИ 🚘
+          .article-card-excerpt
+            | Повторное нетрезвое вождение — конфискация авто в доход государства по ст. 264.1 УК РФ. Безальтернативная мера: ни штраф, ни лишение прав, только изъятие.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  5 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/kak-podat-zayavlenie-v-politsiyu")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 6 апреля 2026
+          .article-card-title
+            | ❗️ КАК ПОДАТЬ ЗАЯВЛЕНИЕ В ПОЛИЦИЮ, ЧТОБЫ ЕГО НЕ ПРОИГНОРИРОВАЛИ
+          .article-card-excerpt
+            | Пошаговая инструкция: куда идти, как правильно написать заявление о преступлении, какие фразы обязательны и что делать, если заявление не принимают.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  5 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/advokat-do-vozbuzhdeniya-ugolovnogo-dela")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Почему необходимо обращаться к адвокату до возбуждения уголовного дела?
+          .article-card-excerpt
+            | До возбуждения дела следствие уже собирает доказательства против вас. Без адвоката вы рискуете получить более тяжкую статью.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  5 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/domashniy-arest-vmesto-sizo")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Домашний арест вместо СИЗО: какие документы спасут от стражи?
+          .article-card-excerpt
+            | Суд штампует аресты, если защита не приносит сильных аргументов. Разбираем четыре блока документов, которые меняют исход.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  5 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/ubiystvo-bez-trupa")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Могут ли вас обвинить в убийстве, если нет трупа?
+          .article-card-excerpt
+            | Могут. Разбираем реальное дело из СПб (приговор № 2-38/2025): оправдательный приговор, когда тела нет, а свидетель менял показания 5 раз.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  6 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/oskorblenie-predstavitelya-vlasti-stat-319")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 3 апреля 2026
+          .article-card-title
+            | Как не получить судимость за эмоции. Ст. 319 УК РФ. Оскорбление представителя власти
+          .article-card-excerpt
+            | Словесная перепалка с полицейским — это не «административка». Разбираем состав преступления, процессуальные риски и ключевые точки защиты.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  4 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/legkiy-vred-zdorovyu-stat-115")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 28 марта 2026
+          .article-card-title
+            | Кулаком или стулом? От того, ЧЕМ ударили, зависит, куда идти за справедливостью
+          .article-card-excerpt
+            | Ч. 1 ст. 115 УК РФ — вы частный обвинитель, идёте к мировому судье. Ч. 2 — вы потерпевший, идёте в полицию. Разбираем разницу и порядок действий.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  5 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/grazhdanskiy-isk-po-ugolovnomu-delu")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 3 апреля 2026
+          .article-card-title
+            | На какое возмещение может рассчитывать потерпевший по уголовному делу?
+          .article-card-excerpt
+            | Гражданский иск по ст. 44 УПК РФ: имущественный вред, моральный вред, арест имущества обвиняемого — всё в одном процессе без госпошлины.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  5 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/vpn-ugolovnaya-otvetstvennost")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Вы всё ещё пользуетесь VPN? Тогда мы идём к вам (с УК и КоАП)
+          .article-card-excerpt
+            | С лета 2025 использование VPN может стать отягчающим обстоятельством по УК РФ. Разбираем реальный приговор и три категории пользователей.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  6 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/lozhnye-svedeniya-kredit-159")
+          .article-card-meta
+            span.article-tag Уголовное право
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Законно ли указывать ложные сведения о трудоустройстве и доходах при получении кредита?
+          .article-card-excerpt
+            | Нет. Это ст. 159.1 УК РФ. Разбираем реальное дело с апелляцией и объясняем, что делать, если уже возбудили дело.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  4 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+
+    // Раздел: Административные дела
+    section.blog-section
+      h2.blog-section-title
+        i.fas.fa-car
+        |
+        | Административные дела
+      .blog-section-line
+      .blog-grid
+        a.article-card(href="/blog/kak-obzhalovat-shtraf-za-neoplachennuyu-parkovku")
+          .article-card-meta
+            span.article-tag КоАП
+            span.article-date 18 мая 2026
+          .article-card-title
+            | Как обжаловать штраф за неоплаченную парковку в Петербурге?
+          .article-card-excerpt
+            | Пошаговая инструкция: куда подавать жалобу, какие документы нужны и можно ли оспорить штраф после оплаты. Сроки и частые вопросы.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  3 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/bolezni-prepyatstvuyushchie-administrativnomu-arestu")
+          .article-card-meta
+            span.article-tag КоАП
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Чихать на арест: какие заболевания препятствуют отбыванию административного ареста
+          .article-card-excerpt
+            | Кому нельзя назначить административный арест и какие болезни являются законным препятствием. Официальный перечень и роль адвоката.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  4 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+
+    // Раздел: Новости
+    section.blog-section
+      h2.blog-section-title
+        i.fas.fa-newspaper
+        |
+        | Новости
+      .blog-section-line
+      .blog-grid
+        a.article-card(href="/blog/telegram-ogranicheniya-kanal-maks")
+          .article-card-meta
+            span.article-tag Новости
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Ограничения Telegram в России и наш канал в МАКС
+          .article-card-excerpt
+            | Роскомнадзор ввёл ограничения на работу Telegram. Открыла канал в МАКС — чтобы связь не терялась.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  2 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+
+    // Раздел: Семейное право
+    section.blog-section
+      h2.blog-section-title
+        i.fas.fa-heart
+        |
+        | Семейное право
+      .blog-section-line
+      .blog-grid
+        a.article-card(href="/blog/dopolnitelnye-raskhody-na-zhilyo-dlya-rebenka")
+          .article-card-meta
+            span.article-tag Семейное право
+            span.article-date 23 апреля 2026
+          .article-card-title
+            | Знаете ли вы, что ваш бывший супруг(а) будет оплачивать вам половину стоимости аренды вашего с ребенком жилья?
+          .article-card-excerpt
+            | Помимо алиментов, бывший супруг обязан участвовать в дополнительных расходах на наём жилья. Какие документы нужны и как взыскать 50% за прошлые месяцы.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  4 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/komu-dostanetsya-sobaka-posle-razvoda")
+          .article-card-meta
+            span.article-tag Семейное право
+            span.article-date 15 апреля 2026
+          .article-card-title
+            | Кому достанется собака после развода? 🐩⚖️
+          .article-card-excerpt
+            | По закону собака — вещь, как телевизор. Как суд решает судьбу питомца при разводе: критерии, компенсация и можно ли договориться без суда.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  4 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/chek-list-razdel-imushchestva")
+          .article-card-meta
+            span.article-tag Семейное право
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Чек-лист: что нужно сделать ДО того, как подавать на раздел общего имущества супругов
+          .article-card-excerpt
+            | Грамотная подготовка за несколько месяцев может удвоить ваши шансы на успех. 6 шагов от адвоката.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  4 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+
+    // Раздел: Защита прав потребителей
+    section.blog-section
+      h2.blog-section-title
+        i.fas.fa-shield-alt
+        |
+        | Защита прав потребителей
+      .blog-section-line
+      .blog-grid
+        a.article-card(href="/blog/oshibka-rieltorov-zalog-obespechitelniy-platezh")
+          .article-card-meta
+            span.article-tag Защита потребителей
+            span.article-date 4 мая 2026
+          .article-card-title
+            | Ошибка 99% риелторов: «залог» вместо «обеспечительного платежа»
+          .article-card-excerpt
+            | Почему в договоре найма нельзя писать «залог» и чем рискуют обе стороны. ГК РФ об обеспечительном платеже — единственно верный термин.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  3 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/skidka-v-avtosalone-strahovka-vs")
+          .article-card-meta
+            span.article-tag Защита потребителей
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Скидка в автосалоне под условием страховки: что решил Верховный суд
+          .article-card-excerpt
+            | Автосалон требует вернуть скидку за отказ от страховки? Определение ВС РФ N&nbsp;43-КГ25-2-К6 от 20 января 2026 года на стороне покупателя.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  5 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+        a.article-card(href="/blog/podarochnyy-sertifikat-prava-potrebiteley")
+          .article-card-meta
+            span.article-tag Защита потребителей
+            span.article-date 15 марта 2026
+          .article-card-title
+            | Подарочный сертификат: права потребителей, о которых вы не знали
+          .article-card-excerpt
+            | Условие «сертификат возврату не подлежит» — административное правонарушение (ч. 2 ст. 14.8 КоАП РФ). Что говорит Верховный суд и как вернуть деньги.
+          .article-card-footer
+            span.article-read-time
+              i.far.fa-clock
+              |  3 мин
+            span.article-read-more
+              | Читать
+              |
+              i.fas.fa-arrow-right
+
+    // CTA
+    .article-cta
+      h3 Нужна личная консультация?
+      p
+        | Разберём вашу ситуацию подробно. Очно в Санкт-Петербурге или онлайн — по всему миру.
+      button.booking-button.open-modal-btn(style="max-width: 320px; margin: 0 auto")
+        i.fas.fa-calendar-check
+        |  Оставить заявку
+
+    div(
+      class="license"
+      style="display: flex; justify-content: center; width: 100%; gap: 14px; text-align: center; flex-wrap: wrap; margin-top: 40px;"
+    )
+      span Филиал Ленинградской областной коллегии адвокатов «Закутайло и партнеры»
+      span(style="display: flex; justify-content: center; width: 100%; gap: 20px; flex-wrap: wrap;")
+        span
+          i.far.fa-clock
+          |  Пн–Пт: 10:00 – 20:00
+        span
+          i.fas.fa-globe
+          |  Онлайн по всему миру

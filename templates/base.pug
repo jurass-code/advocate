@@ -1,0 +1,42 @@
+doctype html
+html(lang="ru")
+  head
+    block head_meta
+    link(rel="icon" type="image/svg+xml" href="https://advocate-letyagina.ru/favicon.svg")
+    link(rel="apple-touch-icon" sizes="180x180" href="https://advocate-letyagina.ru/apple-touch-icon.png")
+    link(rel="manifest" href="/manifest.json")
+    link(rel="dns-prefetch" href="https://cdnjs.cloudflare.com")
+    link(rel="preconnect" href="https://fonts.googleapis.com")
+    link(rel="preconnect" href="https://fonts.gstatic.com" crossorigin)
+    link(rel="dns-prefetch" href="https://mc.yandex.ru")
+    link(rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin)
+    block head_preload
+    link(
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600&family=Mulish:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    )
+    link(
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css"
+    )
+    link(rel="stylesheet" href=basePath + "variables.css")
+    link(rel="stylesheet" href=basePath + "styles.css")
+    link(rel="stylesheet" href=basePath + "navigation.css")
+    block extra_css
+    block jsonld
+    block inline_style
+    include partials/metrika.pug
+
+  body(class="theme-light")
+    div(class="container")
+      include partials/header.pug
+
+      main#main-content
+        block content
+
+      include partials/modal.pug
+      include partials/toast.pug
+      include partials/sidebar.pug
+      include partials/footer.pug
+
+      script(src=basePath + "main.js")
