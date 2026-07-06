@@ -80,13 +80,6 @@ block jsonld
     },
     { "@type": "Place", "name": "Онлайн по всему миру" }
     ],
-    "aggregateRating": {
-    "@type": "AggregateRating",
-    "ratingValue": "5",
-    "bestRating": "5",
-    "worstRating": "1",
-    "ratingCount": "12"
-    },
     "hasOfferCatalog": {
     "@type": "OfferCatalog",
     "name": "Юридические услуги",
@@ -202,7 +195,8 @@ block jsonld
     },
     "sameAs": [
     "https://t.me/advocatLetyaginaJulia",
-    "https://t.me/Julia_Letyagina"
+    "https://t.me/Julia_Letyagina",
+    "https://www.avito.ru/brands/10cb91147d5f8b409e9027f0f2c4b0bf/all/predlozheniya_uslug?sellerId=4ffdf0dbf93571849b8b4249264e0a8c"
     ],
     "knowsAbout": [
     "Уголовное право",
@@ -231,6 +225,144 @@ block jsonld
     "publisher": { "@id": "https://advocate-letyagina.ru/#organization" }
     }
 
+
+block inline_style
+  style.
+    .reviews-section {
+      margin-top: 56px;
+    }
+    .reviews-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .reviews-title i {
+      color: var(--accent-gold);
+      font-size: 1.1rem;
+    }
+    .reviews-source {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-bottom: 16px;
+      color: var(--link-color);
+      text-decoration: none;
+      font-size: 0.85rem;
+      transition: color 0.2s;
+    }
+    .reviews-source:hover {
+      color: var(--link-hover);
+    }
+    .reviews-source i {
+      font-size: 0.75rem;
+    }
+    .reviews-viewport {
+      position: relative;
+      margin-bottom: 8px;
+    }
+    .reviews-track {
+      display: flex;
+      gap: 18px;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      scroll-behavior: smooth;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      padding: 4px 4px 12px;
+      scroll-padding-left: 4px;
+    }
+    .reviews-track::-webkit-scrollbar {
+      display: none;
+    }
+    .review-card {
+      flex: 0 0 360px;
+      scroll-snap-align: start;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 22px 24px 20px;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s, border-color 0.25s;
+      display: flex;
+      flex-direction: column;
+    }
+    .review-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+    .review-card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+    .review-author {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+    .review-stars {
+      display: inline-flex;
+      gap: 1px;
+      color: var(--accent-gold);
+      font-size: 0.78rem;
+    }
+    .review-text {
+      font-size: 0.9rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin: 0;
+    }
+    .review-text + .review-text {
+      margin-top: 10px;
+    }
+    .reviews-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 38px;
+      height: 38px;
+      border-radius: 50%;
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--accent-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 0.8rem;
+      box-shadow: var(--shadow-card);
+      transition: background 0.2s, color 0.2s, border-color 0.2s, opacity 0.2s;
+      z-index: 2;
+    }
+    .reviews-nav:hover {
+      background: var(--accent-gold);
+      color: var(--btn-icon-color);
+      border-color: var(--accent-gold);
+    }
+    .reviews-nav--prev {
+      left: -10px;
+    }
+    .reviews-nav--next {
+      right: -10px;
+    }
+    .reviews-nav[disabled] {
+      opacity: 0.35;
+      cursor: default;
+      pointer-events: none;
+    }
+    @media (max-width: 600px) {
+      .review-card {
+        flex: 0 0 88vw;
+      }
+    }
 
 block content
   main#main-content
@@ -335,6 +467,7 @@ block content
               обстоятельствах, ставших ему известными в связи
               с обращением к нему за юридической помощью.
 
+
         // Free Materials
         section.materials-section
           h2.materials-title
@@ -378,6 +511,87 @@ block content
                 i.fas.fa-download
                 |  Скачать DOCX
 
+        // Reviews
+        section.reviews-section
+          h2.reviews-title
+            i.fas.fa-star
+            |  Отзывы
+          a.reviews-source(
+            href="https://www.avito.ru/brands/10cb91147d5f8b409e9027f0f2c4b0bf/all/predlozheniya_uslug?sellerId=4ffdf0dbf93571849b8b4249264e0a8c"
+            target="_blank"
+            rel="noopener noreferrer"
+          )
+            | источник: Авито
+            i.fas.fa-arrow-up-right-from-square(aria-hidden="true")
+          div.reviews-viewport
+            button.reviews-nav.reviews-nav--prev(
+              type="button"
+              aria-label="Предыдущий отзыв"
+            )
+              i.fas.fa-chevron-left(aria-hidden="true")
+            div.reviews-track
+              article.review-card
+                header.review-card-header
+                  span.review-author Любовь
+                  span.review-stars(aria-label="Оценка 5 из 5")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                p.review-text Брала консультацию по своему вопросу и хочу сказать, что мне было очень полезно)Получила конкретные рекомендации, советы и понятные объяснения по вопросам, которые меня волновали.
+                p.review-text Спасибо большое ❤️
+
+              article.review-card
+                header.review-card-header
+                  span.review-author Ирина А.
+                  span.review-stars(aria-label="Оценка 5 из 5")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                p.review-text Юлия замечательная! Быстро и оперативно помогла решить мне все вопросы по уголовному делу. Составила три ходатайства и поехала со мной на выезд. Я была с ней спокойна и под защитой. Все получилось как мы и планировали. Так же хочу отметить грамотное и вежливое общение и не навязывание ничего лишнего , все только что нужно. Можете смело заключать с ней договор, она поможет во всем. Спасибо большое🤝
+
+              article.review-card
+                header.review-card-header
+                  span.review-author Ксения
+                  span.review-stars(aria-label="Оценка 5 из 5")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                p.review-text Искала адвоката по разводу. Мне сразу предложили время для встречи в офисе. На консультации я поняла, что попала в нужные руки. Мне все объяснили понятно, я также попросила составить список документов для сбора в суд и пошаговый план, что для меня также сделали. Мое время на консультации не ограничивали, разобрали даже которые не знала, рекомендую специалиста!
+
+              article.review-card
+                header.review-card-header
+                  span.review-author Вадим
+                  span.review-stars(aria-label="Оценка 5 из 5")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                p.review-text Мне нужно было решить проблему, не доводя ее до суда. Поэтому я обратился по вопросу защиты прав потребителей. Мне провели консультацию онлайн и все понятно объяснили. Раньше я уже обращался к юристам, но мне не нравился их подход к делу. Адвокат объяснила мне все риски, которые могут возникнуть при подаче досудебной претензии. В итоге разобрались уже на консультации: быстро, спокойно и главное — мне стало всё понятно.
+
+              article.review-card
+                header.review-card-header
+                  span.review-author Елизавета
+                  span.review-stars(aria-label="Оценка 5 из 5")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                    i.fas.fa-star(aria-hidden="true")
+                p.review-text Долго подбирала юриста, потому что многие отказывали мне из-за моего молодого возраста (20 лет), но Юлия согласилась меня проконсультировать, с пониманием отнеслась к тому, что я не разбираюсь во всех аспектах законодательства, подробно объяснила, что мне надо сделать для решения моей проблемы.
+
+            button.reviews-nav.reviews-nav--next(
+              type="button"
+              aria-label="Следующий отзыв"
+            )
+              i.fas.fa-chevron-right(aria-hidden="true")
+
         div.license(style="display: flex; justify-content: center; width: 100%; gap: 14px; text-align: center; flex-wrap: wrap;")
           span Филиал Ленинградской областной коллегии адвокатов «Закутайло и партнеры»
           span(style="display: flex; justify-content: center; width: 100%; gap: 20px; flex-wrap: wrap;")
@@ -387,3 +601,57 @@ block content
             span
               i.fas.fa-globe
               |  Онлайн по всему миру
+
+block extra_js
+  script.
+    (function () {
+      var track = document.querySelector('.reviews-track');
+      if (!track) return;
+      var prev = document.querySelector('.reviews-nav--prev');
+      var next = document.querySelector('.reviews-nav--next');
+      var card = track.querySelector('.review-card');
+
+      function step() {
+        if (!card) return track.clientWidth;
+        var style = getComputedStyle(track);
+        var gap = parseFloat(style.columnGap || style.gap || 0) || 0;
+        return card.getBoundingClientRect().width + gap;
+      }
+
+      function atStart() {
+        return track.scrollLeft <= 2;
+      }
+      function atEnd() {
+        return track.scrollLeft + track.clientWidth >= track.scrollWidth - 2;
+      }
+
+      function updateNav() {
+        if (prev) prev.disabled = atStart();
+        if (next) next.disabled = atEnd();
+      }
+
+      if (prev) {
+        prev.addEventListener('click', function () {
+          track.scrollBy({ left: -step(), behavior: 'smooth' });
+        });
+      }
+      if (next) {
+        next.addEventListener('click', function () {
+          track.scrollBy({ left: step(), behavior: 'smooth' });
+        });
+      }
+
+      var ticking = false;
+      track.addEventListener('scroll', function () {
+        if (!ticking) {
+          requestAnimationFrame(function () {
+            updateNav();
+            ticking = false;
+          });
+          ticking = true;
+        }
+      }, { passive: true });
+
+      window.addEventListener('resize', updateNav);
+      updateNav();
+    })();
