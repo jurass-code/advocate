@@ -306,6 +306,49 @@
     letter-spacing: 0.8px;
 }
 
+/* Footnote-style reference block (e.g. quoted statute text) */
+.article-note {
+    background: var(--bg-faq);
+    border: 1px solid var(--border-light);
+    border-radius: var(--radius-card);
+    padding: 18px 22px;
+    margin: 32px 0 8px;
+    font-size: 0.86rem;
+    color: var(--text-secondary);
+    line-height: 1.65;
+}
+
+.article-note-title {
+    font-family: var(--font-display);
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: var(--text-muted);
+    margin-bottom: 10px;
+}
+
+.article-note-title strong {
+    color: var(--text-secondary);
+    font-weight: 600;
+}
+
+.article-note p,
+.article-note ul,
+.article-note ol {
+    font-size: 0.86rem;
+    line-height: 1.65;
+    margin: 6px 0;
+}
+
+.article-note ul,
+.article-note ol {
+    padding-left: 20px;
+}
+
+.article-note li {
+    margin: 3px 0;
+}
+
 /* CTA block inside article */
 .article-cta {
     background: var(--bg-badge);
