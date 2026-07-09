@@ -1,0 +1,151 @@
+extends ../base.pug
+
+block head_meta
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Адвокат и юрист: в чём принципиальная разница и почему это важно — Юлия Летягина
+    meta(name="description" content="Каждый адвокат — юрист, но не каждый юрист — адвокат. Почему статус адвоката — это подтверждённая компетенция и как это влияет на исход дела.")
+    meta(name="keywords" content="адвокат и юрист, разница адвокат юрист, статус адвоката, квалификационный экзамен адвоката, выбор адвоката, представительство в суде, правовая безопасность")
+    meta(property="og:title" content="Адвокат и юрист: в чём принципиальная разница и почему это важно?")
+    meta(property="og:description" content="Каждый адвокат — юрист, но не каждый юрист обладает статусом адвоката. Почему это не игра слов, а принципиальная разница, влияющая на исход дела.")
+    meta(property="og:type" content="article")
+    meta(property="og:url" content="https://advocate-letyagina.ru/blog/advokat-vs-yurist-raznitsa")
+    meta(property="og:image" content="https://advocate-letyagina.ru/photo.jpg")
+    meta(property="og:image:alt" content="Адвокат Юлия Летягина — Санкт-Петербург")
+    meta(property="og:image:width" content="800")
+    meta(property="og:image:height" content="1000")
+    meta(property="og:locale" content="ru_RU")
+    meta(property="og:site_name" content="Адвокат Юлия Летягина")
+    meta(property="article:published_time" content="2026-07-09")
+    meta(property="article:author" content="Юлия Летягина")
+    meta(property="article:section" content="Разное")
+    meta(name="twitter:card" content="summary_large_image")
+    meta(name="twitter:title" content="Адвокат и юрист: в чём принципиальная разница и почему это важно?")
+    meta(name="twitter:description" content="Статус адвоката — это подтверждённая компетенция. Почему разница между адвокатом и юристом влияет на исход дела.")
+    meta(name="twitter:image" content="https://advocate-letyagina.ru/photo.jpg")
+    meta(name="author" content="Юлия Летягина")
+    meta(name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1")
+    link(rel="canonical" href="https://advocate-letyagina.ru/blog/advokat-vs-yurist-raznitsa")
+
+block extra_css
+    link(rel="stylesheet" href="../blog.css")
+
+block jsonld
+  script(type="application/ld+json").
+    {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": "https://advocate-letyagina.ru/blog/advokat-vs-yurist-raznitsa#article",
+    "headline": "Адвокат и юрист: в чём принципиальная разница и почему это важно?",
+    "description": "Каждый адвокат — юрист, но не каждый юрист — адвокат. Почему статус адвоката — это подтверждённая компетенция и как это влияет на исход дела.",
+    "datePublished": "2026-07-09",
+    "dateModified": "2026-07-09",
+    "author": {
+    "@type": "Person",
+    "@id": "https://advocate-letyagina.ru/#person",
+    "name": "Юлия Андреевна Летягина"
+    },
+    "publisher": {
+    "@id": "https://advocate-letyagina.ru/#organization"
+    },
+    "isPartOf": {
+    "@id": "https://advocate-letyagina.ru/blog#blog"
+    },
+    "url": "https://advocate-letyagina.ru/blog/advokat-vs-yurist-raznitsa",
+    "inLanguage": "ru-RU",
+    "articleSection": "Разное",
+    "breadcrumb": {
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+    {
+    "@type": "ListItem",
+    "position": 1,
+    "name": "Главная",
+    "item": "https://advocate-letyagina.ru/"
+    },
+    {
+    "@type": "ListItem",
+    "position": 2,
+    "name": "Блог",
+    "item": "https://advocate-letyagina.ru/blog"
+    },
+    {
+    "@type": "ListItem",
+    "position": 3,
+    "name": "Адвокат и юрист: в чём разница",
+    "item": "https://advocate-letyagina.ru/blog/advokat-vs-yurist-raznitsa"
+    }
+    ]
+    }
+
+    }
+
+block content
+    div.card
+      nav(aria-label="Навигация")
+        ol.breadcrumb
+          li
+            a.breadcrumb-link(href="/")
+              i.fas.fa-home
+              | Главная
+          li.breadcrumb-sep
+            i.fas.fa-chevron-right
+          li
+            a.breadcrumb-link(href="/blog")
+              | Блог
+          li.breadcrumb-sep
+            i.fas.fa-chevron-right
+          li.breadcrumb-current Адвокат и юрист: в чём разница
+      a.back-link(href="/blog")
+        i.fas.fa-arrow-left
+        | Вернуться в блог
+      div.article-page
+        div.article-header
+          div.article-header-meta
+            span.article-tag Разное
+          h1 Адвокат и юрист: в чём принципиальная разница и почему это важно?
+          div.article-header-info
+            span.article-author
+              i.fas.fa-user-tie
+              | Юлия Летягина, адвокат
+            span.article-meta-item
+              i.far.fa-calendar
+              | 9 июля 2026
+            span.article-meta-item
+              i.far.fa-clock
+              | 2 минуты чтения
+        div.article-body
+          p Каждый адвокат является юристом, но далеко не каждый юрист обладает статусом адвоката. И это не просто игра слов, а принципиальная разница, влияющая на исход вашего дела.
+          p Существует устойчивое заблуждение, что услуги адвоката необходимы исключительно в рамках уголовного судопроизводства. В гражданско-правовых, административных или арбитражных спорах, как полагают многие, достаточно помощи частнопрактикующего юриста. Позвольте с этим не согласиться.
+          p Я с уважением отношусь к добросовестным частнопрактикующим юристам, однако вынуждена констатировать тревожную тенденцию. Ко мне периодически обращаются доверители, которые уже успели разочароваться в работе специалистов, называвших себя юристами. Анализ подготовленных ими документов зачастую вызывает серьёзные сомнения в наличии у них профильного образования.
+          p Действующее законодательство не требует обязательного наличия юридического диплома для участия в качестве представителя в судах общей юрисдикции. Для представления интересов в суде достаточно нотариальной доверенности и паспорта. Грубо говоря, любой с улицы может прийти в районный суд и представлять интересы по жилищному, семейному, гражданскому спору. Обращаясь к юристу, вы не можете проверить его квалификацию, если он сам не покажет свой диплом.
+
+          h2 Статус адвоката — это подтверждённая компетенция
+          p Чтобы его получить, нужно сдать квалификационный экзамен по всем отраслям права. Но допуск к нему получает не каждый практикующий юрист — стаж засчитывается только тот, который соответствует критериям закона. То есть адвокат — это юрист, который прошёл жёсткий профессиональный фильтр.
+          div.article-important
+            | #[strong Выбор адвоката] — это выбор вашей правовой безопасности.
+          div.article-cta
+            h3 Нужна помощь адвоката?
+            p Обращайтесь к специалисту с подтверждённым статусом и компетенцией. Свяжитесь для консультации.
+            button.booking-button.open-modal-btn(style="max-width: 300px; margin: 0 auto")
+              i.fas.fa-calendar-check
+              | Получить консультацию
+
+        div.related-articles
+          div.related-articles-title
+            | Читайте также
+          div.related-list
+            a.related-item(href="/blog/advokat-do-vozbuzhdeniya-ugolovnogo-dela")
+              i.fas.fa-file-alt
+              div.related-item-text
+                div.related-item-title
+                  | Почему необходимо обращаться к адвокату до возбуждения уголовного дела?
+                div.related-item-tag
+                  | Уголовное право · 5 мин
+            a.related-item(href="/blog/domashniy-arest-vmesto-sizo")
+              i.fas.fa-file-alt
+              div.related-item-text
+                div.related-item-title
+                  | Домашний арест вместо СИЗО: какие документы спасут от стражи?
+                div.related-item-tag
+                  | Уголовное право · 5 мин
