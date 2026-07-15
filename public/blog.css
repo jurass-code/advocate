@@ -386,6 +386,13 @@
     transition: color 0.2s;
     font-weight: 500;
 }
+.back-links {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+}
 
 .back-link:hover {
     color: var(--accent-gold);

@@ -1,26 +1,146 @@
+# Запрещаем авто-листинг директорий: Apache не должен генерировать
+# индекс-страницы для /files/, /blog/ и т.п. — это тонкий дублированный
+# контент, который Яндекс/G могут проиндексировать и cannibalize crawl-бюджет.
+Options -Indexes
+
+# ОТКЛЮЧАЕМ авто-дописывание trailing slash (модуль mod_dir / DirectorySlash).
+# Это КРИТИЧНО: canonical-URL раздела /blog — БЕЗ слеша (так в sitemap.xml и
+# <link rel=canonical>). Но blog/ — реальная директория, и mod_dir по умолчанию
+# принудительно 301-редиректит /blog → /blog/. Пока правило ниже убирало слеш
+# (/blog/ → /blog), mod_dir тут же возвращал его — возникал бесконечный цикл.
+# DirectorySlash Off убирает только авто-редирект слеша; DirectoryIndex (отдача
+# index.html для корня) продолжает работать. Для чистых URL этого достаточно,
+# т.к. все они реврайтятся на .html-файлы, а не на директории.
+DirectorySlash Off
+
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
 
-    # 1. Редирект с .html на чистый URL (301)
-    #    /about.html → /about
-    #    /blog/article.html → /blog/article
+    # ─────────────────────────────────────────────────────────────
+    # 0. Склейка зеркал в ОДИН 301 (никаких цепочек редиректов).
+    #    Любой не-канонический запрос — http://, www., или оба сразу —
+    #    уходит сразу на https://advocate-letyagina.ru<URI> за один шаг.
+    #
+    #    X-Forwarded-Proto обязателен: на Джино SSL терминирует nginx-фронтенд,
+    #    поэтому %{HTTPS} у Apache ВСЕГДА off, и без заголовка был бесконечный
+    #    редирект. %{HTTPS}!=on — страховка на случай прямого Apache без прокси:
+    #    без неё пустой X-Forwarded-Proto на таком хостинге вызвал бы цикл.
+    #
+    #    Приоритет [OR]: (%{HTTPS}!=on) И (X-Forwarded-Proto!=https ИЛИ www).
+    #    На Джино cond1 всегда true → сводится к (XFP!=https ИЛИ www), что и
+    #    нужно: http уходит на https, https-www уходит на https-apex, прямой
+    #    https-apex пропускается (без цикла).
+    #
+    #    Домен захардкожен намеренно: один canonical-host, без host-header
+    #    инъекций, и условие всегда одношаговое.
+    # ─────────────────────────────────────────────────────────────
+    RewriteCond %{HTTPS} !=on
+    RewriteCond %{HTTP:X-Forwarded-Proto} !=https [OR]
+    RewriteCond %{HTTP_HOST} ^www\. [NC]
+    RewriteRule ^ https://advocate-letyagina.ru%{REQUEST_URI} [R=301,L]
+
+    # ─────────────────────────────────────────────────────────────
+    # 1. Убираем хвостовой слеш (canonical — без слеша, как в sitemap.xml).
+    #    /about/ → /about. Реальные директории (/files/, /blog/) не трогаем.
+    # ─────────────────────────────────────────────────────────────
+    RewriteCond %{REQUEST_FILENAME} !-d
+    RewriteRule ^(.+)/$ /$1 [R=301,L]
+
+    # ─────────────────────────────────────────────────────────────
+    # 2. /index.html и /index → /  (единственный канонический URL главной).
+    #    ГАРД через THE_REQUEST обязателен: на запрос / Apache сам делает
+    #    внутреннюю подстановку (DirectoryIndex) к /index.html и запускает
+    #    mod_rewrite заново. Без гарда правило поймало бы эту подстановку,
+    #    вернуло 301 на / — и получили бы бесконечный цикл.
+    #    THE_REQUEST = исходная строка запроса клиента (не меняется при
+    #    внутренних подстановках) → срабатывает ТОЛЬКО на прямой заход.
+    # ─────────────────────────────────────────────────────────────
+    RewriteCond %{THE_REQUEST} ^[A-Z]+\s/+index(?:\.html?)?[\s?]
+    RewriteRule ^index(\.html?)?$ / [R=301,L]
+
+    # ─────────────────────────────────────────────────────────────
+    # 3. Редирект с .html на чистый URL (301)
+    #    /about.html → /about, /blog/article.html → /blog/article
+    #    THE_REQUEST — чтобы срабатывать только на прямые заходы, а не на
+    #    внутренние реврайты (иначе был бы цикл с правилом #5).
+    # ─────────────────────────────────────────────────────────────
     RewriteCond %{THE_REQUEST} \s/+(.+?)\.html[\s?] [NC]
     RewriteRule ^ /%1 [R=301,L]
 
-    # 2. /blog → blog.html (отдельное правило, т.к. /blog/ — директория)
+    # ─────────────────────────────────────────────────────────────
+    # 4. /blog/ → /blog (301), затем /blog → blog.html (внутренний реврайт).
+    #    Отдельное правило, т.к. /blog/ — реальная директория и правило #1
+    #    её пропускает; без этого /blog и /blog/ жили бы как два URL.
+    # ─────────────────────────────────────────────────────────────
+    RewriteRule ^blog/$ /blog [R=301,L]
     RewriteRule ^blog/?$ /blog.html [L]
 
-    # 3. Чистый URL → соответствующий .html файл (внутренний реврайт)
-    #    /about → about.html
-    #    /blog/article → blog/article.html
+    # ─────────────────────────────────────────────────────────────
+    # 5. Чистый URL → соответствующий .html (внутренний реврайт, БЕЗ 301 —
+    #    пользователь видит чистый URL, отдаётся физический файл).
+    #    /about → about.html, /blog/article → blog/article.html
+    # ─────────────────────────────────────────────────────────────
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
     RewriteCond %{REQUEST_FILENAME}.html -f
     RewriteRule ^(.+?)/?$ /$1.html [L]
 
-
-    # 4. Кастомная страница 404
+    # 6. Кастомная страница 404
     ErrorDocument 404 /404.html
 
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────
+# Security headers. HSTS дополняет 301-редирект выше и защищает от
+# понижения протокола; остальные — базовая гигиена, повышающая
+# доверие Яндекса к сайту.
+# ─────────────────────────────────────────────────────────────
+<IfModule mod_headers.c>
+    # HSTS: 1 год + поддомены. Дополняет HTTP→HTTPS 301-редирект.
+    Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
+
+    # Запрет встраивания сайта в <iframe> на чужих ресурсах (clickjacking).
+    Header always set X-Frame-Options "SAMEORIGIN"
+
+    # Запрет MIME-сниффинга — браузер верит объявленному Content-Type.
+    Header always set X-Content-Type-Options "nosniff"
+
+    # Реферер только same-origin → не утекает на внешние ресурсы.
+    Header always set Referrer-Policy "strict-origin-when-cross-origin"
+
+    # Permissions-Policy: явно запрещаем неиспользуемые API.
+    Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+
+    # Content-Security-Policy.
+    #   default-src 'self'            — по умолчанию всё со своего домена
+    #   script-src  — main.js + инлайновые JSON-LD блоки и счётчики (unsafe-inline);
+    #   style-src   — инлайновые <style> блоки + Google Fonts / Font Awesome (unsafe-inline);
+    #   font/img    — Google Fonts, Font Awesome, og-картинки, data:-URI;
+    #   object-src 'none'             — нет Flash/плагинов
+    #   frame-ancestors 'self'        — дубль X-Frame-Options для новых браузеров
+    #   upgrade-insecure-requests     — насильно https
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yandex.ru https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://mc.yandex.ru; frame-src https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;"
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────
+# Сжатие текстовых ассетов (если mod_deflate доступен).
+# ─────────────────────────────────────────────────────────────
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/plain text/css text/javascript application/javascript application/json image/svg+xml
+</IfModule>
+
+# ─────────────────────────────────────────────────────────────
+# Кеширование статики (если mod_expires доступен). Версионирование
+# файлов пока по имени, поэтому длинный кэш безопасен для CSS/JS/img.
+# ─────────────────────────────────────────────────────────────
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css "access plus 1 year"
+    ExpiresByType application/javascript "access plus 1 year"
+    ExpiresByType image/jpeg "access plus 1 year"
+    ExpiresByType image/png "access plus 1 year"
+    ExpiresByType image/svg+xml "access plus 1 year"
+    ExpiresByType application/pdf "access plus 1 month"
+    ExpiresByType text/html "access plus 0 seconds"
 </IfModule>

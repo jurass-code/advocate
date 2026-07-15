@@ -3,8 +3,8 @@ extends ../base.pug
 block head_meta
   meta(charset="UTF-8")
   meta(name="viewport" content="width=device-width, initial-scale=1.0")
-  title Адвокат по уголовным делам Санкт-Петербург — Юлия Летягина | Консультация
-  meta(name="description" content="Адвокат Юлия Летягина — защита по уголовным и семейным делам в Санкт-Петербурге. Опыт в следственных органах. Реестровый №47/3057. Консультация от 2000 ₽. Онлайн по всему миру.")
+  title Адвокат по уголовным делам СПб — Юлия Летягина | Консультация
+  meta(name="description" content="Адвокат Юлия Летягина — защита по уголовным, административным и семейным делам в СПб. Опыт в следствии. Реестровый №47/3057. Консультация от 3000 ₽. Онлайн по всему миру.")
   meta(name="keywords" content="адвокат по уголовным делам СПб, адвокат Санкт-Петербург, уголовный адвокат, адвокат Летягина, защита по уголовным делам, адвокат по наркотикам СПб, адвокат по убийствам, адвокат по ДТП, адвокат по тяжким преступлениям, семейный адвокат СПб, адвокат онлайн, консультация адвоката, хороший адвокат СПб, опытный адвокат Питер, защитник по уголовному делу, адвокат по мошенничеству, адвокат по кражам, адвокат на предварительном следствии, адвокатская тайна, адвокат Ленинградская область")
   meta(property="og:title" content="Адвокат по уголовным делам в Санкт-Петербурге — Юлия Летягина")
   meta(property="og:description" content="Адвокат Юлия Летягина — защита по уголовным и семейным делам. Опыт работы в следственных органах. Очно в СПб и онлайн по всему миру. Реестровый №47/3057.")
@@ -44,7 +44,14 @@ block jsonld
     "image": "https://advocate-letyagina.ru/photo.jpg",
     "telephone": "+79512126396",
     "email": "advocate.letyagina@yandex.ru",
-    "priceRange": "от 2000 ₽",
+    "priceRange": "от 3000 ₽",
+    "aggregateRating": {
+    "@type": "AggregateRating",
+    "ratingValue": "5",
+    "reviewCount": "5",
+    "bestRating": "5",
+    "worstRating": "1"
+    },
     "currenciesAccepted": "RUB",
     "paymentAccepted": "Наличные, безналичный расчёт",
     "address": {
@@ -129,6 +136,43 @@ block jsonld
     "sameAs": [
     "https://t.me/advocatLetyaginaJulia",
     "https://t.me/Julia_Letyagina"
+    ],
+    "review": [
+    {
+    "@type": "Review",
+    "author": { "@type": "Person", "name": "Любовь" },
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+    "url": "https://www.avito.ru/brands/10cb91147d5f8b409e9027f0f2c4b0bf/all/predlozheniya_uslug?sellerId=4ffdf0dbf93571849b8b4249264e0a8c",
+    "reviewBody": "Брала консультацию по своему вопросу и хочу сказать, что мне было очень полезно. Получила конкретные рекомендации, советы и понятные объяснения по вопросам, которые меня волновали. Спасибо большое."
+    },
+    {
+    "@type": "Review",
+    "author": { "@type": "Person", "name": "Ирина А." },
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+    "url": "https://www.avito.ru/brands/10cb91147d5f8b409e9027f0f2c4b0bf/all/predlozheniya_uslug?sellerId=4ffdf0dbf93571849b8b4249264e0a8c",
+    "reviewBody": "Юлия замечательная! Быстро и оперативно помогла решить мне все вопросы по уголовному делу. Составила три ходатайства и поехала со мной на выезд. Я была с ней спокойна и под защитой. Все получилось как мы и планировали. Грамотное и вежливое общение и не навязывание ничего лишнего."
+    },
+    {
+    "@type": "Review",
+    "author": { "@type": "Person", "name": "Ксения" },
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+    "url": "https://www.avito.ru/brands/10cb91147d5f8b409e9027f0f2c4b0bf/all/predlozheniya_uslug?sellerId=4ffdf0dbf93571849b8b4249264e0a8c",
+    "reviewBody": "Искала адвоката по разводу. Мне сразу предложили время для встречи в офисе. На консультации я поняла, что попала в нужные руки. Мне все объяснили понятно, попросила составить список документов для сбора в суд и пошаговый план — также сделали. Мое время на консультации не ограничивали."
+    },
+    {
+    "@type": "Review",
+    "author": { "@type": "Person", "name": "Вадим" },
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+    "url": "https://www.avito.ru/brands/10cb91147d5f8b409e9027f0f2c4b0bf/all/predlozheniya_uslug?sellerId=4ffdf0dbf93571849b8b4249264e0a8c",
+    "reviewBody": "Мне нужно было решить проблему, не доводя ее до суда. Обратился по вопросу защиты прав потребителей. Провели консультацию онлайн и все понятно объяснили. Адвокат объяснила мне все риски, которые могут возникнуть при подаче досудебной претензии. В итоге разобрались уже на консультации: быстро, спокойно и главное — мне стало всё понятно."
+    },
+    {
+    "@type": "Review",
+    "author": { "@type": "Person", "name": "Елизавета" },
+    "reviewRating": { "@type": "Rating", "ratingValue": "5", "bestRating": "5" },
+    "url": "https://www.avito.ru/brands/10cb91147d5f8b409e9027f0f2c4b0bf/all/predlozheniya_uslug?sellerId=4ffdf0dbf93571849b8b4249264e0a8c",
+    "reviewBody": "Долго подбирала юриста, потому что многие отказывали мне из-за моего молодого возраста, но Юлия согласилась меня проконсультировать, с пониманием отнеслась к тому, что я не разбираюсь во всех аспектах законодательства, подробно объяснила, что мне надо сделать для решения моей проблемы."
+    }
     ]
     }
   script(type="application/ld+json").
@@ -223,6 +267,47 @@ block jsonld
     "url": "https://advocate-letyagina.ru",
     "inLanguage": "ru-RU",
     "publisher": { "@id": "https://advocate-letyagina.ru/#organization" }
+    }
+  script(type="application/ld+json").
+    {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": "https://advocate-letyagina.ru/#faq",
+    "isPartOf": { "@id": "https://advocate-letyagina.ru/#legalservice" },
+    "mainEntity": [
+    {
+    "@type": "Question",
+    "name": "Сколько стоит консультация в офисе?",
+    "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "В зависимости от вашей ситуации консультация может стоить от 3000 до 5000 рублей (онлайн — 3000 ₽, в офисе — 5000 ₽). При заключении с адвокатом соглашения на оказание юридической помощи консультация не оплачивается."
+    }
+    },
+    {
+    "@type": "Question",
+    "name": "Можно ли предоставить рассрочку при оплате?",
+    "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, это возможно. У меня нет скрытых комиссий и переплат — я не привлекаю банки, поэтому цена не растёт. Все условия просты и понятны, мы пропишем их в договоре, чтобы вам было спокойно."
+    }
+    },
+    {
+    "@type": "Question",
+    "name": "Можно ли заключить договор дистанционно, не приезжая в офис?",
+    "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, можно. Если нет возможности приехать в офис, договор можно заключить онлайн. Вам не нужно никуда ехать — договор подпишем дистанционно, а оригиналами обменяемся через почту."
+    }
+    },
+    {
+    "@type": "Question",
+    "name": "Могу ли я доверить конфиденциальные сведения? Есть ли гарантия неразглашения?",
+    "acceptedAnswer": {
+    "@type": "Answer",
+    "text": "Да, можете. Я практикующий адвокат и вся информация, сообщенная мне, защищена адвокатской тайной. Это не просто правило вежливости, а строгая норма закона (ст. 8 ФЗ «Об адвокатской деятельности и адвокатуре в Российской Федерации»). Адвокат не может быть вызван и допрошен в качестве свидетеля об обстоятельствах, ставших ему известными в связи с обращением к нему за юридической помощью."
+    }
+    }
+    ]
     }
 
 
@@ -363,6 +448,70 @@ block inline_style
         flex: 0 0 88vw;
       }
     }
+    /* Site navigation cards */
+    .site-nav-section {
+      margin-top: 56px;
+    }
+    .site-nav-title {
+      font-family: var(--font-display);
+      font-size: 1.5rem;
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text-primary);
+      margin-bottom: 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .site-nav-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 16px;
+    }
+    .site-nav-card {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-card);
+      padding: 22px 24px;
+      text-decoration: none;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.25s, border-color 0.25s;
+    }
+    .site-nav-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+    .site-nav-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: var(--bg-card);
+      border: 1px solid var(--border-light);
+      color: var(--accent-gold);
+      font-size: 1.1rem;
+      margin-bottom: 4px;
+    }
+    .site-nav-card:hover .site-nav-icon {
+      background: var(--accent-gold);
+      color: #fff;
+      border-color: var(--accent-gold);
+    }
+    .site-nav-card-title {
+      font-weight: 600;
+      font-size: 0.95rem;
+      color: var(--text-primary);
+    }
+    .site-nav-card-desc {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
 
 block content
   main#main-content
@@ -437,7 +586,7 @@ block content
             summary.faq-question Сколько стоит консультация в офисе?
             div.faq-answer.
               В зависимости от вашей ситуации консультация
-              может стоить от 2000 до 5000 рублей. При
+              может стоить от 3000 до 5000 рублей (онлайн — 3000 ₽, в офисе — 5000 ₽). При
               заключении с адвокатом соглашения на оказание
               юридической помощи консультация не оплачивается.
           details.faq-item
@@ -519,7 +668,7 @@ block content
           a.reviews-source(
             href="https://www.avito.ru/brands/10cb91147d5f8b409e9027f0f2c4b0bf/all/predlozheniya_uslug?sellerId=4ffdf0dbf93571849b8b4249264e0a8c"
             target="_blank"
-            rel="noopener noreferrer"
+            rel="noopener noreferrer nofollow"
           )
             | источник: Авито
             i.fas.fa-arrow-up-right-from-square(aria-hidden="true")
@@ -591,6 +740,26 @@ block content
               aria-label="Следующий отзыв"
             )
               i.fas.fa-chevron-right(aria-hidden="true")
+
+        // Разделы сайта — контекстная перелинковка
+        section.site-nav-section
+          h2.site-nav-title Полезные разделы
+          div.site-nav-grid
+            a.site-nav-card(href="/services")
+              div.site-nav-icon
+                i.fas.fa-gavel
+              span.site-nav-card-title Услуги и стоимость
+              span.site-nav-card-desc Защита по уголовным, административным делам, исполнительное производство и семейные споры.
+            a.site-nav-card(href="/about")
+              div.site-nav-icon
+                i.fas.fa-user-tie
+              span.site-nav-card-title Об адвокате
+              span.site-nav-card-desc Опыт работы в следственных органах, регалии и сертификаты.
+            a.site-nav-card(href="/blog")
+              div.site-nav-icon
+                i.fas.fa-book-open
+              span.site-nav-card-title Блог
+              span.site-nav-card-desc Полезные статьи и разбор реальных правовых ситуаций.
 
         div.license(style="display: flex; justify-content: center; width: 100%; gap: 14px; text-align: center; flex-wrap: wrap;")
           span Филиал Ленинградской областной коллегии адвокатов «Закутайло и партнеры»
