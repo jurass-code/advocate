@@ -117,10 +117,13 @@ DirectorySlash Off
     #   script-src  — main.js + инлайновые JSON-LD блоки и счётчики (unsafe-inline);
     #   style-src   — инлайновые <style> блоки + Google Fonts / Font Awesome (unsafe-inline);
     #   font/img    — Google Fonts, Font Awesome, og-картинки, data:-URI;
+    #   connect-src  — 'self' + API-поддомен api.advocate-letyagina.ru: сюда ходит
+    #                  форма заявок и счётчик скачиваний; без поддомена в списке
+    #                  браузер блокирует fetch (ошибка "Failed to fetch")
     #   object-src 'none'             — нет Flash/плагинов
     #   frame-ancestors 'self'        — дубль X-Frame-Options для новых браузеров
     #   upgrade-insecure-requests     — насильно https
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yandex.ru https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://mc.yandex.ru; frame-src https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yandex.ru https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://mc.yandex.ru https://api.advocate-letyagina.ru; frame-src https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'; upgrade-insecure-requests;"
 </IfModule>
 
 # ─────────────────────────────────────────────────────────────
