@@ -204,11 +204,8 @@ function extractLastmod(html) {
           : [json];
       for (const n of nodes) {
         if (!n) continue;
-        if (n.dateModified) {
-          best = best && best > n.dateModified ? best : n.dateModified;
-        } else if (n.datePublished && !best) {
-          best = n.datePublished;
-        }
+        const date = n.dateModified || n.datePublished;
+        if (date && (!best || date > best)) best = date;
       }
     } catch {}
   }
@@ -249,7 +246,6 @@ function generateSitemap() {
     return b.lastmodDate.localeCompare(a.lastmodDate);
   });
 
-  const today = new Date().toISOString().slice(0, 10);
   const xml = [
     '<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"',
@@ -262,7 +258,7 @@ function generateSitemap() {
   for (const e of entries) {
     xml.push("  <url>");
     xml.push(`    <loc>${e.loc}</loc>`);
-    xml.push(`    <lastmod>${e.lastmod || today}</lastmod>`);
+    if (e.lastmod) xml.push(`    <lastmod>${e.lastmod}</lastmod>`);
     xml.push(`    <changefreq>${e.changefreq}</changefreq>`);
     xml.push(`    <priority>${e.priority}</priority>`);
     xml.push("  </url>");
