@@ -4,6 +4,7 @@ const page = byId("page"), frame = byId("frame"), panel = byId("panel");
 const text = byId("text"), preview = byId("preview"), publish = byId("publish");
 const login = byId("login"), undo = byId("undo"), statusLine = byId("status");
 const retry = byId("retry"), updateSite = byId("updateSite");
+const discard = byId("discard"), discardPanel = byId("discardPanel");
 const changes = new Map(), historyStack = [];
 let version, activeField, viewing = false, saving = false;
 
@@ -29,7 +30,7 @@ function update() {
   updateSite.disabled = saving || changes.size > 0 || !retry.hidden;
   updateSite.title = changes.size ? "Сначала опубликуйте или отмените правки" :
     !retry.hidden ? "Сначала повторите пуш" : "Получить изменения из Git и пересобрать сайт";
-  publish.disabled = saving || !changes.size;
+  publish.disabled = discard.disabled = saving || !changes.size;
   undo.disabled = saving || !historyStack.length;
   statusLine.textContent = viewing ? "Предпросмотр с учётом ваших правок" :
     changes.size ? "Неопубликованные правки · " + changes.size :
@@ -131,6 +132,19 @@ undo.onclick = () => {
   else changes.set(id, previous);
   update();
 };
+function clearDraft() {
+  historyStack.length = 0;
+  changes.clear();
+}
+discard.onclick = () => discardPanel.showModal();
+byId("keepChanges").onclick = () => discardPanel.close();
+byId("confirmDiscard").onclick = () => {
+  discardPanel.close();
+  clearDraft();
+  update();
+  statusLine.textContent = "Неопубликованные изменения отменены.";
+  page.focus();
+};
 async function save(pushOnly) {
   saving = true;
   update();
@@ -154,8 +168,7 @@ async function save(pushOnly) {
   }
   saving = false;
   if (committed) {
-    historyStack.length = 0;
-    changes.clear();
+    clearDraft();
     notice = { message, failed };
     try {
       await start();
@@ -218,7 +231,7 @@ byId("logout").onclick = async () => {
   if (changes.size && !confirm("Выйти без публикации изменений?")) return;
   try {
     await request("logout", {});
-    changes.clear();
+    clearDraft();
     location.reload();
   } catch (err) { statusLine.textContent = err.message; }
 };

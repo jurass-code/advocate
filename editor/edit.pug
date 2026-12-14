@@ -25,7 +25,8 @@ html(lang="ru")
         span.seal(aria-hidden="true") ЮЛ
         select#page(aria-label="Страница")
         button#preview(aria-pressed="false") Просмотр
-        button#undo(disabled) Отменить
+        button#undo(disabled title="Отменить последнюю правку") Шаг назад
+        button#discard(disabled aria-haspopup="dialog") Отменить изменения
         button#publish.primary(disabled) Опубликовать
         button#updateSite(disabled) Обновить сайт
         button#retry(hidden) Повторить пуш
@@ -39,3 +40,9 @@ html(lang="ru")
         .actions
           button#cancel(type="button") Отмена
           button.primary(type="submit") Применить
+    dialog#discardPanel(aria-labelledby="discardTitle" aria-describedby="discardDescription")
+      h2#discardTitle Отменить изменения?
+      p#discardDescription Все неопубликованные правки на всех страницах в этой вкладке будут удалены. Восстановить их не получится.
+      .actions
+        button#keepChanges(autofocus) Оставить правки
+        button#confirmDiscard.primary Отменить изменения
