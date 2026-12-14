@@ -21,7 +21,7 @@ function pendingPush() {
 
 async function git(...args) {
   const { stdout } = await exec("git", args, {
-    cwd: root, timeout: 45000, env: { ...process.env, GIT_TERMINAL_PROMPT: "0" }
+    cwd: root, timeout: 45000, env: { ...process.env, GIT_TERMINAL_PROMPT: "0", LC_ALL: "C" }
   });
   return stdout.trim();
 }
@@ -97,14 +97,22 @@ const errors = {
   push: "Сайт обновлён, но отправить коммит в origin не удалось. Проверьте доступ и состояние удалённой ветки."
 };
 
-async function publish(body, retry = false) {
-  let temp, commit, stage = "source";
+async function withSiteLock(action) {
   try {
     fs.writeFileSync(lock, String(process.pid), { flag: "wx" });
   } catch (err) {
-    if (err.code === "EEXIST") return { error: "Уже идёт публикация. Повторите позже.", status: 409 };
+    if (err.code === "EEXIST") return { error: "Сайт уже обновляется. Повторите позже.", status: 409 };
     return { error: "Нет прав на запись в папку сайта.", status: 500 };
   }
+  try {
+    return await action();
+  } finally {
+    fs.unlinkSync(lock);
+  }
+}
+
+async function publish(body, retry = false) {
+  let temp, commit, stage = "source";
   try {
     if (retry) {
       if (!pendingPush()) return { error: "Нет коммита для отправки.", status: 409 };
@@ -151,9 +159,11 @@ async function publish(body, retry = false) {
     }
     return { error: message, stage, status: 500, commit };
   } finally {
-    fs.unlinkSync(lock);
     if (temp) fs.rmSync(temp, { recursive: true, force: true });
   }
 }
 
-module.exports = { snapshot, pendingPush, publish };
+module.exports = {
+  snapshot, pendingPush, git, withSiteLock,
+  publish: (body, retry) => withSiteLock(() => publish(body, retry))
+};

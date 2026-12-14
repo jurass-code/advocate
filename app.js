@@ -1,5 +1,6 @@
 // Frontend entry point for Jino. The feedback API runs independently in server.js.
 const { snapshot, publish, pendingPush } = require("./scripts/publish");
+const updateSite = require("./scripts/update-site");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -71,7 +72,7 @@ function createApp(root) {
     }
     return cached;
   }
-  const editor = fs.readFileSync(path.join(root, "edit.html"));
+  let editor, assetInode, job;
   const assets = new Map();
   function indexAssets(dir, prefix) {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
@@ -81,7 +82,15 @@ function createApp(root) {
       else if (entry.isFile()) assets.set(url.normalize(), file);
     }
   }
-  indexAssets(path.join(root, "public_html"), "");
+  function refreshAssets() {
+    const dir = path.join(root, "public_html");
+    const stat = fs.statSync(dir);
+    if (assetInode === stat.ino) return;
+    editor = fs.readFileSync(path.join(root, "edit.html"));
+    assets.clear();
+    indexAssets(dir, "");
+    assetInode = stat.ino;
+  }
   const sessions = new Map();
   let attempts = [];
   const ttl = 4 * 60 * 60 * 1000;
@@ -107,6 +116,7 @@ function createApp(root) {
         return res.end();
       }
     }
+    if (get) refreshAssets();
     if (get && assets.has(route)) {
       const file = assets.get(route);
       res.setHeader("Content-Type", mime[path.extname(file).toLowerCase()] || "application/octet-stream");
@@ -134,7 +144,11 @@ function createApp(root) {
       if (get && route === "/edit/pages") {
         const { version, pages } = current();
         const list = Object.entries(pages).map(([path, page]) => ({ path, title: page.title }));
-        return json(200, { version, pages: list, pending: pendingPush() });
+        return json(200, { version, pages: list, pending: pendingPush(), update: job?.running ? job : null });
+      }
+      if (get && route === "/edit/update") {
+        if (!job || job.id !== url.searchParams.get("id")) return fail(404, "Статус обновления недоступен. Перезагрузите редактор.");
+        return json(200, job);
       }
       if (get && route === "/edit/preview") {
         const page = current().pages[url.searchParams.get("page")];
@@ -171,6 +185,16 @@ function createApp(root) {
         sessions.delete(token);
         cookie("", 0);
         return json(200, { ok: true });
+      }
+      if (route === "/edit/update") {
+        if (job?.running) return json(202, job);
+        // Do not hold the HTTP request open while Git and npm run on the hosting server.
+        job = { id: random(), running: true, stage: "pull" };
+        updateSite(stage => { job.stage = stage; })
+          .then(result => Object.assign(job, result))
+          .catch(() => { job.error = "Не удалось завершить обновление. Проверьте журнал сервера."; })
+          .finally(() => { job.running = false; });
+        return json(202, job);
       }
       if (route === "/edit/publish" || route === "/edit/push") {
         const result = await publish(body, route === "/edit/push");

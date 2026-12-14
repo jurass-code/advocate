@@ -3,7 +3,7 @@ const byId = id => document.getElementById(id);
 const page = byId("page"), frame = byId("frame"), panel = byId("panel");
 const text = byId("text"), preview = byId("preview"), publish = byId("publish");
 const login = byId("login"), undo = byId("undo"), statusLine = byId("status");
-const retry = byId("retry");
+const retry = byId("retry"), updateSite = byId("updateSite");
 const changes = new Map(), historyStack = [];
 let version, activeField, viewing = false, saving = false;
 
@@ -26,6 +26,9 @@ async function request(path, body) {
 function update() {
   page.disabled = preview.disabled = byId("logout").disabled = retry.disabled = saving;
   statusLine.classList.remove("failed");
+  updateSite.disabled = saving || changes.size > 0 || !retry.hidden;
+  updateSite.title = changes.size ? "Сначала опубликуйте или отмените правки" :
+    !retry.hidden ? "Сначала повторите пуш" : "Получить изменения из Git и пересобрать сайт";
   publish.disabled = saving || !changes.size;
   undo.disabled = saving || !historyStack.length;
   statusLine.textContent = viewing ? "Предпросмотр с учётом ваших правок" :
@@ -60,6 +63,10 @@ frame.addEventListener("load", () => {
   for (const field of doc.querySelectorAll("[data-field]")) field.dataset.saved = field.textContent;
   if (!viewing) doc.querySelectorAll("details").forEach(el => { el.open = true; });
   function select(event) {
+    if (saving) {
+      event.preventDefault();
+      return;
+    }
     const field = event.target.closest("[data-field]");
     if (event.target.closest("a,button")) {
       event.preventDefault();
@@ -73,7 +80,7 @@ frame.addEventListener("load", () => {
         }
       }
     }
-    if (!field || viewing || saving) return;
+    if (!field || viewing) return;
     event.preventDefault();
     activeField = field;
     text.value = field.textContent;
@@ -161,6 +168,44 @@ async function save(pushOnly) {
   statusLine.classList.toggle("failed", failed);
   statusLine.textContent = message;
 }
+const progress = {
+  pull: "Получаю изменения из Git…",
+  dependencies: "Устанавливаю зависимости…",
+  build: "Собираю сайт…"
+};
+async function refreshSite(job) {
+  if (saving || changes.size) return;
+  saving = true;
+  update();
+  statusLine.textContent = progress.pull;
+  let message, failed = false;
+  try {
+    if (!job) job = await request("update", {});
+    while (job.running) {
+      statusLine.textContent = progress[job.stage];
+      await new Promise(resolve => setTimeout(resolve, 800));
+      job = await request("update?id=" + encodeURIComponent(job.id));
+    }
+    if (job.error) {
+      const stage = { pull: "Git pull", dependencies: "Зависимости", build: "Сборка" }[job.stage];
+      throw Error([stage, job.commit?.slice(0, 8), job.error].filter(Boolean).join(" · "));
+    }
+    message = "Сайт обновлён. Коммит " + job.commit.slice(0, 8) + "." +
+      (job.restart ? " Серверный код изменился. Перезапустите Node.js в панели хостинга." : "");
+    notice = { message, failed: false };
+    await start();
+  } catch (err) {
+    failed = true;
+    notice = null;
+    message = err instanceof TypeError ? "Связь с сервером прервана. Перезагрузите редактор для проверки обновления." : err.message;
+  } finally {
+    saving = false;
+    update();
+    statusLine.classList.toggle("failed", failed);
+    statusLine.textContent = message;
+  }
+}
+updateSite.onclick = () => refreshSite();
 publish.onclick = () => save(false);
 retry.onclick = () => save(true);
 window.addEventListener("beforeunload", event => {
@@ -195,10 +240,11 @@ async function start() {
   const rank = path => priority.includes(path) ? priority.indexOf(path) : priority.length;
   data.pages.sort((a, b) => rank(a.path) - rank(b.path) || a.title.localeCompare(b.title, "ru"));
   page.replaceChildren(...data.pages.map(item => new Option(item.title, item.path)));
-  page.value = previous;
+  page.value = data.pages.some(item => item.path === previous) ? previous : "/";
   byId("entry").hidden = true;
   byId("studio").hidden = false;
   openPage();
+  if (data.update && !saving) refreshSite(data.update);
 }
 login.onsubmit = async event => {
   event.preventDefault();

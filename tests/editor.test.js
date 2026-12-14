@@ -112,6 +112,9 @@ test("Вход, публикация, перезапуск и выход", { tim
   const edit = await get("/edit");
   assert.equal(edit.status, 200);
   assert.match(edit.headers.get("X-Robots-Tag"), /noindex/);
+  assert.match(await edit.text(), /Обновить сайт/);
+  assert.equal((await post("update", {})).status, 401);
+  assert.equal((await get("/edit/update")).status, 401);
   assert.equal((await get("/services.html")).status, 301);
   assert.equal((await get("/missing-page")).status, 404);
   assert.equal((await get("/styles.css")).status, 200);
@@ -120,6 +123,17 @@ test("Вход, публикация, перезапуск и выход", { tim
   const login = await post("login", { password });
   assert.equal(login.status, 200);
   cookie = login.headers.get("set-cookie").split(";")[0];
+  async function waitForUpdate(job) {
+    while (job.running) {
+      await new Promise(resolve => setTimeout(resolve, 100));
+      job = await (await get("/edit/update?id=" + job.id)).json();
+    }
+    return job;
+  }
+  const update = async () => waitForUpdate(await (await post("update", {})).json());
+  const missing = await update();
+  assert.equal(missing.stage, "pull");
+  assert.match(missing.error, /origin/);
   const state = await (await get("/edit/pages")).json();
   assert.equal(state.pages.length, Object.keys(pages).length);
   for (const { path: route } of state.pages) {
@@ -155,7 +169,9 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.equal(fs.readFileSync(template, "utf8"), original);
   assert.equal(await (await get("/")).text() === pages["/"].html, true);
   fs.unlinkSync(hook);
-  fs.appendFileSync(path.join(repo, "editor/edit.css"), "\n");
+  const css = path.join(repo, "editor/edit.css");
+  const originalCss = fs.readFileSync(css, "utf8");
+  fs.appendFileSync(css, "\n");
   git("add", "editor/edit.css");
   const result = await run(version, changes);
   assert.equal(result.status, 200, JSON.stringify(result));
@@ -172,6 +188,7 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.equal(failedPush.stage, "push", JSON.stringify(failedPush));
   assert.equal(failedPush.commit, git("rev-parse", "HEAD"));
   assert.equal((await (await get("/edit/pages")).json()).pending, failedPush.commit);
+  assert.match((await update()).error, /Повторить пуш/);
   git("init", "-q", "--bare", "-b", "main", remote);
   assert.equal((await post("push", {})).status, 200);
   assert.equal(git("--git-dir=" + remote, "rev-parse", "main"), failedPush.commit);
@@ -179,6 +196,55 @@ test("Вход, публикация, перезапуск и выход", { tim
   const sent = await run(version3, { [pages[article].headline]: "Тестовое название статьи" });
   assert.equal(sent.pushed, true, JSON.stringify(sent));
   assert.equal(git("--git-dir=" + remote, "rev-parse", "main"), sent.commit);
+  assert.match((await update()).error, /незакоммиченные/);
+  fs.writeFileSync(css, originalCss);
+  git("add", "editor/edit.css");
+  git("remote", "set-url", "origin", path.join(dir, "absent.git"));
+  const unreachable = await update();
+  assert.equal(unreachable.stage, "pull");
+  assert.match(unreachable.error, /origin/);
+  assert.ok(!unreachable.error.includes(dir));
+  assert.equal(git("rev-parse", "HEAD"), sent.commit);
+  git("remote", "set-url", "origin", remote);
+  const publisher = path.join(dir, "publisher");
+  git("clone", "-q", "--no-hardlinks", remote, publisher);
+  const upstream = (...args) => git("-C", publisher, ...args);
+  function sendChanges() {
+    upstream("add", "templates", "editor", "public");
+    upstream("-c", "user.name=Test", "-c", "user.email=test@example.org",
+      "-c", "commit.gpgsign=false", "commit", "-qm", "Update from developer");
+    upstream("push", "-q", "origin", "main");
+    return upstream("rev-parse", "HEAD");
+  }
+  const source = path.join(publisher, "templates/pages/about.pug");
+  const about = fs.readFileSync(source, "utf8");
+  fs.writeFileSync(source, about + "\nblock content\n  p(\n");
+  const broken = sendChanges();
+  const oldSite = fs.readFileSync(live, "utf8");
+  const failureInfo = await update();
+  assert.equal(failureInfo.stage, "build");
+  assert.equal(failureInfo.commit, broken);
+  assert.match(failureInfo.error, /about.pug/);
+  assert.ok(!failureInfo.error.includes(dir));
+  assert.ok(fs.readFileSync(live, "utf8") === oldSite);
+
+  fs.writeFileSync(source, about.replace("Принципы работы", "Обновление через Git"));
+  fs.writeFileSync(path.join(publisher, "public/new.css"), "body { margin: 0 }");
+  fs.appendFileSync(path.join(publisher, "editor/edit.pug"), "\n    p Новая версия редактора\n");
+  const expected = sendChanges();
+  const job = await (await post("update", {})).json();
+  assert.ok(job.running);
+  assert.equal((await post("update", {})).status, 202);
+  assert.equal((await post("publish", {})).status, 409);
+  const completed = await waitForUpdate(job);
+  assert.equal(completed.error, undefined);
+  assert.equal(completed.commit, expected);
+  assert.equal(completed.restart, false);
+  assert.equal(git("rev-parse", "HEAD"), expected);
+  assert.match(await (await get("/about")).text(), /Обновление через Git/);
+  assert.match(await (await get("/edit")).text(), /Новая версия редактора/);
+  assert.equal((await get("/new.css")).status, 200);
+  assert.equal(git("status", "--porcelain"), "");
   assert.equal((await post("logout", {})).status, 200);
   assert.equal((await get("/edit/preview?page=/")).status, 401);
   await stop();
