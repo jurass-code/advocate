@@ -8,7 +8,8 @@ const root = path.resolve(__dirname, "..");
 const read = file => fs.readFileSync(path.join(root, file), "utf8");
 const fingerprint = files => digest(files.map(read).join("\n"));
 const manifests = ["package.json", "package-lock.json"];
-const serverFiles = ["app.js", "scripts/update-site.js", "scripts/publish.js", "scripts/editor-source.js", "scripts/article.js", "scripts/article-html.js", ...manifests];
+const serverFiles = ["app.js", "scripts/update-site.js", "scripts/publish.js", "scripts/editor-source.js",
+  "scripts/editor-origin.js", "scripts/article.js", "scripts/article-html.js", ...manifests];
 const runningCode = fingerprint(serverFiles);
 
 function describeError(stage, err) {

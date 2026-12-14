@@ -2,6 +2,7 @@
 const { snapshot, publish, pendingPush } = require("./scripts/publish");
 const updateSite = require("./scripts/update-site");
 const { categories, prepareArticle, renderPreview } = require("./scripts/article");
+const { canonical, siteOrigin, editorRequestError } = require("./scripts/editor-origin");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -116,7 +117,8 @@ function createApp(root) {
     if (!local) {
       res.setHeader("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
       if (req.headers["x-forwarded-proto"] === "http" || req.headers.host?.startsWith("www.")) {
-        res.writeHead(308, { Location: "https://advocate-letyagina.ru" + url.pathname + url.search });
+        const target = siteOrigin(req.headers.host, false) || canonical;
+        res.writeHead(308, { Location: target + url.pathname + url.search });
         return res.end();
       }
     }
@@ -159,10 +161,8 @@ function createApp(root) {
         if (!page?.fields) return fail(404, "Страница не найдена.");
         return send(200, preview(page));
       }
-      const origin = local ? "http://" + req.headers.host : "https://advocate-letyagina.ru";
-      if (req.method !== "POST" || req.headers.origin !== origin || req.headers["content-type"] !== "application/json") {
-        return fail(403, "Запрос отклонён.");
-      }
+      const rejected = editorRequestError(req.method, req.headers, local);
+      if (rejected) return fail(...rejected);
       let raw = "";
       req.setEncoding("utf8");
       for await (const chunk of req) {

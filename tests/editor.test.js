@@ -10,6 +10,26 @@ const pages = require("../jino/pages.json");
 const pug = require("pug");
 const { rewrite } = require("../scripts/editor-source");
 const { categories, prepareArticle, renderPreview } = require("../scripts/article");
+const { editorRequestError, siteOrigin } = require("../scripts/editor-origin");
+
+test("Вход и сохранение разрешены с собственного HTTPS-адреса сайта на Джино", () => {
+  const check = (host, origin, type = "application/json") =>
+    editorRequestError("POST", { host, origin, "content-type": type }, false)?.[0];
+  const main = "advocate-letyagina.ru";
+  const technical = "example.hosting.myjino.ru";
+  for (const host of [main, technical, "j12345678.myjino.ru"]) {
+    assert.equal(check(host, "https://" + host), undefined);
+    assert.equal(check(host + ":443", "https://" + host, "application/json; charset=UTF-8"), undefined);
+    assert.equal(check(host, "http://" + host), 403);
+    assert.equal(check(host, undefined), 403);
+    assert.equal(check(host, "https://another.myjino.ru"), 403);
+    assert.equal(check(host, "https://" + host, "text/plain"), 415);
+  }
+  assert.equal(siteOrigin(technical + ":80", false), "https://" + technical);
+  assert.equal(check(main, "https://" + technical), 403);
+  assert.equal(check(technical, "https://" + main), 403);
+  assert.equal(check("myjino.ru.example.org", "https://myjino.ru.example.org"), 403);
+});
 const draft = {
   title: 'Новая статья «Тест» & примеры', date: "2026-12-14", category: "admin", slug: "novaya-statya",
   seoTitle: "Заголовок для поиска", description: 'Пример с кавычками "текст" и знаком &',
