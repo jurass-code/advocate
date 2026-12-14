@@ -13,7 +13,6 @@
     "build:jino": "node build.js && node scripts/build-jino.js",
     "start:jino": "node app.js --local",
     "test:jino": "npm run build:jino && node --test tests/editor.test.js",
-    "build:zip": "node build.js --zip",
     "watch": "node build.js --watch --html-only",
     "prod:start": "pm2 start ./processes.config.js"
   },

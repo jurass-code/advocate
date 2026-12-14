@@ -2,14 +2,16 @@ const { mapSource } = require("./editor-source");
 const fs = require("node:fs");
 const path = require("node:path");
 const { createHash } = require("node:crypto");
-const { execFileSync } = require("node:child_process");
 const { parse } = require("parse5");
 const pug = require("pug");
 
 const root = path.resolve(__dirname, "..");
 const dist = path.join(root, "dist");
 const out = path.join(root, "jino");
-const assets = path.join(out, "public_html");
+const staging = fs.mkdtempSync(path.join(root, ".editor-build-jino-"));
+const next = path.join(staging, "next");
+const previous = path.join(staging, "previous");
+const assets = path.join(next, "public_html");
 const pages = {};
 const pagesOnly = process.argv.includes("--pages-only");
 const attr = (node, name) => node.attrs?.find(a => a.name === name)?.value || "";
@@ -93,19 +95,27 @@ function collect(dir) {
   }
 }
 
-fs.rmSync(out, { force: true, recursive: true });
-fs.mkdirSync(assets, { recursive: true });
-collect(dist);
-
-fs.writeFileSync(path.join(out, "pages.json"), JSON.stringify(pages));
-if (pagesOnly) process.exit(0);
-fs.writeFileSync(path.join(out, "edit.html"), pug.renderFile(path.join(root, "editor/edit.pug")));
-for (const name of ["edit.css", "edit.js"]) {
-  fs.copyFileSync(path.join(root, "editor", name), path.join(assets, name));
+// Build away from the live site. Switch directories only after every page has passed validation.
+try {
+  fs.mkdirSync(assets, { recursive: true });
+  collect(dist);
+  fs.writeFileSync(path.join(next, "pages.json"), JSON.stringify(pages));
+  if (!pagesOnly) {
+    fs.writeFileSync(path.join(next, "edit.html"), pug.renderFile(path.join(root, "editor/edit.pug")));
+    for (const name of ["edit.css", "edit.js"]) {
+      fs.copyFileSync(path.join(root, "editor", name), path.join(assets, name));
+    }
+  }
+  if (fs.existsSync(out)) fs.renameSync(out, previous);
+  try {
+    fs.renameSync(next, out);
+  } catch (err) {
+    if (fs.existsSync(previous)) fs.renameSync(previous, out);
+    throw err;
+  }
+  console.log("Джино · " + Object.keys(pages).length + " страниц → jino/");
+} finally {
+  if (fs.existsSync(out) || !fs.existsSync(previous)) {
+    fs.rmSync(staging, { force: true, recursive: true });
+  }
 }
-const archive = path.join(root, "jino.zip");
-fs.rmSync(archive, { force: true });
-execFileSync("zip", ["-qr", archive, "app.js", "build.js", "package.json", "package-lock.json",
-  ".gitignore", "templates", "editor", "scripts/build-jino.js", "scripts/editor-source.js",
-  "scripts/publish.js", "tests/editor.test.js", "JINO.md", "public", "jino", "-x", "public/*.html", "*/.DS_Store"], { cwd: root });
-console.log("Джино · " + Object.keys(pages).length + " страниц → jino.zip");

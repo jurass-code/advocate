@@ -6,12 +6,10 @@
  * 1. Renders Pug templates (templates/) → public/*.html
  * 2. Copies static files from public/ → dist/
  * 3. Minifies CSS, JS, HTML → dist/
- * 4. Optionally creates dist.zip (--zip flag)
  */
 
 const fs = require("fs");
 const path = require("path");
-const { execSync } = require("child_process");
 const pug = require("pug");
 const CleanCSS = require("clean-css");
 const { minify: minifyJS } = require("terser");
@@ -21,9 +19,7 @@ const ROOT = __dirname;
 const TEMPLATES = path.join(ROOT, "templates");
 const PUBLIC = path.join(ROOT, "public");
 const DIST = path.join(ROOT, "dist");
-const ZIP = path.join(ROOT, "dist.zip");
 
-const makeZip = process.argv.includes("--zip");
 const watchMode = process.argv.includes("--watch");
 const htmlOnly = process.argv.includes("--html-only");
 
@@ -58,15 +54,15 @@ function kb(bytes) {
   return (bytes / 1024).toFixed(1) + " KB";
 }
 
-function copyDir(src, dest) {
+function copyDir(src, dest, rendered) {
   ensureDir(dest + "/_");
   const entries = fs.readdirSync(src, { withFileTypes: true });
   for (const entry of entries) {
     const srcPath = path.join(src, entry.name);
     const destPath = path.join(dest, entry.name);
     if (entry.isDirectory()) {
-      copyDir(srcPath, destPath);
-    } else {
+      copyDir(srcPath, destPath, rendered);
+    } else if (!srcPath.endsWith(".html") || rendered.has(srcPath)) {
       fs.copyFileSync(srcPath, destPath);
     }
   }
@@ -116,7 +112,7 @@ function renderAllTemplates() {
     (f) => path.basename(f) !== "base.pug",
   );
 
-  let rendered = 0;
+  const rendered = new Set();
   const errors = [];
 
   for (const src of renderable) {
@@ -144,7 +140,7 @@ function renderAllTemplates() {
       const html = pug.renderFile(src, { ...PUG_OPTS, ...data });
       ensureDir(outPath);
       fs.writeFileSync(outPath, html, "utf8");
-      rendered++;
+      rendered.add(outPath);
       console.log(`  ✓ ${path.relative(PUBLIC, outPath)}`);
     } catch (err) {
       errors.push({ file: rel, error: err.message });
@@ -160,9 +156,9 @@ function renderAllTemplates() {
     process.exit(1);
   }
 
-  console.log(`✅  Отрендерено ${rendered} страниц → public/`);
+  console.log(`✅  Отрендерено ${rendered.size} страниц → public/`);
 
-  generateSitemap();
+  generateSitemap(rendered);
 
   return rendered;
 }
@@ -212,10 +208,8 @@ function extractLastmod(html) {
   return best;
 }
 
-function generateSitemap() {
-  const htmlFiles = walk(PUBLIC).filter(
-    (f) => f.endsWith(".html") && !f.endsWith("404.html"),
-  );
+function generateSitemap(rendered) {
+  const htmlFiles = [...rendered].filter(file => file !== path.join(PUBLIC, "404.html"));
 
   const entries = [];
   for (const file of htmlFiles) {
@@ -274,20 +268,15 @@ function generateSitemap() {
 
 // --- Production build (public/ → dist/) ---
 
-function productionBuild() {
+function productionBuild(rendered) {
   console.log("\n📦  Продакшен-сборка...\n");
 
   // Clean dist
   fs.rmSync(DIST, { recursive: true, force: true });
   console.log("🗑  dist/ очищен");
-  if (makeZip) {
-    try {
-      fs.rmSync(ZIP, { force: true });
-    } catch {}
-  }
 
-  // Copy all files from public/
-  copyDir(PUBLIC, DIST);
+  // A Git update may have removed a template while its old HTML remains in public/.
+  copyDir(PUBLIC, DIST, rendered);
   const allFiles = walk(DIST);
   console.log(`📁  скопировано ${allFiles.length} файлов в dist/`);
 
@@ -368,16 +357,6 @@ function productionBuild() {
     console.log(`\n📄  HTML минифицирован, сэкономлено ${kb(htmlSaved)}`);
     console.log(`⚡  JS  минифицирован, сэкономлено ${kb(jsSaved)}`);
 
-    if (makeZip) {
-      try {
-        execSync(`zip -r "${ZIP}" .`, { cwd: DIST, stdio: "pipe" });
-        const zipSize = kb(fs.statSync(ZIP).size);
-        console.log(`\n📦  dist.zip создан (${zipSize})`);
-      } catch (err) {
-        console.error("\n✗  Ошибка при создании ZIP:", err.message);
-      }
-    }
-
     console.log("\n✅  Сборка завершена → dist/");
   });
 }
@@ -412,14 +391,14 @@ function watch() {
 function main() {
   console.log("🚀  Сборка сайта advocate-letyagina.ru\n");
 
-  renderAllTemplates();
+  const rendered = renderAllTemplates();
 
   if (watchMode) {
     watch();
   } else if (htmlOnly) {
     console.log("\n✅  Готово → public/");
   } else {
-    productionBuild();
+    productionBuild(rendered);
   }
 }
 

@@ -43,15 +43,39 @@ test("Вход, публикация, перезапуск и выход", { tim
   const remote = path.join(dir, "origin.git");
   const git = (...args) => execFileSync("git", args, { cwd: repo, encoding: "utf8" }).trim();
   fs.mkdirSync(repo);
-  execFileSync("unzip", ["-q", path.resolve(__dirname, "../jino.zip")], { cwd: repo });
+  // Start from versioned sources only, as on the hosting server.
+  const root = path.resolve(__dirname, "..");
+  const files = execFileSync("git", ["ls-files", "-z", "--", ".gitignore", "app.js", "build.js",
+    "package.json", "package-lock.json", "scripts", "templates", "public", "editor"],
+    { cwd: root, encoding: "utf8" }).split("\0").filter(Boolean);
+  for (const file of files) {
+    const destination = path.join(repo, file);
+    fs.mkdirSync(path.dirname(destination), { recursive: true });
+    fs.copyFileSync(path.join(root, file), destination);
+  }
   fs.symlinkSync(path.resolve(__dirname, "../node_modules"), path.join(repo, "node_modules"), "dir");
   git("init", "-q", "-b", "main");
   git("config", "user.name", "Local test");
   git("config", "user.email", "test@example.org");
   git("config", "commit.gpgsign", "false");
-  git("add", "templates", "editor");
+  git("add", ".");
   git("commit", "-qm", "Initial");
   const initial = git("rev-parse", "HEAD");
+  const removed = path.join(repo, "templates/pages/retired.pug");
+  fs.copyFileSync(path.join(repo, "templates/pages/404.pug"), removed);
+  execFileSync(process.execPath, ["build.js", "--html-only"], { cwd: repo });
+  fs.unlinkSync(removed);
+  execFileSync("npm", ["run", "build:jino"], { cwd: repo });
+  assert.equal(fs.existsSync(path.join(repo, "dist/retired.html")), false);
+  assert.equal(git("status", "--porcelain"), "");
+
+  const live = path.join(repo, "jino/pages.json");
+  const before = fs.readFileSync(live, "utf8");
+  const form = path.join(repo, "editor/edit.pug");
+  fs.renameSync(form, form + ".hold");
+  assert.throws(() => execFileSync(process.execPath, ["scripts/build-jino.js"], { cwd: repo, stdio: "pipe" }));
+  fs.renameSync(form + ".hold", form);
+  assert.ok(fs.readFileSync(live, "utf8") === before);
   const password = crypto.randomUUID();
   const salt = crypto.randomUUID();
   const hash = crypto.scryptSync(password, salt, 64).toString("hex");

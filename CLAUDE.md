@@ -15,16 +15,18 @@ npm run dev:front    # Serve static frontend at port 3000 via `npx serve public`
 npm run watch        # Watch templates/ and auto-rebuild HTML
 
 # Build
-npm run build        # Full build: CSS → Pug → minify HTML/JS → create dist/ zip
+npm run build        # Render Pug and minify HTML/CSS/JS into dist/
 npm run build:html   # Rebuild HTML from Pug templates only
-npm run build:zip    # Create production zip in dist/
+npm run build:jino   # Build jino/ from the Git checkout on the hosting server
+npm run start:jino   # Run the frontend with its editor locally
+npm run test:jino    # Build and run editor tests in temporary repositories
 
 # Production
 npm start            # Start backend without auto-reload
 npm run prod:start   # Start backend via PM2 (uses processes.config.js)
 ```
 
-No test runner or linter is configured.
+The editor tests use node:test. See JINO.md for hosting instructions.
 
 ## Architecture
 
