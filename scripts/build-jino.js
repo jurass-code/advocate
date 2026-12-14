@@ -106,7 +106,7 @@ try {
     const { bannerFields } = require("./article");
     fs.writeFileSync(path.join(next, "edit.html"), pug.renderFile(path.join(root, "editor/edit.pug"), { bannerFields }));
     for (const name of ["edit.css", "edit.js", "article.js"]) {
-      fs.copyFileSync(path.join(root, "editor", name), path.join(assets, name));
+      fs.copyFileSync(path.join(root, "editor", name), path.join(next, name));
     }
   }
   if (fs.existsSync(out)) fs.renameSync(out, previous);

@@ -147,6 +147,12 @@ test("Вход, публикация, перезапуск и выход", { tim
   const salt = crypto.randomUUID();
   const hash = crypto.scryptSync(password, salt, 64).toString("hex");
   fs.writeFileSync(path.join(dir, "password.json"), JSON.stringify({ salt, hash }));
+  const editorPath = (...args) => execFileSync(process.execPath, ["app.js", "editor-path", ...args], {
+    cwd: repo, env: { ...process.env, EDITOR_DATA_DIR: dir }, encoding: "utf8"
+  }).trim();
+  let base = editorPath();
+  assert.match(base, /^\/[a-f0-9]{32}\/$/);
+  assert.equal(editorPath(), base);
   let app, origin, cookie = "";
   async function start() {
     app = fork(path.join(repo, "app.js"), ["--local"], {
@@ -171,17 +177,28 @@ test("Вход, публикация, перезапуск и выход", { tim
     fs.rmSync(dir, { recursive: true, force: true });
   });
   const get = route => fetch(origin + route, { headers: { cookie }, redirect: "manual" });
-  const post = (action, body) => fetch(origin + "/edit/" + action, {
+  const post = (action, body) => fetch(origin + base + action, {
     method: "POST", headers: { origin, cookie, "Content-Type": "application/json" },
     body: JSON.stringify(body)
   });
   await start();
-  const edit = await get("/edit");
+  for (const route of ["/edit", "/edit/", "/edit/pages", "/edit/login", "/edit.js", "/article.js", "/edit.css"]) {
+    assert.equal((await get(route)).status, 404, route);
+  }
+  assert.equal((await fetch(origin + "/edit/login", { method: "POST" })).status, 404);
+  assert.equal((await get(base.slice(0, -1))).headers.get("location"), base);
+  for (const asset of ["edit.js", "article.js", "edit.css"]) {
+    assert.equal((await get(base + asset)).status, 200);
+    assert.equal(fs.existsSync(path.join(repo, "jino/public_html", asset)), false);
+  }
+  assert.ok(!fs.readFileSync(live, "utf8").includes(base));
+  const edit = await get(base);
   assert.equal(edit.status, 200);
+  assert.equal(edit.headers.get("referrer-policy"), "origin");
   assert.match(edit.headers.get("X-Robots-Tag"), /noindex/);
   assert.match(await edit.text(), /Обновить сайт/);
   assert.equal((await post("update", {})).status, 401);
-  assert.equal((await get("/edit/update")).status, 401);
+  assert.equal((await get(base + "update")).status, 401);
   assert.equal((await get("/services.html")).status, 301);
   assert.equal((await get("/missing-page")).status, 404);
   assert.equal((await get("/styles.css")).status, 200);
@@ -190,11 +207,12 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.equal((await post("login", { password: "Неверный пароль" })).status, 401);
   const login = await post("login", { password });
   assert.equal(login.status, 200);
+  assert.ok(login.headers.get("set-cookie").includes("Path=" + base + ";"));
   cookie = login.headers.get("set-cookie").split(";")[0];
   async function waitForUpdate(job) {
     while (job.running) {
       await new Promise(resolve => setTimeout(resolve, 100));
-      job = await (await get("/edit/update?id=" + job.id)).json();
+      job = await (await get(base + "update?id=" + job.id)).json();
     }
     return job;
   }
@@ -202,12 +220,12 @@ test("Вход, публикация, перезапуск и выход", { tim
   const missing = await update();
   assert.equal(missing.stage, "pull");
   assert.match(missing.error, /origin/);
-  const state = await (await get("/edit/pages")).json();
+  const state = await (await get(base + "pages")).json();
   assert.equal(state.pages.length, Object.keys(pages).length);
   for (const { path: route } of state.pages) {
     const page = await (await get(route)).text();
     assert.equal(page === pages[route].html, true, route);
-    const preview = await (await get("/edit/preview?page=" + encodeURIComponent(route))).text();
+    const preview = await (await get(base + "preview?page=" + encodeURIComponent(route))).text();
     assert.ok(preview.includes("data-field=") && !preview.includes("<script"), route);
   }
   const article = Object.keys(pages).find(key => key.startsWith("/blog/"));
@@ -284,16 +302,16 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.match(git("show", "HEAD:templates/pages/services.pug"), /от 4 000 до 5 000 ₽/);
   assert.equal((await post("publish", { version, changes })).status, 409);
   git("remote", "add", "origin", remote);
-  const version2 = (await (await get("/edit/pages")).json()).version;
+  const version2 = (await (await get(base + "pages")).json()).version;
   const failedPush = await run(version2, { [pages[article].headline]: "Проверка отправки" });
   assert.equal(failedPush.stage, "push", JSON.stringify(failedPush));
   assert.equal(failedPush.commit, git("rev-parse", "HEAD"));
-  assert.equal((await (await get("/edit/pages")).json()).pending, failedPush.commit);
+  assert.equal((await (await get(base + "pages")).json()).pending, failedPush.commit);
   assert.match((await update()).error, /Повторить пуш/);
   git("init", "-q", "--bare", "-b", "main", remote);
   assert.equal((await post("push", {})).status, 200);
   assert.equal(git("--git-dir=" + remote, "rev-parse", "main"), failedPush.commit);
-  const version3 = (await (await get("/edit/pages")).json()).version;
+  const version3 = (await (await get(base + "pages")).json()).version;
   const sent = await run(version3, { [pages[article].headline]: "Тестовое название статьи" });
   assert.equal(sent.pushed, true, JSON.stringify(sent));
   assert.equal(git("--git-dir=" + remote, "rev-parse", "main"), sent.commit);
@@ -343,10 +361,10 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.equal(completed.restart, false);
   assert.equal(git("rev-parse", "HEAD"), expected);
   assert.match(await (await get("/about")).text(), /Обновление через Git/);
-  assert.match(await (await get("/edit")).text(), /Новая версия редактора/);
+  assert.match(await (await get(base)).text(), /Новая версия редактора/);
   assert.equal((await get("/new.css")).status, 200);
   assert.equal(git("status", "--porcelain"), "");
-  const latest = async () => (await (await get("/edit/pages")).json()).version;
+  const latest = async () => (await (await get(base + "pages")).json()).version;
   const created = await (await post("publish", { version: await latest(), article: withExcerpt })).json();
   assert.equal(created.pushed, true, JSON.stringify(created));
   assert.ok((await (await get("/blog")).text()).includes(withExcerpt.excerpt));
@@ -391,9 +409,18 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.ok(revised.includes("Связаться с адвокатом"));
   assert.equal(git("status", "--porcelain"), "");
   assert.equal((await post("logout", {})).status, 200);
-  assert.equal((await get("/edit/preview?page=/")).status, 401);
+  assert.equal((await get(base + "preview?page=/")).status, 401);
   await stop();
   await start();
+  assert.equal(editorPath(), base);
+  assert.equal((await get(base)).status, 200);
+  const oldBase = base;
+  base = editorPath("--rotate");
+  assert.notEqual(base, oldBase);
+  assert.equal((await get(oldBase)).status, 404);
+  assert.equal((await get(oldBase + "pages")).status, 404);
+  assert.equal((await get(base)).status, 200);
+  assert.equal((await post("login", { password })).status, 200);
   const home = await (await get("/")).text();
   assert.match(home, /Первый абзац &lt;текста&gt; &amp; цитата/);
   const schemas = html => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m => JSON.parse(m[1]));

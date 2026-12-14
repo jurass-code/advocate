@@ -11,6 +11,7 @@ const crypto = require("node:crypto");
 const scrypt = require("node:util").promisify(crypto.scrypt);
 const dataDir = process.env.EDITOR_DATA_DIR || path.join(os.homedir(), ".advocate-letyagina-editor");
 const passwordFile = path.join(dataDir, "password.json");
+const pathFile = path.join(dataDir, "editor-path.json");
 const local = process.argv.includes("--local");
 const random = () => crypto.randomBytes(32).toString("hex");
 const read = file => JSON.parse(fs.readFileSync(file, "utf8"));
@@ -20,6 +21,16 @@ function write(file, data) {
   const temp = file + "." + random();
   fs.writeFileSync(temp, JSON.stringify(data, null, 2), { mode: 0o600, flag: "wx" });
   fs.renameSync(temp, file);
+}
+
+// Only the setup commands create an address. Site builds never need to know it.
+function editorPath(rotate = false) {
+  if (rotate || !fs.existsSync(pathFile)) {
+    write(pathFile, { path: "/" + crypto.randomBytes(16).toString("hex") + "/" });
+  }
+  const address = read(pathFile).path;
+  if (!/^\/[a-f0-9]{32}\/$/.test(address)) throw Error("Проверьте файл editor-path.json.");
+  return address;
 }
 
 async function setPassword() {
@@ -37,7 +48,7 @@ async function setPassword() {
     }
     const salt = random();
     write(passwordFile, { salt, hash: (await scrypt(password, salt, 64)).toString("hex") });
-    console.log("\nПароль сохранён. Адрес редактора /edit");
+    console.log("\nПароль сохранён. Адрес редактора " + editorPath());
   } finally {
     input.close();
   }
@@ -56,7 +67,7 @@ function preview(page) {
   }
   html += page.html.slice(cursor);
   return withoutScripts(html)
-    .replace("</head>", '<link rel="stylesheet" href="/edit.css?preview"></head>');
+    .replace("</head>", '<link rel="stylesheet" href="edit.css?preview"></head>');
 }
 
 const mime = {
@@ -128,35 +139,46 @@ function createApp(root) {
       res.setHeader("Content-Type", mime[path.extname(file).toLowerCase()] || "application/octet-stream");
       return fs.createReadStream(file).on("error", () => res.destroy()).pipe(res);
     }
-    if (route === "/edit" || route.startsWith("/edit/")) {
+    const candidate = route.match(/^\/[a-f0-9]{32}(?=\/|$)/)?.[0];
+    if (candidate && fs.existsSync(pathFile) && candidate + "/" === read(pathFile).path) {
+      const base = candidate + "/";
+      const action = route.slice(base.length);
       res.setHeader("Cache-Control", "no-store");
+      res.setHeader("Referrer-Policy", "origin");
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
       res.setHeader("Content-Security-Policy", "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; frame-ancestors 'self'; base-uri 'none'; form-action 'self'");
-      if (get && (route === "/edit" || route === "/edit/")) return send(200, editor);
+      if (get && route === candidate) {
+        res.writeHead(308, { Location: base });
+        return res.end();
+      }
+      if (get && !action) return send(200, editor);
+      if (get && ["edit.css", "edit.js", "article.js"].includes(action)) {
+        return send(200, fs.readFileSync(path.join(root, action)), mime[path.extname(action)]);
+      }
       if (!fs.existsSync(passwordFile)) return fail(503, "Редактор не настроен. Задайте пароль на сервере.");
       const credentials = read(passwordFile);
       const now = Date.now();
       for (const [key, session] of sessions) {
-        if (session.expires <= now || session.salt !== credentials.salt) sessions.delete(key);
+        if (session.expires <= now || session.salt !== credentials.salt || session.base !== base) sessions.delete(key);
       }
       const token = req.headers.cookie?.match(/(?:^|;\s*)editor=([a-f0-9]{64})(?:;|$)/)?.[1];
       const cookie = (value, age) => res.setHeader("Set-Cookie",
-        "editor=" + value + "; Path=/edit; HttpOnly; SameSite=Strict; Max-Age=" + age + (local ? "" : "; Secure"));
-      const login = route === "/edit/login";
+        "editor=" + value + "; Path=" + base + "; HttpOnly; SameSite=Strict; Max-Age=" + age + (local ? "" : "; Secure"));
+      const login = action === "login";
       if (!login && !sessions.has(token)) {
-        if (get && route === "/edit/pages") return json(200, { signedIn: false });
+        if (get && action === "pages") return json(200, { signedIn: false });
         return fail(401, "Войдите в редактор.");
       }
-      if (get && route === "/edit/pages") {
+      if (get && action === "pages") {
         const { version, pages } = current();
         const list = Object.entries(pages).map(([path, page]) => ({ path, title: page.title }));
         return json(200, { version, pages: list, categories, pending: pendingPush(), update: job?.running ? job : null });
       }
-      if (get && route === "/edit/update") {
+      if (get && action === "update") {
         if (!job || job.id !== url.searchParams.get("id")) return fail(404, "Статус обновления недоступен. Перезагрузите редактор.");
         return json(200, job);
       }
-      if (get && route === "/edit/preview") {
+      if (get && action === "preview") {
         const page = current().pages[url.searchParams.get("page")];
         if (!page?.fields) return fail(404, "Страница не найдена.");
         return send(200, preview(page));
@@ -181,11 +203,11 @@ function createApp(root) {
           return fail(401, "Неверный пароль.");
         }
         const key = random();
-        sessions.set(key, { expires: now + ttl, salt: credentials.salt });
+        sessions.set(key, { expires: now + ttl, salt: credentials.salt, base });
         cookie(key, ttl / 1000);
         return json(200, { ok: true });
       }
-      if (route === "/edit/article-preview") {
+      if (action === "article-preview") {
         const { pages, version } = current();
         if (body?.version !== version) return fail(409, "Сайт изменился. Проверьте актуальность черновика.");
         const article = prepareArticle(body.article, pages);
@@ -197,12 +219,12 @@ function createApp(root) {
           return fail(500, "Не удалось собрать предпросмотр. Проверьте текст и шаблон статьи.");
         }
       }
-      if (route === "/edit/logout") {
+      if (action === "logout") {
         sessions.delete(token);
         cookie("", 0);
         return json(200, { ok: true });
       }
-      if (route === "/edit/update") {
+      if (action === "update") {
         if (job?.running) return json(202, job);
         // Do not hold the HTTP request open while Git and npm run on the hosting server.
         job = { id: random(), running: true, stage: "pull" };
@@ -212,14 +234,15 @@ function createApp(root) {
           .finally(() => { job.running = false; });
         return json(202, job);
       }
-      if (route === "/edit/publish" || route === "/edit/push") {
-        const result = await publish(body, route === "/edit/push");
+      if (action === "publish" || action === "push") {
+        const result = await publish(body, action === "push");
         return json(result.status || 200, { ...result, message: result.error });
       }
       return fail(404, "Нет такого действия.");
     }
     res.setHeader("Content-Security-Policy", "default-src 'self'; script-src 'self' 'unsafe-inline' https://mc.yandex.ru https://yandex.ru https://cdnjs.cloudflare.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data: https:; connect-src 'self' https://mc.yandex.ru https://api.advocate-letyagina.ru; frame-src https://mc.yandex.ru; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'");
     res.setHeader("Permissions-Policy", "geolocation=(), microphone=(), camera=(), payment=(), usb=()");
+    if (!get && (candidate || /^\/edit(?:\/|$)/.test(route))) return fail(404, "Страница не найдена.");
     if (!get) return fail(405, "Метод не поддерживается.");
     const clean = route.replace(/\/$/, "").replace(/\.html?$/, "").replace(/^\/index$/, "") || "/";
     const { pages } = current();
@@ -238,7 +261,9 @@ function createApp(root) {
   }));
 }
 
-if (process.argv[2] === "password") {
+if (process.argv[2] === "editor-path") {
+  console.log(editorPath(process.argv[3] === "--rotate"));
+} else if (process.argv[2] === "password") {
   setPassword().catch(err => { console.error(err.message); process.exitCode = 1; });
 } else {
   const root = path.join(__dirname, "jino");
@@ -246,7 +271,7 @@ if (process.argv[2] === "password") {
   if (local) server.listen(Number(process.env.PORT || 3000), "127.0.0.1", () => {
     const port = server.address().port;
     if (process.send) process.send(port);
-    else console.log("http://127.0.0.1:" + port + "/edit");
+    else console.log("http://127.0.0.1:" + port + editorPath());
   });
   else if (process.env.PORT) server.listen(Number(process.env.PORT));
   else server.listen(); // Jino Passenger assigns the listening socket.

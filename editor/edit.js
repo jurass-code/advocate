@@ -18,7 +18,7 @@ function showLogin(message = "") {
 }
 
 async function request(path, body) {
-  const response = await fetch("/edit/" + path, body ? {
+  const response = await fetch("./" + path, body ? {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
   } : {});
   const data = await response.json().catch(() => { throw Error("Сервер не ответил. Проверьте состояние сайта перед повтором."); });
@@ -64,7 +64,7 @@ function update() {
 
 let notice;
 function openPage() {
-  frame.src = "/edit/preview?page=" + encodeURIComponent(page.value);
+  frame.src = "preview?page=" + encodeURIComponent(page.value);
 }
 frame.addEventListener("load", () => {
   const doc = frame.contentDocument;
