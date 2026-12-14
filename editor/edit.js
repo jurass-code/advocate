@@ -5,8 +5,9 @@ const text = byId("text"), preview = byId("preview"), publish = byId("publish");
 const login = byId("login"), undo = byId("undo"), statusLine = byId("status");
 const retry = byId("retry"), updateSite = byId("updateSite");
 const discard = byId("discard"), discardPanel = byId("discardPanel");
+const bannerDialog = byId("bannerDialog"), bannerForm = byId("bannerForm");
 const changes = new Map(), historyStack = [];
-let version, activeField, viewing = false, saving = false;
+let version, activeField, activeBanner, viewing = false, saving = false;
 
 async function request(path, body) {
   const response = await fetch("/edit/" + path, body ? {
@@ -71,6 +72,26 @@ frame.addEventListener("load", () => {
       return;
     }
     const field = event.target.closest("[data-field]");
+    const banner = event.target.closest(".article-cta");
+    if (!viewing && banner?.querySelector(".open-modal-btn")) {
+      const parts = [
+        [banner.querySelector("h3 [data-field]"), bannerForm.elements.bannerTitle],
+        [banner.querySelector("p [data-field]"), bannerForm.elements.bannerText],
+        [banner.querySelector(".open-modal-btn [data-field]"), bannerForm.elements.bannerButton]
+      ];
+      if (parts.every(([part]) => part)) {
+        event.preventDefault();
+        activeBanner = parts;
+        for (const [part, input] of parts) {
+          input.value = part.textContent;
+          input.setCustomValidity("");
+        }
+        bannerDialog.showModal();
+        const selected = parts.find(([part]) => part.parentElement.contains(event.target));
+        selected?.[1].focus();
+        return;
+      }
+    }
     if (event.target.closest("a,button")) {
       event.preventDefault();
       if (!field || viewing) {
@@ -110,6 +131,34 @@ preview.onclick = () => {
   update();
 };
 byId("cancel").onclick = () => panel.close();
+byId("cancelBanner").onclick = () => bannerDialog.close();
+function applyFields(entries) {
+  const step = [];
+  for (const [field, value] of entries) {
+    if (value === field.textContent) continue;
+    const { field: id, saved } = field.dataset;
+    step.push({ id, previous: changes.get(id) });
+    if (value === saved) changes.delete(id);
+    else changes.set(id, value);
+  }
+  if (step.length) {
+    historyStack.push(step);
+    update();
+  }
+}
+bannerForm.oninput = event => event.target.setCustomValidity("");
+bannerForm.onsubmit = event => {
+  event.preventDefault();
+  for (const [, input] of activeBanner) {
+    if (!/[\p{L}\p{N}]/u.test(input.value)) {
+      input.setCustomValidity("Введите текст с буквами или цифрами.");
+      input.reportValidity();
+      return;
+    }
+  }
+  applyFields(activeBanner.map(([part, input]) => [part, input.value.trim().replace(/\s+/g, " ")]));
+  bannerDialog.close();
+};
 text.oninput = () => text.setCustomValidity("");
 byId("change").onsubmit = event => {
   event.preventDefault();
@@ -119,19 +168,14 @@ byId("change").onsubmit = event => {
     text.reportValidity();
     return;
   }
-  const { field: id, saved } = activeField.dataset;
-  if (value !== activeField.textContent) {
-    historyStack.push({ id, previous: changes.get(id) });
-    if (value === saved) changes.delete(id);
-    else changes.set(id, value);
-    update();
-  }
+  applyFields([[activeField, value]]);
   panel.close();
 };
 undo.onclick = () => {
-  const { id, previous } = historyStack.pop();
-  if (previous === undefined) changes.delete(id);
-  else changes.set(id, previous);
+  for (const { id, previous } of historyStack.pop()) {
+    if (previous === undefined) changes.delete(id);
+    else changes.set(id, previous);
+  }
   update();
 };
 function clearDraft() {

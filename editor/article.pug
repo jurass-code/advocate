@@ -37,6 +37,10 @@ dialog#articleDialog(aria-labelledby="articleHeading")
           label(for="postExcerpt") Анонс в блоге
           textarea#postExcerpt(name="excerpt" rows="3" maxlength="350" aria-describedby="excerptHelp" required)
           small#excerptHelp По умолчанию берётся описание для поиска. Здесь можно написать отдельный текст для карточки.
+          #articleBanner
+            h3 Баннер в конце статьи
+            +feedbackBanner("post-")
+            button#previewBanner(type="submit") Посмотреть баннер в статье
         .article-sheet
           h3 Поиск и SEO
           p Поля заполняются автоматически. Их можно изменить.

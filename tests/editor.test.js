@@ -182,18 +182,27 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.match(preview.html, /<title>Заголовок для поиска<\/title>/);
   assert.ok(!preview.html.includes("<script"));
   assert.match(preview.card, /14 декабря 2026/);
+  assert.match(preview.html, /Нужна помощь адвоката\?/);
+  assert.match(preview.html, /Получить консультацию/);
   assert.ok(preview.blog.includes(preview.card));
   assert.ok(!preview.blog.includes("<script"));
-  const withExcerpt = { ...draft, excerpt: "Отдельный анонс для блога" };
+  const withExcerpt = { ...draft, excerpt: "Отдельный анонс для блога",
+    bannerTitle: "Остались вопросы?", bannerText: "Запросите консультацию & обсудите <детали>.",
+    bannerButton: "Обсудить вопрос" };
   const blogPreview = await (await articleRequest("article-preview", withExcerpt)).json();
   assert.ok(blogPreview.card.includes(withExcerpt.excerpt));
   assert.ok(blogPreview.blog.includes(blogPreview.card));
   assert.ok(!blogPreview.html.includes(withExcerpt.excerpt));
+  assert.match(blogPreview.html, /<div class="article-cta"><h3>Остались вопросы\?<\/h3>/);
+  assert.match(blogPreview.html, /Запросите консультацию &amp; обсудите &lt;детали&gt;\./);
+  assert.ok(blogPreview.html.includes(withExcerpt.bannerButton));
+  assert.ok(!blogPreview.blog.includes(withExcerpt.bannerText));
   assert.ok(!pages["/blog"].html.includes(withExcerpt.excerpt));
   assert.equal((await get("/blog/novaya-statya")).status, 404);
   assert.equal(git("status", "--porcelain"), "");
   for (const invalid of [{ slug: "../blog" }, { category: "bad" }, { date: "2026-02-30" }, { body: "" },
-    { excerpt: "а".repeat(351) }, { excerpt: "Первая\nВторая" }]) {
+    { excerpt: "а".repeat(351) }, { excerpt: "Первая\nВторая" }, { bannerButton: "а".repeat(61) },
+    { bannerTitle: " " }, { bannerText: 42 }]) {
     assert.equal((await articleRequest("publish", { ...draft, ...invalid })).status, 400);
   }
   assert.equal((await articleRequest("article-preview", { ...draft, slug: article.slice(6) })).status, 409);
@@ -310,11 +319,16 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.match(added.html, /<meta name="twitter:card" content="summary_large_image">/);
   assert.match(added.html, /<link rel="canonical" href="https:\/\/advocate-letyagina.ru\/blog\/novaya-statya">/);
   assert.equal((await post("publish", { version: await latest(), article: draft })).status, 409);
-  const edited = await run(await latest(), { [added.headline]: "Новый заголовок статьи" });
+  const button = added.fields.find(field => field.value === withExcerpt.bannerButton);
+  assert.ok(added.fields.some(field => field.value === withExcerpt.bannerTitle));
+  assert.ok(added.fields.some(field => field.value === withExcerpt.bannerText));
+  const edited = await run(await latest(), { [added.headline]: "Новый заголовок статьи",
+    [button.id]: "Связаться с адвокатом" });
   assert.equal(edited.status, 200, JSON.stringify(edited));
   assert.match(await (await get("/blog")).text(), /Новый заголовок статьи/);
   const renamed = await (await get("/blog/novaya-statya")).text();
   assert.match(renamed, /<h1>Новый заголовок статьи<\/h1>/);
+  assert.match(renamed, /<button class="booking-button open-modal-btn"><i class="fas fa-calendar-check"><\/i>\s*Связаться с адвокатом<\/button>/);
   assert.match(renamed, /<title>Заголовок для поиска<\/title>/);
   assert.match(renamed, /<li class="breadcrumb-current">Новый заголовок статьи<\/li>/);
   assert.match(renamed, /<meta property="og:title" content="Новый заголовок статьи">/);

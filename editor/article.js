@@ -153,11 +153,18 @@ const articleEditor = (() => {
     byId("previewArticle").focus();
   };
   const cardFrame = byId("cardFrame"), articleFrame = byId("articleFrame");
+  let previewBanner = false;
   for (const view of [articleFrame, cardFrame, blogFrame]) {
     view.onload = () => {
       const doc = view.contentDocument;
       doc.addEventListener("click", event => {
         event.preventDefault();
+        if (view === articleFrame && event.target.closest(".article-cta") && !waiting) {
+          showReview(false);
+          byId("post-bannerTitle").focus({ preventScroll: true });
+          byId("articleBanner").scrollIntoView({ block: "center" });
+          return;
+        }
         const href = event.target.closest("a")?.getAttribute("href");
         if (href === "/blog") viewBlog.click();
         if (draft && href === "/blog/" + draft.slug) {
@@ -167,6 +174,9 @@ const articleEditor = (() => {
         }
       });
       if (view === blogFrame) revealSection();
+      if (view === articleFrame && previewBanner) {
+        doc.querySelector(".article-cta")?.scrollIntoView({ block: "center", behavior: "instant" });
+      }
       if (view === cardFrame && doc.body) {
         new ResizeObserver(() => { view.style.height = doc.body.offsetHeight + 2 + "px"; }).observe(doc.body);
       }
@@ -175,6 +185,7 @@ const articleEditor = (() => {
   form.onsubmit = async event => {
     event.preventDefault();
     if (waiting || !review.hidden) return;
+    previewBanner = event.submitter === byId("previewBanner");
     draft = Object.fromEntries(new FormData(form));
     for (const key of Object.keys(draft)) {
       draft[key] = draft[key].trim();

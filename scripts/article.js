@@ -6,6 +6,11 @@ const { digest, literal, quoted } = require("./editor-source");
 const root = path.resolve(__dirname, "..");
 const site = "https://advocate-letyagina.ru";
 const image = site + "/photo.jpg";
+const bannerFields = {
+  bannerTitle: { label: "Заголовок баннера", max: 150, value: "Нужна помощь адвоката?" },
+  bannerText: { label: "Текст баннера", max: 600, value: "Обсудите свою ситуацию с Юлией Летягиной." },
+  bannerButton: { label: "Надпись на кнопке", max: 60, value: "Получить консультацию" }
+};
 const categories = {
   criminal: { label: "Уголовное право", icon: "gavel" },
   admin: { label: "Административные дела", icon: "car", tag: "КоАП" },
@@ -19,6 +24,9 @@ function validate(data) {
   const limits = { title: 200, slug: 100, seoTitle: 160, description: 350, keywords: 500,
     date: 10, category: 16, body: 60000 };
   if (data?.excerpt !== undefined) limits.excerpt = 350;
+  for (const [key, field] of Object.entries(bannerFields)) {
+    if (data?.[key] !== undefined) limits[key] = field.max;
+  }
   for (const [key, max] of Object.entries(limits)) {
     const value = data?.[key];
     if (typeof value !== "string" || value.length > max || !/[\p{L}\p{N}]/u.test(value) ||
@@ -196,11 +204,13 @@ block content
       .article-body
 ${paragraphs(body)}
         .article-cta
-          h3 Нужна помощь адвоката?
-          p Обсудите свою ситуацию с Юлией Летягиной.
+          h3
+            | ${literal(data.bannerTitle ?? bannerFields.bannerTitle.value)}
+          p
+            | ${literal(data.bannerText ?? bannerFields.bannerText.value)}
           button.booking-button.open-modal-btn
             i.fas.fa-calendar-check
-            | Получить консультацию
+            | ${literal(data.bannerButton ?? bannerFields.bannerButton.value)}
       .related-articles
         .related-articles-title Читайте также
         .related-list
@@ -219,4 +229,4 @@ function renderPreview(article) {
   return { html, blog, card: pug.render(article.card) };
 }
 
-module.exports = { categories, prepareArticle, renderPreview };
+module.exports = { categories, bannerFields, prepareArticle, renderPreview };

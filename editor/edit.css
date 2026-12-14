@@ -82,6 +82,11 @@ html:has([data-field]) :is(.reviews-nav,.contact-sidebar,.scroll-top-btn) { disp
 #status { margin: 0; padding: 7px 20px; background: var(--text-secondary); color: var(--text-white); font-size: .875rem; }
 #frame { width: 100%; min-height: 0; flex: 1; border: 0; }
 #panel { width: min(94%,640px); }
+#bannerDialog { width: min(94%, 560px); }
+#articleBanner { margin-top: 24px; border-top: 1px solid var(--border-color); padding-top: 20px; }
+#previewBanner { margin-top: 14px; color: var(--link-hover); }
+.article-cta:has([data-field][role="button"]):has(.open-modal-btn) { cursor: pointer; }
+.article-cta:has([data-field][role="button"]):has(.open-modal-btn):hover { outline: 2px solid var(--link-color); }
 #discardPanel { width: min(94%,520px); }
 .editor dialog::backdrop { background: color-mix(in srgb, var(--text-primary) 50%, transparent); }
 .editor dialog h2 { font-size: 1.55rem; margin: 0 0 16px; }
@@ -146,10 +151,11 @@ html:has([data-field]) :is(.reviews-nav,.contact-sidebar,.scroll-top-btn) { disp
 #articleFields .article-sheet:first-child, #articleFrame { grid-row: span 2; }
 .article-sheet h3 { margin: 0; font-size: 1.12rem; }
 .article-sheet p, .article-sheet small { color: var(--text-secondary); font-size: .88rem; margin: 5px 0 0; }
-.article-sheet small { display: block; font-size: .8rem; }
-.article-sheet label { display: block; font-size: .91rem; font-weight: 600; margin: 15px 0 6px; }
+:is(.article-sheet, #bannerForm) small { display: block; font-size: .8rem; }
+#bannerForm small { margin-top: 6px; color: var(--text-secondary); }
+:is(.article-sheet, #bannerForm) label { display: block; font-size: .91rem; font-weight: 600; margin: 15px 0 6px; }
 .article-sheet > label:first-child { margin-top: 0; }
-.article-sheet :is(input,select,textarea) { display: block; min-width: 0; width: 100%; }
+:is(.article-sheet, #bannerForm) :is(input,select,textarea) { display: block; min-width: 0; width: 100%; }
 .article-sheet textarea { resize: vertical; }
 .article-sheet textarea:not(#postBody) { field-sizing: content; max-height: 12em; }
 #reviewDetails { overflow-wrap: anywhere; }

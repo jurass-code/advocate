@@ -1,3 +1,12 @@
+mixin feedbackBanner(prefix)
+  each field, key in bannerFields
+    label(for=prefix + key)= field.label
+    if key === "bannerText"
+      textarea(id=prefix + key name=key maxlength=field.max rows="3" required)= field.value
+    else
+      input(id=prefix + key name=key maxlength=field.max value=field.value required)
+  small Кнопка открывает форму обратной связи.
+
 doctype html
 html(lang="ru")
   head
@@ -41,6 +50,13 @@ html(lang="ru")
         textarea#text(aria-label="Текст фрагмента" rows="7" maxlength="16000" required)
         .actions
           button#cancel(type="button") Отмена
+          button.primary(type="submit") Применить
+    dialog#bannerDialog(aria-labelledby="bannerHeading")
+      form#bannerForm
+        h2#bannerHeading Баннер обратной связи
+        +feedbackBanner("edit-")
+        .actions
+          button#cancelBanner(type="button") Отмена
           button.primary(type="submit") Применить
     dialog#discardPanel(aria-labelledby="discardTitle" aria-describedby="discardDescription")
       h2#discardTitle Отменить изменения?
