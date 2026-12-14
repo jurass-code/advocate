@@ -1,0 +1,100 @@
+/* Only the preview frame contains data-field elements. */
+[data-field] { white-space: pre-line; }
+[data-field][role="button"] {
+  cursor: text;
+  outline: 1px dashed var(--border-medium);
+  outline-offset: 2px;
+  border-radius: var(--radius-button);
+}
+[data-field][role="button"]:is(:hover,:focus-visible) {
+  background: var(--bg-badge);
+  outline: 2px solid var(--link-color);
+}
+[data-field][role="button"].changed { outline: 2px solid var(--accent-success); }
+html:has([data-field]) .reviews-track { flex-wrap: wrap; transform: none !important; }
+html:has([data-field]) :is(.reviews-nav,.contact-sidebar,.scroll-top-btn) { display:none; }
+
+.editor, .editor * { box-sizing: border-box; }
+.editor {
+  margin: 0;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  font: 16px/1.45 var(--font-primary);
+}
+.editor [hidden] { display: none !important; }
+#entry {
+  display: grid;
+  place-items: center;
+  min-height: 100dvh;
+  padding: 20px;
+  background: linear-gradient(115deg, var(--bg-body), var(--bg-sidebar-panel));
+}
+#login, #panel {
+  width: min(100%, 410px);
+  padding: clamp(22px, 5vw, 40px);
+  background: var(--bg-card);
+  border: 1px solid var(--border-color);
+  border-top: 4px solid var(--accent-primary);
+  box-shadow: var(--shadow-modal);
+  border-radius: var(--radius-modal);
+  color: var(--text-primary);
+}
+.identity, .actions, .editor header { display: flex; align-items: center; gap: 12px; }
+.identity { font-weight: 600; }
+.seal {
+  display: inline-grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  background: var(--btn-primary-bg);
+  color: var(--text-white);
+  font: 19px var(--font-display);
+  border-radius: 50%;
+}
+.editor h1, .editor h2 { font: 500 2rem/1.2 var(--font-display); margin: 32px 0 25px; }
+.editor :is(button,input,select,textarea) {
+  color: inherit;
+  background: var(--bg-card);
+  font: inherit;
+  border-radius: var(--radius-button);
+  padding: 10px 14px;
+  border: 1px solid var(--border-medium);
+  min-height: 44px;
+}
+.editor button {
+  cursor: pointer;
+  font-weight: 600;
+  font-size: .92rem;
+}
+.editor button:hover:not(:disabled), .editor button[aria-pressed="true"] { background: var(--bg-badge); }
+.editor button:disabled { opacity: .5; cursor: default; }
+.editor button.primary { background: var(--btn-primary-bg); color: var(--text-white); border-color: transparent; }
+.editor button.primary:hover:not(:disabled) { background: var(--btn-primary-hover); }
+.editor :focus-visible { outline: 2px solid var(--accent-gold); outline-offset: 2px; }
+#login :is(input,button,a) { width: 100%; display: block; }
+#login label { font-size: .9rem; font-weight: 600; }
+#password { margin-top: 6px; }
+#error { color: var(--text-secondary); font-weight: 600; font-size: .9rem; }
+#login a { margin-top: 20px; color: var(--link-hover); text-align: center; font-size: .9rem; }
+#studio { height: 100dvh; display: flex; flex-direction: column; }
+.editor header { padding: 12px 20px; background: var(--bg-card); flex-wrap: wrap; }
+#page { min-width: 0; flex: 1; text-overflow: ellipsis; }
+#status { margin: 0; padding: 7px 20px; background: var(--text-secondary); color: var(--text-white); font-size: .875rem; }
+#frame { width: 100%; min-height: 0; flex: 1; border: 0; }
+#panel { width: min(94%,640px); }
+#panel::backdrop { background: color-mix(in srgb, var(--text-primary) 50%, transparent); }
+#caption { font-size: 1.55rem; margin: 0 0 16px; }
+#text { width: 100%; resize: vertical; max-height: 45dvh; }
+.actions { justify-content: end; margin-top: 15px; }
+@media(max-width: 810px) {
+  .editor header { padding: 8px; gap: 6px; }
+  .editor header .seal { display: none; }
+  #page { flex-basis: 70%; }
+  #logout { order: 1; }
+  #preview, #undo, #publish { order: 2; flex: 1; }
+  .editor header button { padding: 6px; font-size: .83rem; }
+  #status { padding: 6px 10px; }
+}
+
+#status.failed { border-left: 5px solid var(--text-white); font-weight: 700; }
+#retry { border-color: var(--accent-gold); }

@@ -1,0 +1,218 @@
+"use strict";
+const byId = id => document.getElementById(id);
+const page = byId("page"), frame = byId("frame"), panel = byId("panel");
+const text = byId("text"), preview = byId("preview"), publish = byId("publish");
+const login = byId("login"), undo = byId("undo"), statusLine = byId("status");
+const retry = byId("retry");
+const changes = new Map(), historyStack = [];
+let version, activeField, viewing = false, saving = false;
+
+async function request(path, body) {
+  const response = await fetch("/edit/" + path, body ? {
+    method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
+  } : {});
+  const data = await response.json().catch(() => { throw Error("Сервер не ответил. Проверьте состояние сайта перед повтором."); });
+  if (!response.ok) {
+    if (response.status === 401 && path !== "login") {
+      byId("studio").hidden = true;
+      byId("entry").hidden = false;
+      byId("error").textContent = "Для продолжения войдите снова.";
+    }
+    throw Object.assign(Error(data.message), { result: data });
+  }
+  return data;
+}
+
+function update() {
+  page.disabled = preview.disabled = byId("logout").disabled = retry.disabled = saving;
+  statusLine.classList.remove("failed");
+  publish.disabled = saving || !changes.size;
+  undo.disabled = saving || !historyStack.length;
+  statusLine.textContent = viewing ? "Предпросмотр с учётом ваших правок" :
+    changes.size ? "Неопубликованные правки · " + changes.size :
+    "Выберите страницу и нажмите на выделенный текст, чтобы его изменить.";
+  for (const field of frame.contentDocument.querySelectorAll("[data-field]")) {
+    const id = field.dataset.field;
+    field.textContent = changes.get(id) ?? field.dataset.saved;
+    field.classList.toggle("changed", changes.has(id));
+    if (viewing) {
+      field.removeAttribute("role");
+      field.removeAttribute("tabindex");
+    } else {
+      field.tabIndex = 0;
+      field.setAttribute("role", "button");
+    }
+  }
+}
+
+let notice;
+function openPage() {
+  frame.src = "/edit/preview?page=" + encodeURIComponent(page.value);
+}
+frame.addEventListener("load", () => {
+  const doc = frame.contentDocument;
+  if (doc.URL === "about:blank") return;
+  if (!doc.querySelector("[data-field]")) {
+    statusLine.textContent = "Не удалось открыть страницу. Проверьте вход.";
+    start().catch(err => { statusLine.textContent = err.message; });
+    return;
+  }
+  for (const field of doc.querySelectorAll("[data-field]")) field.dataset.saved = field.textContent;
+  if (!viewing) doc.querySelectorAll("details").forEach(el => { el.open = true; });
+  function select(event) {
+    const field = event.target.closest("[data-field]");
+    if (event.target.closest("a,button")) {
+      event.preventDefault();
+      if (!field || viewing) {
+        const link = event.target.closest("a");
+        const href = link?.getAttribute("href");
+        if (href?.startsWith("#")) doc.getElementById(href.slice(1))?.scrollIntoView();
+        else if ([...page.options].some(option => option.value === href)) {
+          page.value = href;
+          openPage();
+        }
+      }
+    }
+    if (!field || viewing || saving) return;
+    event.preventDefault();
+    activeField = field;
+    text.value = field.textContent;
+    text.setCustomValidity("");
+    panel.showModal();
+    text.focus();
+  }
+  doc.addEventListener("click", select);
+  doc.addEventListener("keydown", event => {
+    if (event.key === "Enter" || event.key === " ") select(event);
+  });
+  update();
+  if (notice) {
+    statusLine.classList.toggle("failed", notice.failed);
+    statusLine.textContent = notice.message;
+    notice = null;
+  }
+});
+page.onchange = openPage;
+preview.onclick = () => {
+  viewing = !viewing;
+  preview.textContent = viewing ? "К правкам" : "Просмотр";
+  preview.setAttribute("aria-pressed", String(viewing));
+  update();
+};
+byId("cancel").onclick = () => panel.close();
+text.oninput = () => text.setCustomValidity("");
+byId("change").onsubmit = event => {
+  event.preventDefault();
+  const value = text.value.trim();
+  if (!value) {
+    text.setCustomValidity("Введите текст.");
+    text.reportValidity();
+    return;
+  }
+  const { field: id, saved } = activeField.dataset;
+  if (value !== activeField.textContent) {
+    historyStack.push({ id, previous: changes.get(id) });
+    if (value === saved) changes.delete(id);
+    else changes.set(id, value);
+    update();
+  }
+  panel.close();
+};
+undo.onclick = () => {
+  const { id, previous } = historyStack.pop();
+  if (previous === undefined) changes.delete(id);
+  else changes.set(id, previous);
+  update();
+};
+async function save(pushOnly) {
+  saving = true;
+  update();
+  statusLine.textContent = pushOnly ? "Отправляю коммит…" : "Собираю сайт и сохраняю изменения в Git…";
+  let message, failed = false, committed = false;
+  try {
+    const data = await request(pushOnly ? "push" : "publish", pushOnly ? {} :
+      { version, changes: Object.fromEntries(changes) });
+    committed = !pushOnly;
+    retry.hidden = true;
+    message = "Коммит " + data.commit.slice(0, 8) + (data.pushed ?
+      " отправлен в origin." : " сохранён локально. Пуш пропущен, origin не настроен.");
+  } catch (err) {
+    failed = true;
+    const result = err.result;
+    committed = !pushOnly && result?.stage === "push" && Boolean(result.commit);
+    const stages = { build: "Сборка", commit: "Коммит", publish: "Публикация", push: "Пуш", source: "Исходники" };
+    message = [stages[result?.stage], result?.commit?.slice(0, 8), result?.message ||
+      "Связь с сервером прервана. Проверьте состояние сайта перед повтором."].filter(Boolean).join(" · ");
+    if (result?.stage === "push") retry.hidden = false;
+  }
+  saving = false;
+  if (committed) {
+    historyStack.length = 0;
+    changes.clear();
+    notice = { message, failed };
+    try {
+      await start();
+      return;
+    } catch {
+      message += " Обновите страницу редактора.";
+    }
+  }
+  update();
+  statusLine.classList.toggle("failed", failed);
+  statusLine.textContent = message;
+}
+publish.onclick = () => save(false);
+retry.onclick = () => save(true);
+window.addEventListener("beforeunload", event => {
+  if (changes.size) {
+    event.preventDefault();
+    event.returnValue = true;
+  }
+});
+byId("logout").onclick = async () => {
+  if (changes.size && !confirm("Выйти без публикации изменений?")) return;
+  try {
+    await request("logout", {});
+    changes.clear();
+    location.reload();
+  } catch (err) { statusLine.textContent = err.message; }
+};
+async function start() {
+  const data = await request("pages");
+  if (data.signedIn === false) {
+    byId("studio").hidden = true;
+    byId("entry").hidden = false;
+    login.querySelector("button").disabled = false;
+    return;
+  }
+  if (!changes.size) version = data.version;
+  retry.hidden = !data.pending;
+  if (data.pending && !notice) {
+    notice = { failed: true, message: "Коммит " + data.pending.slice(0, 8) + " ожидает отправки в origin." };
+  }
+  const previous = page.value || "/";
+  const priority = ["/", "/services", "/about", "/blog", "/404"];
+  const rank = path => priority.includes(path) ? priority.indexOf(path) : priority.length;
+  data.pages.sort((a, b) => rank(a.path) - rank(b.path) || a.title.localeCompare(b.title, "ru"));
+  page.replaceChildren(...data.pages.map(item => new Option(item.title, item.path)));
+  page.value = previous;
+  byId("entry").hidden = true;
+  byId("studio").hidden = false;
+  openPage();
+}
+login.onsubmit = async event => {
+  event.preventDefault();
+  login.querySelector("button").disabled = true;
+  try {
+    await request("login", { password: byId("password").value });
+    await start();
+  } catch (err) { byId("error").textContent = err.message; }
+  finally {
+    byId("password").value = "";
+    login.querySelector("button").disabled = false;
+  }
+};
+start().catch(err => {
+  byId("error").textContent = err.message;
+  login.querySelector("button").disabled = false;
+});

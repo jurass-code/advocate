@@ -1,0 +1,159 @@
+const fs = require("node:fs");
+const path = require("node:path");
+const exec = require("node:util").promisify(require("node:child_process").execFile);
+const { rewrite, digest } = require("./editor-source");
+
+const root = path.resolve(__dirname, "..");
+const active = path.join(root, "jino/pages.json");
+const pending = path.join(root, ".editor-push.json");
+const lock = path.join(root, ".editor-publish.lock");
+const read = file => fs.readFileSync(file, "utf8");
+const clean = value => value.trim().replace(/\s+/g, " ");
+
+function snapshot() {
+  const raw = read(active);
+  return { version: digest(raw), pages: JSON.parse(raw) };
+}
+
+function pendingPush() {
+  return fs.existsSync(pending) ? JSON.parse(read(pending)).commit : null;
+}
+
+async function git(...args) {
+  const { stdout } = await exec("git", args, {
+    cwd: root, timeout: 45000, env: { ...process.env, GIT_TERMINAL_PROMPT: "0" }
+  });
+  return stdout.trim();
+}
+
+async function push(commit, branch) {
+  if (!branch || await git("branch", "--show-current") !== branch || await git("rev-parse", "HEAD") !== commit) {
+    throw Error("Ветка или коммит уже изменились. Проверьте репозиторий.");
+  }
+  await git("push", "origin", "HEAD:refs/heads/" + branch);
+  fs.unlinkSync(pending);
+  return { commit, pushed: true };
+}
+
+async function build(temp, pages, changes, files) {
+  for (const dir of ["templates", "public"]) {
+    fs.cpSync(path.join(root, dir), path.join(temp, dir), {
+      recursive: true, filter: file => !file.endsWith(".html")
+    });
+  }
+  fs.mkdirSync(path.join(temp, "scripts"));
+  for (const file of ["build.js", "scripts/build-jino.js", "scripts/editor-source.js"]) {
+    fs.copyFileSync(path.join(root, file), path.join(temp, file));
+  }
+  for (const page of Object.values(pages)) {
+    if (!files.includes(page.file)) continue;
+    const target = path.join(temp, page.file);
+    fs.writeFileSync(target, rewrite(page, read(target), changes));
+  }
+  const opts = { cwd: temp, timeout: 60000 };
+  await exec(process.execPath, ["build.js"], opts);
+  await exec(process.execPath, ["scripts/build-jino.js", "--pages-only"], opts);
+  const output = path.join(temp, "jino/pages.json");
+  const result = JSON.parse(read(output));
+  for (const [route, page] of Object.entries(pages)) {
+    const actual = result[route]?.fields;
+    if (actual?.length !== page.fields.length || page.fields.some((field, i) =>
+      clean(actual[i].value) !== clean(changes[field.id] ?? field.value))) {
+      throw Error("Собранный текст не совпал с правками на странице " + route);
+    }
+  }
+  return output;
+}
+
+async function commitSources(temp, files) {
+  if (await git("status", "--porcelain", "--", ...files)) {
+    throw Error("В изменяемых шаблонах есть незакоммиченные правки.");
+  }
+  await git("ls-files", "--error-unmatch", "--", ...files);
+  const originals = new Map();
+  try {
+    for (const file of files) {
+      const target = path.join(root, file);
+      const value = read(path.join(temp, file));
+      originals.set(target, { original: read(target), value });
+      fs.writeFileSync(target, value);
+    }
+    await git("-c", "user.name=Редактор сайта", "-c", "user.email=editor@localhost",
+      "commit", "--only", "-m", "Обновить тексты сайта из редактора", "--", ...files);
+  } catch (err) {
+    for (const [target, { original, value }] of originals) {
+      if (read(target) === value) fs.writeFileSync(target, original);
+    }
+    throw err;
+  }
+  return git("rev-parse", "HEAD");
+}
+
+const errors = {
+  source: "Не удалось подготовить правки. Проверьте исходники и обновите страницу.",
+  build: "Ошибка сборки. Проверьте шаблоны и установку зависимостей.",
+  commit: "Не удалось создать коммит. Проверьте Git, права на запись и состояние шаблонов.",
+  publish: "Коммит создан, но обновить сайт не удалось. Повторите сборку на сервере.",
+  push: "Сайт обновлён, но отправить коммит в origin не удалось. Проверьте доступ и состояние удалённой ветки."
+};
+
+async function publish(body, retry = false) {
+  let temp, commit, stage = "source";
+  try {
+    fs.writeFileSync(lock, String(process.pid), { flag: "wx" });
+  } catch (err) {
+    if (err.code === "EEXIST") return { error: "Уже идёт публикация. Повторите позже.", status: 409 };
+    return { error: "Нет прав на запись в папку сайта.", status: 500 };
+  }
+  try {
+    if (retry) {
+      if (!pendingPush()) return { error: "Нет коммита для отправки.", status: 409 };
+      const saved = JSON.parse(read(pending));
+      stage = "push";
+      commit = saved.commit;
+      return await push(commit, saved.branch);
+    }
+    const { pages, version } = snapshot();
+    if (body?.version !== version) return { error: "Сайт уже изменён. Обновите страницу и проверьте правки.", status: 409 };
+    const changes = body.changes;
+    const fields = new Set(Object.values(pages).flatMap(p => p.fields.map(f => f.id)));
+    if (!changes || typeof changes !== "object" || Array.isArray(changes) || !Object.keys(changes).length ||
+      Object.entries(changes).some(([id, v]) => !fields.has(id) || typeof v !== "string" ||
+        !v.trim() || v.length > 16000 || !/[\p{L}\p{N}]/u.test(v))) {
+      return { error: "Проверьте длину текста и наличие букв или цифр.", status: 400 };
+    }
+    const files = Object.values(pages).filter(page => page.fields.some(f =>
+      Object.hasOwn(changes, f.id) && clean(f.value) !== clean(changes[f.id]))).map(p => p.file);
+    if (!files.length) return { error: "Нет изменений для сохранения.", status: 400 };
+    stage = "build";
+    temp = fs.mkdtempSync(path.join(root, ".editor-build-"));
+    const output = await build(temp, pages, changes, files);
+    stage = "commit";
+    const branch = await git("branch", "--show-current");
+    if (!branch) throw Error("Выберите ветку Git для сохранения.");
+    const remote = (await git("remote")).split("\n").includes("origin");
+    commit = await commitSources(temp, files);
+    stage = "publish";
+    fs.renameSync(output, active);
+    if (!remote) return { commit, pushed: false };
+    stage = "push";
+    fs.writeFileSync(pending, JSON.stringify({ commit, branch }));
+    return await push(commit, branch);
+  } catch (err) {
+    // Never send child process output, paths or remote URLs to the browser.
+    console.error("Публикация:", stage, err.code || err.message);
+    let message = err.constructor === Error && !err.code && !err.cmd ? err.message : errors[stage];
+    if (err.code === "ENOENT" && err.path === "git") message = "На сервере не найден Git.";
+    if (err.stderr?.includes("failed to sign")) message = "Git не смог подписать коммит. Проверьте настройки подписи на сервере.";
+    if (err.stderr?.includes("not a git repository")) message = "В папке сайта не инициализирован Git.";
+    if (err.stderr?.includes("non-fast-forward") || err.stderr?.includes("fetch first")) {
+      message = "Сайт обновлён. Удалённая ветка содержит другие коммиты. Согласуйте историю Git перед повтором.";
+    }
+    return { error: message, stage, status: 500, commit };
+  } finally {
+    fs.unlinkSync(lock);
+    if (temp) fs.rmSync(temp, { recursive: true, force: true });
+  }
+}
+
+module.exports = { snapshot, pendingPush, publish };

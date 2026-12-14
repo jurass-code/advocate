@@ -10,3 +10,10 @@ dist.zip
 
 # Build artifacts - generated from templates/
 public/**/*.html
+
+# Сборка для Node.js на Джино
+/jino/
+/jino.zip
+/.editor-build-*/
+/.editor-publish.lock
+/.editor-push.json

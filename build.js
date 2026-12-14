@@ -304,7 +304,7 @@ function productionBuild() {
         `  ✗ CSS ошибка ${path.relative(DIST, src)}:`,
         result.errors,
       );
-      continue;
+      throw Error("Ошибка минификации CSS");
     }
     fs.writeFileSync(src, result.styles);
     cssSaved += input.length - result.styles.length;
@@ -328,9 +328,9 @@ function productionBuild() {
           `  ✓ ${path.relative(DIST, src)}  ${kb(input.length)} → ${kb(result.code.length)}`,
         );
       })
-      .catch((err) =>
-        console.error(`  ✗ JS ошибка ${path.relative(DIST, src)}:`, err),
-      );
+      .catch((err) => {
+        throw Error("Ошибка минификации " + path.relative(DIST, src), { cause: err });
+      });
   });
 
   // Minify HTML
@@ -359,6 +359,7 @@ function productionBuild() {
         );
       } catch (err) {
         console.error(`  ✗ HTML ошибка ${path.relative(DIST, src)}:`, err);
+        throw err;
       }
     }),
   );

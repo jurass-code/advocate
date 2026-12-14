@@ -1,0 +1,40 @@
+doctype html
+html(lang="ru")
+  head
+    meta(charset="utf-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1")
+    meta(name="robots" content="noindex, nofollow")
+    title Редактор сайта — Юлия Летягина
+    link(rel="stylesheet" href="/variables.css")
+    link(rel="stylesheet" href="/edit.css")
+    script(src="/edit.js" defer)
+  body.editor
+    main#entry
+      form#login(method="post" action="/edit/login")
+        .identity
+          span.seal ЮЛ
+          span Юлия Летягина
+        h1 Редактор сайта
+        label(for="password") Пароль
+        input#password(type="password" autocomplete="current-password" maxlength="256" required)
+        p#error(role="alert")
+        button.primary(type="submit" disabled) Войти
+        a(href="/") Вернуться на сайт
+    main#studio(hidden)
+      header
+        span.seal(aria-hidden="true") ЮЛ
+        select#page(aria-label="Страница")
+        button#preview(aria-pressed="false") Просмотр
+        button#undo(disabled) Отменить
+        button#publish.primary(disabled) Опубликовать
+        button#retry(hidden) Повторить пуш
+        button#logout Выйти
+      p#status(role="status")
+      iframe#frame(title="Редактируемая страница" sandbox="allow-same-origin")
+    dialog#panel(aria-labelledby="caption")
+      form#change
+        h2#caption Правка текста
+        textarea#text(aria-label="Текст фрагмента" rows="7" maxlength="16000" required)
+        .actions
+          button#cancel(type="button") Отмена
+          button.primary(type="submit") Применить
