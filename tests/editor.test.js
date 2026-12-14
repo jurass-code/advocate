@@ -21,7 +21,8 @@ const htmlDraft = { ...draft, format: "html", body: '<h2>Раздел</h2>\n<p>�
 test("HTML преобразуется в текст и поддерживаемые теги статьи", () => {
   const { html } = renderPreview(prepareArticle(htmlDraft, pages));
   assert.match(html, /Пример <strong>важного<\/strong> текста и <a href="\/blog">ссылки<\/a>/);
-  for (const body of ["<p></p>", "<p>Текст", "<form>Форма</form>", '<p style="color:red">Текст</p>']) {
+  for (const body of ["<p></p>", "<p>Текст", "<form>Форма</form>", '<p style="color:red">Текст</p>',
+    '<p><a href="https://">Ссылка</a></p>', '<a href="mailto:">Почта</a>']) {
     assert.equal(prepareArticle({ ...htmlDraft, body }, pages).status, 400);
   }
   assert.equal(prepareArticle({ ...htmlDraft, editRoute: "/blog" }, pages).status, 404);
@@ -30,7 +31,9 @@ test("HTML преобразуется в текст и поддерживаем�
     const body = page.html.split('<div class="article-body">')[1].split('<div class="article-cta">')[0];
     const updated = prepareArticle({ editRoute, body, format: "html" }, pages);
     assert.equal(updated.error, undefined, editRoute);
-    assert.ok(renderPreview(updated).html.includes('class="article-cta"'));
+    const preview = renderPreview(updated);
+    assert.ok(preview.html.includes('class="article-cta"'));
+    assert.ok(preview.blog.includes('href="' + editRoute + '"'), editRoute);
   }
 });
 
@@ -355,6 +358,11 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.match(renamed, /<meta property="og:title" content="Новый заголовок статьи">/);
   const editRoute = "/blog/novaya-statya";
   const revision = { format: "html", editRoute, body: "<p>Другой <em>абзац</em>.</p><h3>Подробнее</h3>" };
+  const review = await (await post("article-preview", { version: await latest(), article: revision })).json();
+  assert.ok(review.blog.includes('href="' + editRoute + '"'));
+  assert.ok(review.blog.includes(withExcerpt.excerpt));
+  assert.ok(!review.blog.includes("<script"));
+  assert.ok(require("entities").decodeHTML(review.html).includes(revision.body));
   const changed = await (await post("publish", { version: await latest(), article: revision })).json();
   assert.equal(changed.pushed, true, JSON.stringify(changed));
   assert.equal(git("diff", "--name-only", "HEAD~", "HEAD"), "templates/blog/novaya-statya.pug");

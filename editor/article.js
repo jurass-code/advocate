@@ -130,14 +130,20 @@ const articleEditor = (() => {
     fields.disabled = value;
     for (const button of form.querySelectorAll(".article-bar button")) button.disabled = value;
   }
+  function previewRoute() {
+    return draft.editRoute || "/blog/" + draft.slug;
+  }
   function revealSection() {
     if (blogFrame.hidden || !draft) return;
     const doc = blogFrame.contentDocument;
-    const card = doc.querySelector('.article-card[href="/blog/' + CSS.escape(draft.slug) + '"]');
+    const card = doc.querySelector('.article-card[href="' + CSS.escape(previewRoute()) + '"]');
     const section = card?.closest(".blog-section");
     if (section) {
       const win = doc.defaultView;
-      win.scrollTo({ top: win.scrollY + section.getBoundingClientRect().top - 18, behavior: "instant" });
+      const top = section.getBoundingClientRect().top;
+      const rect = card.getBoundingClientRect();
+      const target = rect.bottom - top + 18 > win.innerHeight ? rect.top : top;
+      win.scrollTo({ top: win.scrollY + target - 18, behavior: "instant" });
     }
   }
   function showBlog(on) {
@@ -151,7 +157,7 @@ const articleEditor = (() => {
   viewBlog.onclick = () => showBlog(true);
   function showReview(on) {
     showBlog(false);
-    byId("previewViews").hidden = !on || !!editRoute;
+    byId("previewViews").hidden = !on;
     byId("articleHeading").textContent = on ? "Предпросмотр" : editRoute ? "HTML статьи" : "Новая статья";
     byId("previewArticle").hidden = fields.hidden = on;
     byId("returnToArticle").hidden = byId("publishArticle").hidden = review.hidden = !on;
@@ -197,6 +203,12 @@ const articleEditor = (() => {
     }
   }
   byId("newArticle").onclick = () => open();
+  function resume() {
+    if (!dirty || dialog.open) return;
+    showReview(false);
+    busy(false, "Черновик восстановлен после входа. Проверьте его перед публикацией.");
+    dialog.showModal();
+  }
   function close() {
     if (!waiting && (!dirty || confirm("Удалить черновик статьи и закрыть форму?"))) reset();
   }
@@ -222,7 +234,7 @@ const articleEditor = (() => {
         }
         const href = event.target.closest("a")?.getAttribute("href");
         if (href === "/blog") viewBlog.click();
-        if (draft && href === "/blog/" + draft.slug) {
+        if (draft && href === previewRoute()) {
           viewArticle.click();
           workspace.scrollTop = 0;
           articleFrame.contentWindow.scrollTo({ top: 0, behavior: "instant" });
@@ -258,9 +270,9 @@ const articleEditor = (() => {
         articleStatus.hidden = false;
       }
       articleFrame.srcdoc = result.html;
+      blogFrame.srcdoc = result.blog;
       byId("returnToArticle").focus();
       if (editRoute) return;
-      blogFrame.srcdoc = result.blog;
       cardFrame.srcdoc = '<!doctype html><html lang="ru"><head><link rel="stylesheet" href="/variables.css">' +
         '<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/blog.css">' +
         '<style>body{margin:0;padding:4px;min-height:0;background:transparent;display:block}.article-card{height:auto}</style>' +
@@ -273,5 +285,5 @@ const articleEditor = (() => {
   byId("publishArticle").onclick = () => {
     if (draft && !waiting && !review.hidden) save(false, draft);
   };
-  return { configure, busy, reset, open, get dirty() { return dirty; } };
+  return { configure, busy, reset, open, resume, get dirty() { return dirty; } };
 })();

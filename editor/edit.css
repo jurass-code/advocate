@@ -178,7 +178,6 @@ html:has([data-field]) :is(.reviews-nav,.contact-sidebar,.scroll-top-btn) { disp
 .edit-body #articleFields .article-sheet:nth-child(2),
 .edit-body #articleReview .article-sheet, .edit-body #searchPreview, .edit-body #postFormat { display: none; }
 .edit-body #postBody { height: 58dvh; }
-.edit-body #articleFrame { height: calc(100dvh - 128px); }
 #postBody { min-height: 38dvh; line-height: 1.65; padding: 16px; }
 .article-info { justify-content: space-between; }
 #readTime { white-space: nowrap; }

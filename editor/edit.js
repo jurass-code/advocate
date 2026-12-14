@@ -9,6 +9,14 @@ const bannerDialog = byId("bannerDialog"), bannerForm = byId("bannerForm");
 const changes = new Map(), historyStack = [];
 let version, activeField, activeBanner, viewing = false, saving = false;
 
+function showLogin(message = "") {
+  byId("studio").hidden = true;
+  byId("articleDialog").close();
+  byId("entry").hidden = false;
+  byId("error").textContent = message;
+  login.querySelector("button").disabled = false;
+}
+
 async function request(path, body) {
   const response = await fetch("/edit/" + path, body ? {
     method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body)
@@ -16,10 +24,7 @@ async function request(path, body) {
   const data = await response.json().catch(() => { throw Error("Сервер не ответил. Проверьте состояние сайта перед повтором."); });
   if (!response.ok) {
     if (response.status === 401 && path !== "login") {
-      byId("studio").hidden = true;
-      byId("articleDialog").close();
-      byId("entry").hidden = false;
-      byId("error").textContent = "Для продолжения войдите снова.";
+      showLogin("Для продолжения войдите снова.");
     }
     throw Object.assign(Error(data.message), { result: data });
   }
@@ -311,9 +316,7 @@ byId("logout").onclick = async () => {
 async function start(selected) {
   const data = await request("pages");
   if (data.signedIn === false) {
-    byId("studio").hidden = true;
-    byId("entry").hidden = false;
-    login.querySelector("button").disabled = false;
+    showLogin();
     return;
   }
   if (!changes.size && !articleEditor.dirty) version = data.version;
@@ -339,6 +342,7 @@ login.onsubmit = async event => {
   try {
     await request("login", { password: byId("password").value });
     await start();
+    articleEditor.resume();
   } catch (err) { byId("error").textContent = err.message; }
   finally {
     byId("password").value = "";

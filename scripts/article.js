@@ -98,7 +98,7 @@ function editArticle(route, pages, body) {
   }
   const markup = htmlBody(body, banner[1]);
   const template = source.slice(0, start.index + start[0].length) + markup.pug + "\n" + source.slice(banner.index);
-  return { editing: true, route, file: page.file, template, title: page.title };
+  return { editing: true, route, file: page.file, template, title: page.title, blog: pages["/blog"].html };
 }
 
 function prepareArticle(data, pages) {
@@ -254,7 +254,7 @@ function renderPreview(article) {
   const html = pug.render(article.template, {
     filename: path.join(root, article.file), activePage: "blog", basePath: "/"
   });
-  if (article.editing) return { html, blog: "", card: "" };
+  if (article.editing) return { html, blog: article.blog, card: "" };
   const blog = pug.render(article.listing, {
     filename: path.join(root, "templates/pages/blog.pug"), activePage: "blog", basePath: "/"
   });

@@ -11,6 +11,17 @@ function invalid(node, message) {
   throw new Error("HTML · строка " + line + ". " + message);
 }
 
+function validLink(value) {
+  if (/[\s\\\x00-\x1f]/.test(value)) return false;
+  if (/^(?:\/(?!\/)|#.|mailto:.|tel:.)/i.test(value)) return true;
+  if (!/^https?:\/\/[^/]/i.test(value)) return false;
+  try {
+    return Boolean(new URL(value).hostname);
+  } catch {
+    return false;
+  }
+}
+
 // Only emit known Pug tags and literal text, never raw markup or expressions.
 function tagName(node) {
   const tag = node.tagName;
@@ -21,7 +32,7 @@ function tagName(node) {
   const attrs = [];
   for (const { name, value } of node.attrs) {
     if (tag === "a" && name === "href") {
-      if (!/^(?:https?:\/\/|\/(?!\/)|#|mailto:|tel:)/i.test(value) || /[\s\\\x00-\x1f]/.test(value)) {
+      if (!validLink(value)) {
         invalid(node, "Проверьте адрес ссылки. Используйте https://, http://, /, #, mailto: или tel:.");
       }
     } else if (tag === "a" && name === "target" && value === "_blank") {
