@@ -2,13 +2,14 @@ extends ../base.pug
 
 
 block head_meta
+  include ../partials/consultation.pug
   meta(charset="UTF-8")
   meta(name="viewport" content="width=device-width, initial-scale=1.0")
   title
     | Услуги адвоката в Санкт-Петербурге — Юлия Летягина
   meta(
     name="description"
-    content="Защита по уголовным делам, КоАП РФ и исполнительному производству. Освобождение имущества от ареста, защита от приставов. Консультация от 3000 ₽ — очно в СПб и онлайн."
+    content=`Защита по уголовным делам, КоАП РФ и исполнительному производству. Освобождение имущества от ареста, защита от приставов. Консультация ${consultationPrice}.`
   )
   meta(
     name="keywords"
@@ -20,7 +21,7 @@ block head_meta
   )
   meta(
     property="og:description"
-    content="Защита по уголовным делам, КоАП РФ и исполнительному производству. Защита от приставов, освобождение имущества от ареста. Консультация от 3000 ₽ — очно в СПб и онлайн."
+    content=`Защита по уголовным делам, КоАП РФ и исполнительному производству. Защита от приставов, освобождение имущества от ареста. Консультация ${consultationPrice}.`
   )
   meta(property="og:type" content="website")
   meta(
@@ -46,7 +47,7 @@ block head_meta
   )
   meta(
     name="twitter:description"
-    content="Уголовные дела, Дела об административных правонарушениях, исполнительное производство. Защита от приставов, освобождение имущества от ареста. Консультация от 3000 ₽. Адвокат Летягина, реестр №47/3057."
+    content=`Уголовные дела, Дела об административных правонарушениях, исполнительное производство. Защита от приставов, освобождение имущества от ареста. Консультация ${consultationPrice}. Адвокат Летягина, реестр №47/3057.`
   )
   meta(
     name="twitter:image"
@@ -75,6 +76,19 @@ block head_preload
   )
 
 block jsonld
+  -
+    const consultationOffer = (name, price) => ({
+      "@type": "Offer",
+      name,
+      priceSpecification: {
+        "@type": "UnitPriceSpecification",
+        ...price,
+        priceCurrency: "RUB",
+        unitCode: "HUR"
+      }
+    })
+    const onlineOffer = consultationOffer("Консультация онлайн", { minPrice: consultationMin, maxPrice: consultationMax })
+    const officeOffer = consultationOffer("Консультация в офисе", { price: officeRate })
   script(type="application/ld+json").
     {
     "@context": "https://schema.org",
@@ -84,7 +98,7 @@ block jsonld
     "@id": "https://advocate-letyagina.ru/services#webpage",
     "url": "https://advocate-letyagina.ru/services",
     "name": "Услуги адвоката в Санкт-Петербурге — Юлия Летягина",
-    "description": "Полный перечень услуг адвоката Юлии Летягиной: защита по уголовным делам, Дела об административных правонарушениях, исполнительное производство — защита от приставов, освобождение имущества от ареста, рассрочка. Консультация от 3000 ₽.",
+    "description": "Полный перечень услуг адвоката Юлии Летягиной: защита по уголовным делам, Дела об административных правонарушениях, исполнительное производство — защита от приставов, освобождение имущества от ареста, рассрочка. Консультация #{consultationPrice}.",
     "isPartOf": { "@id": "https://advocate-letyagina.ru/#website" },
     "about": { "@id": "https://advocate-letyagina.ru/#legalservice" },
     "primaryImageOfPage": {
@@ -126,21 +140,24 @@ block jsonld
     "item": {
     "@type": "Service",
     "name": "Первичная консультация и анализ ситуации по уголовному делу",
-    "description": "Консультация онлайн и очно в офисе, составление письменного правового заключения с оценкой перспектив дела. Консультация онлайн — 3000 ₽/час, в офисе — 5000 ₽/час, правовое заключение — от 7000 до 15000 ₽.",
+    "description": "Консультация онлайн и очно в офисе, составление письменного правового заключения с оценкой перспектив дела. Консультация онлайн — #{consultationPrice} за час, в офисе — #{officePrice} за час, правовое заключение — от 7000 до 15000 ₽.",
     "url": "https://advocate-letyagina.ru/services#category-1",
     "provider": { "@id": "https://advocate-letyagina.ru/#person" },
     "areaServed": "Санкт-Петербург, онлайн по всему миру",
-    "offers": {
+    "offers": [
+    !{JSON.stringify(onlineOffer)},
+    !{JSON.stringify(officeOffer)},
+    {
     "@type": "Offer",
-    "priceCurrency": "RUB",
-    "price": "3000",
+    "name": "Составление письменного правового заключения",
     "priceSpecification": {
     "@type": "PriceSpecification",
-    "minPrice": "3000",
+    "minPrice": "7000",
     "maxPrice": "15000",
     "priceCurrency": "RUB"
     }
     }
+    ]
     }
     },
     {
@@ -218,21 +235,24 @@ block jsonld
     "item": {
     "@type": "Service",
     "name": "Защита по административным делам — досудебный этап",
-    "description": "Правовая поддержка с момента возбуждения дела об административном правонарушении: консультация, подготовка процессуальных документов, защита при задержании. Консультация онлайн — 3000 ₽, в офисе — 5000 ₽, правовое заключение — от 7000 до 15000 ₽.",
+    "description": "Правовая поддержка с момента возбуждения дела об административном правонарушении: консультация, подготовка процессуальных документов, защита при задержании. Консультация онлайн — #{consultationPrice} за час, в офисе — #{officePrice} за час, правовое заключение — от 7000 до 15000 ₽.",
     "url": "https://advocate-letyagina.ru/services#admin-1",
     "provider": { "@id": "https://advocate-letyagina.ru/#person" },
     "areaServed": "Санкт-Петербург, онлайн по всему миру",
-    "offers": {
+    "offers": [
+    !{JSON.stringify(onlineOffer)},
+    !{JSON.stringify(officeOffer)},
+    {
     "@type": "Offer",
-    "priceCurrency": "RUB",
-    "price": "3000",
+    "name": "Другие услуги на досудебном этапе по КоАП РФ",
     "priceSpecification": {
     "@type": "PriceSpecification",
-    "minPrice": "3000",
+    "minPrice": "5000",
     "maxPrice": "20000",
     "priceCurrency": "RUB"
     }
     }
+    ]
     }
     },
     {
@@ -375,10 +395,10 @@ block jsonld
     },
     {
     "@type": "Question",
-    "name": "Сколько стоит консультация в офисе?",
+    "name": !{JSON.stringify(consultationQuestion)},
     "acceptedAnswer": {
     "@type": "Answer",
-    "text": "В зависимости от вашей ситуации консультация может стоить от 3000 до 5000 рублей (онлайн — 3000 ₽, в офисе — 5000 ₽). При заключении с адвокатом соглашения на оказание юридической помощи консультация не оплачивается."
+    "text": !{JSON.stringify(consultationAnswer)}
     }
     },
     {
@@ -1032,7 +1052,7 @@ block content
             .service-desc
               | Оказание квалифицированной юридической помощи посредством видеозвонка, позволяющей доверителю оперативно получить разъяснения правовых норм вне зависимости от его места нахождения.
             .service-price
-              | 3 000 ₽
+              | #{consultationPrice}
               span.service-price-note за 1 час
         .service-item
           .service-icon
@@ -1042,7 +1062,7 @@ block content
             .service-desc
               | Личный прием доверителя с детальным анализом сложившейся правовой ситуации и разъяснением возможных правовых последствий.
             .service-price
-              | 5 000 ₽
+              | #{officePrice}
               span.service-price-note за 1 час
         .service-item
           .service-icon
@@ -1285,7 +1305,7 @@ block content
             .service-desc
               | Оперативная квалифицированная помощь адвоката вне зависимости от вашего местонахождения. Правовой анализ обстоятельств дела и выработка стратегии защиты по КоАП РФ.
             .service-price
-              | 3 000 ₽
+              | #{consultationPrice}
               span.service-price-note за 1 час
         .service-item
           .service-icon: i.fas.fa-building
@@ -1294,7 +1314,7 @@ block content
             .service-desc
               | Личный прием с детальным разбором ситуации и разъяснением правовых последствий. Выработка эффективной стратегии защиты.
             .service-price
-              | 5 000 ₽
+              | #{officePrice}
               span.service-price-note за 1 час
         .service-item
           .service-icon: i.fas.fa-file-signature

@@ -1,0 +1,8 @@
+- const consultationMin = 3000
+- const consultationMax = 5000
+- const officeRate = 5000
+- const formatRubles = amount => amount.toLocaleString('ru-RU').replace(/\s/g, ' ')
+- const consultationPrice = `от ${formatRubles(consultationMin)} до ${formatRubles(consultationMax)} ₽`
+- const officePrice = `${formatRubles(officeRate)} ₽`
+- const consultationQuestion = 'Сколько стоит консультация?'
+- const consultationAnswer = `Консультация стоит ${consultationPrice} в зависимости от вашей ситуации. При заключении с адвокатом соглашения на оказание юридической помощи консультация не оплачивается.`

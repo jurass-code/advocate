@@ -743,6 +743,10 @@ summary.faq-question:hover {
     line-height: 1.8;
 }
 
+.faq-answer p + p {
+    margin-top: 0.75em;
+}
+
 /* ─── Scroll Top Button ─── */
 .scroll-top-btn {
     position: fixed;
