@@ -16,6 +16,7 @@ async function request(path, body) {
   if (!response.ok) {
     if (response.status === 401 && path !== "login") {
       byId("studio").hidden = true;
+      byId("articleDialog").close();
       byId("entry").hidden = false;
       byId("error").textContent = "Для продолжения войдите снова.";
     }
@@ -26,6 +27,7 @@ async function request(path, body) {
 
 function update() {
   page.disabled = preview.disabled = byId("logout").disabled = retry.disabled = saving;
+  byId("newArticle").disabled = saving;
   statusLine.classList.remove("failed");
   updateSite.disabled = saving || changes.size > 0 || !retry.hidden;
   updateSite.title = changes.size ? "Сначала опубликуйте или отмените правки" :
@@ -145,13 +147,14 @@ byId("confirmDiscard").onclick = () => {
   statusLine.textContent = "Неопубликованные изменения отменены.";
   page.focus();
 };
-async function save(pushOnly) {
+async function save(pushOnly, article) {
   saving = true;
   update();
   statusLine.textContent = pushOnly ? "Отправляю коммит…" : "Собираю сайт и сохраняю изменения в Git…";
+  if (article) articleEditor.busy(true, statusLine.textContent);
   let message, failed = false, committed = false;
   try {
-    const data = await request(pushOnly ? "push" : "publish", pushOnly ? {} :
+    const data = await request(pushOnly ? "push" : "publish", pushOnly ? {} : article ? { version, article } :
       { version, changes: Object.fromEntries(changes) });
     committed = !pushOnly;
     retry.hidden = true;
@@ -160,18 +163,20 @@ async function save(pushOnly) {
   } catch (err) {
     failed = true;
     const result = err.result;
-    committed = !pushOnly && result?.stage === "push" && Boolean(result.commit);
+    committed = !pushOnly && Boolean(result?.commit);
     const stages = { build: "Сборка", commit: "Коммит", publish: "Публикация", push: "Пуш", source: "Исходники" };
     message = [stages[result?.stage], result?.commit?.slice(0, 8), result?.message ||
       "Связь с сервером прервана. Проверьте состояние сайта перед повтором."].filter(Boolean).join(" · ");
     if (result?.stage === "push") retry.hidden = false;
   }
   saving = false;
+  if (article) articleEditor.busy(false, message);
   if (committed) {
     clearDraft();
+    if (article) articleEditor.reset();
     notice = { message, failed };
     try {
-      await start();
+      await start(article ? "/blog/" + article.slug : undefined);
       return;
     } catch {
       message += " Обновите страницу редактора.";
@@ -222,20 +227,20 @@ updateSite.onclick = () => refreshSite();
 publish.onclick = () => save(false);
 retry.onclick = () => save(true);
 window.addEventListener("beforeunload", event => {
-  if (changes.size) {
+  if (changes.size || articleEditor.dirty) {
     event.preventDefault();
     event.returnValue = true;
   }
 });
 byId("logout").onclick = async () => {
-  if (changes.size && !confirm("Выйти без публикации изменений?")) return;
+  if ((changes.size || articleEditor.dirty) && !confirm("Выйти без публикации изменений?")) return;
   try {
     await request("logout", {});
     clearDraft();
     location.reload();
   } catch (err) { statusLine.textContent = err.message; }
 };
-async function start() {
+async function start(selected) {
   const data = await request("pages");
   if (data.signedIn === false) {
     byId("studio").hidden = true;
@@ -243,12 +248,13 @@ async function start() {
     login.querySelector("button").disabled = false;
     return;
   }
-  if (!changes.size) version = data.version;
+  if (!changes.size && !articleEditor.dirty) version = data.version;
+  articleEditor.configure(data.categories);
   retry.hidden = !data.pending;
   if (data.pending && !notice) {
     notice = { failed: true, message: "Коммит " + data.pending.slice(0, 8) + " ожидает отправки в origin." };
   }
-  const previous = page.value || "/";
+  const previous = selected || page.value || "/";
   const priority = ["/", "/services", "/about", "/blog", "/404"];
   const rank = path => priority.includes(path) ? priority.indexOf(path) : priority.length;
   data.pages.sort((a, b) => rank(a.path) - rank(b.path) || a.title.localeCompare(b.title, "ru"));
@@ -271,7 +277,7 @@ login.onsubmit = async event => {
     login.querySelector("button").disabled = false;
   }
 };
-start().catch(err => {
+document.addEventListener("DOMContentLoaded", () => start().catch(err => {
   byId("error").textContent = err.message;
   login.querySelector("button").disabled = false;
-});
+}));

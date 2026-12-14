@@ -104,7 +104,7 @@ try {
     const dependencies = ["package.json", "package-lock.json"].map(file => fs.readFileSync(path.join(root, file), "utf8"));
     fs.writeFileSync(path.join(next, "dependencies.sha256"), digest(dependencies.join("\n")));
     fs.writeFileSync(path.join(next, "edit.html"), pug.renderFile(path.join(root, "editor/edit.pug")));
-    for (const name of ["edit.css", "edit.js"]) {
+    for (const name of ["edit.css", "edit.js", "article.js"]) {
       fs.copyFileSync(path.join(root, "editor", name), path.join(assets, name));
     }
   }

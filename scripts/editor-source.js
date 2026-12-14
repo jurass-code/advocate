@@ -61,7 +61,7 @@ function literal(text) {
     .replace(/^[-=:|.]/, char => "&#" + char.charCodeAt(0) + ";");
 }
 
-const quoted = text => JSON.stringify(text).replace(/[<#!\u2028\u2029]/g,
+const quoted = (value, indent) => JSON.stringify(value, null, indent).replace(/[<#!\u2028\u2029]/g,
   char => "\\u" + char.charCodeAt(0).toString(16).padStart(4, "0"));
 
 function rewrite(page, source, changes) {
@@ -72,13 +72,19 @@ function rewrite(page, source, changes) {
     const prefix = source[from] === "=" ? " " : "";
     source = source.slice(0, from) + prefix + literal(changes[field.id]) + source.slice(to);
   }
-  const body = source.slice(source.indexOf("\nblock content"));
+  let body = source.slice(source.indexOf("\nblock content"));
   source = source.slice(0, -body.length);
   const headline = changes[page.headline];
   if (headline) {
     source = source.replace(/^(\s*title )[^\n]+/m, (_, prefix) => prefix + literal(headline) + " — Адвокат Юлия Летягина")
       .replace(/(meta\((?:property="og:title"|name="twitter:title") content=).*\)/g, (_, prefix) => prefix + quoted(headline) + ")")
       .replace(/("headline": )[^\n]+/, (_, prefix) => prefix + quoted(headline) + ",");
+    // Generated articles repeat the full heading in both breadcrumb representations.
+    const crumb = "li.breadcrumb-current\n          | " + literal(page.title) + "\n";
+    if (body.includes(crumb)) {
+      body = body.replace(crumb, () => "li.breadcrumb-current\n          | " + literal(headline) + "\n");
+      source = source.replace(/("position": 3,\s*"name": )[^\n]+/, (_, prefix) => prefix + quoted(headline) + ",");
+    }
   }
   if (page.faq.length) {
     const values = new Map(page.fields.map(f => [f.id, changes[f.id] ?? f.value]));
@@ -103,4 +109,4 @@ function rewrite(page, source, changes) {
   return source + body;
 }
 
-module.exports = { mapSource, rewrite, digest };
+module.exports = { mapSource, rewrite, digest, literal, quoted };

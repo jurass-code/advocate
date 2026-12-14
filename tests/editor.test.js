@@ -9,6 +9,30 @@ const { once } = require("node:events");
 const pages = require("../jino/pages.json");
 const pug = require("pug");
 const { rewrite } = require("../scripts/editor-source");
+const { categories, prepareArticle, renderPreview } = require("../scripts/article");
+const draft = {
+  title: 'Новая статья «Тест» & примеры', date: "2026-12-14", category: "admin", slug: "novaya-statya",
+  seoTitle: "Заголовок для поиска", description: 'Пример с кавычками "текст" и знаком &',
+  keywords: "пример, тест", body: "Текст <примера> & #{слово}\n## Раздел\n### Подраздел\n- Раз\n- Два\n> Обратите внимание"
+};
+
+test("Статья и карточка относятся к одному разделу, текст остаётся текстом", () => {
+  for (const [category, { icon, label, tag }] of Object.entries(categories)) {
+    const prepared = prepareArticle({ ...draft, category }, pages);
+    const { html, card } = renderPreview(prepared);
+    assert.ok(prepared.listing.split("i.fas.fa-" + icon + "\n")[1].split(".blog-grid\n")[1]
+      .startsWith('        a.article-card(href="/blog/novaya-statya")'));
+    assert.ok(card.includes('class="article-tag">' + (tag || label)));
+    assert.ok(html.includes('property="article:section" content="' + (tag || label) + '"'));
+    assert.deepEqual([...html.matchAll(/property="article:tag" content="([^"]+)"/g)].map(m => m[1]), ["пример", "тест"]);
+    const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
+    assert.equal(schema.articleSection, tag || label);
+    assert.equal(schema.description, draft.description);
+    assert.equal(schema.breadcrumb.itemListElement[2].item, prepared.url);
+    assert.match(html, /<h2>Раздел<\/h2><h3>Подраздел<\/h3><ul><li>Раз<\/li><li>Два<\/li><\/ul>/);
+    assert.match(html, /&lt;примера&gt; &amp; &#35;\{слово\}/);
+  }
+});
 
 test("Все статьи связаны с карточками, исходная разметка не меняется", () => {
   for (const [route, page] of Object.entries(pages)) {
@@ -119,6 +143,7 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.equal((await get("/missing-page")).status, 404);
   assert.equal((await get("/styles.css")).status, 200);
   assert.equal((await post("publish", {})).status, 401);
+  assert.equal((await post("article-preview", { article: draft })).status, 401);
   assert.equal((await post("login", { password: "Неверный пароль" })).status, 401);
   const login = await post("login", { password });
   assert.equal(login.status, 200);
@@ -150,6 +175,17 @@ test("Вход, публикация, перезапуск и выход", { tim
     [price.id]: "от 4 000 до 5 000 ₽"
   };
   const version = state.version;
+  const articleRequest = (action, data = draft) => post(action, { version, article: data });
+  const preview = await (await articleRequest("article-preview")).json();
+  assert.match(preview.html, /<title>Заголовок для поиска<\/title>/);
+  assert.ok(!preview.html.includes("<script"));
+  assert.match(preview.card, /14 декабря 2026/);
+  assert.equal((await get("/blog/novaya-statya")).status, 404);
+  assert.equal(git("status", "--porcelain"), "");
+  for (const invalid of [{ slug: "../blog" }, { category: "bad" }, { date: "2026-02-30" }, { body: "" }]) {
+    assert.equal((await articleRequest("publish", { ...draft, ...invalid })).status, 400);
+  }
+  assert.equal((await articleRequest("article-preview", { ...draft, slug: article.slice(6) })).status, 409);
   const run = async (version, changes) => {
     const response = await post("publish", { version, changes });
     return { status: response.status, ...await response.json() };
@@ -168,6 +204,10 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.equal(failure.stage, "commit", JSON.stringify(failure));
   assert.equal(fs.readFileSync(template, "utf8"), original);
   assert.equal(await (await get("/")).text() === pages["/"].html, true);
+  const rolledBack = await (await articleRequest("publish")).json();
+  assert.equal(rolledBack.stage, "commit", JSON.stringify(rolledBack));
+  assert.equal(git("status", "--porcelain"), "");
+  assert.equal((await get("/blog/novaya-statya")).status, 404);
   fs.unlinkSync(hook);
   const css = path.join(repo, "editor/edit.css");
   const originalCss = fs.readFileSync(css, "utf8");
@@ -244,6 +284,28 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.match(await (await get("/about")).text(), /Обновление через Git/);
   assert.match(await (await get("/edit")).text(), /Новая версия редактора/);
   assert.equal((await get("/new.css")).status, 200);
+  assert.equal(git("status", "--porcelain"), "");
+  const latest = async () => (await (await get("/edit/pages")).json()).version;
+  const created = await (await post("publish", { version: await latest(), article: draft })).json();
+  assert.equal(created.pushed, true, JSON.stringify(created));
+  assert.equal(git("--git-dir=" + remote, "rev-parse", "main"), created.commit);
+  assert.deepEqual(git("diff", "--name-only", "HEAD~", "HEAD").split("\n"),
+    ["public/sitemap.xml", "templates/blog/novaya-statya.pug", "templates/pages/blog.pug"]);
+  assert.match(await (await get("/sitemap.xml")).text(), /novaya-statya<\/loc>\s*<lastmod>2026-12-14/);
+  const added = JSON.parse(fs.readFileSync(live))["/blog/novaya-statya"];
+  assert.match(added.html, /<title>Заголовок для поиска<\/title>/);
+  assert.match(added.html, /<meta property="og:type" content="article">/);
+  assert.match(added.html, /<meta name="twitter:card" content="summary_large_image">/);
+  assert.match(added.html, /<link rel="canonical" href="https:\/\/advocate-letyagina.ru\/blog\/novaya-statya">/);
+  assert.equal((await post("publish", { version: await latest(), article: draft })).status, 409);
+  const edited = await run(await latest(), { [added.headline]: "Новый заголовок статьи" });
+  assert.equal(edited.status, 200, JSON.stringify(edited));
+  assert.match(await (await get("/blog")).text(), /Новый заголовок статьи/);
+  const renamed = await (await get("/blog/novaya-statya")).text();
+  assert.match(renamed, /<h1>Новый заголовок статьи<\/h1>/);
+  assert.match(renamed, /<title>Заголовок для поиска<\/title>/);
+  assert.match(renamed, /<li class="breadcrumb-current">Новый заголовок статьи<\/li>/);
+  assert.match(renamed, /<meta property="og:title" content="Новый заголовок статьи">/);
   assert.equal(git("status", "--porcelain"), "");
   assert.equal((await post("logout", {})).status, 200);
   assert.equal((await get("/edit/preview?page=/")).status, 401);

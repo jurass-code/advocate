@@ -1,6 +1,7 @@
 // Frontend entry point for Jino. The feedback API runs independently in server.js.
 const { snapshot, publish, pendingPush } = require("./scripts/publish");
 const updateSite = require("./scripts/update-site");
+const { categories, prepareArticle, renderPreview } = require("./scripts/article");
 const http = require("node:http");
 const fs = require("node:fs");
 const path = require("node:path");
@@ -42,6 +43,9 @@ async function setPassword() {
 }
 
 const escape = value => value.replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;");
+function withoutScripts(html) {
+  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<noscript>[\s\S]*?<\/noscript>/gi, "");
+}
 function preview(page) {
   let html = "", cursor = 0;
   for (const { id, start, end, value } of page.fields) {
@@ -50,7 +54,7 @@ function preview(page) {
     cursor = end;
   }
   html += page.html.slice(cursor);
-  return html.replace(/<script\b[^>]*>[\s\S]*?<\/script>|<noscript>[\s\S]*?<\/noscript>/gi, "")
+  return withoutScripts(html)
     .replace("</head>", '<link rel="stylesheet" href="/edit.css?preview"></head>');
 }
 
@@ -144,7 +148,7 @@ function createApp(root) {
       if (get && route === "/edit/pages") {
         const { version, pages } = current();
         const list = Object.entries(pages).map(([path, page]) => ({ path, title: page.title }));
-        return json(200, { version, pages: list, pending: pendingPush(), update: job?.running ? job : null });
+        return json(200, { version, pages: list, categories, pending: pendingPush(), update: job?.running ? job : null });
       }
       if (get && route === "/edit/update") {
         if (!job || job.id !== url.searchParams.get("id")) return fail(404, "Статус обновления недоступен. Перезагрузите редактор.");
@@ -180,6 +184,18 @@ function createApp(root) {
         sessions.set(key, { expires: now + ttl, salt: credentials.salt });
         cookie(key, ttl / 1000);
         return json(200, { ok: true });
+      }
+      if (route === "/edit/article-preview") {
+        const { pages, version } = current();
+        if (body?.version !== version) return fail(409, "Сайт изменился. Проверьте актуальность черновика.");
+        const article = prepareArticle(body.article, pages);
+        if (article.error) return fail(article.status, article.error);
+        try {
+          const { html, card } = renderPreview(article);
+          return json(200, { html: withoutScripts(html), card });
+        } catch {
+          return fail(500, "Не удалось собрать предпросмотр. Проверьте текст и шаблон статьи.");
+        }
       }
       if (route === "/edit/logout") {
         sessions.delete(token);

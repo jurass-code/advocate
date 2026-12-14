@@ -1,0 +1,59 @@
+dialog#articleDialog(aria-labelledby="articleHeading")
+  form#articleForm
+    .article-bar
+      h2#articleHeading Новая статья
+      button#closeArticle(type="button") Закрыть
+      button#returnToArticle(type="button" hidden) К редактированию
+      button#previewArticle.primary(type="submit") Предпросмотр
+      button#publishArticle.primary(type="button" hidden) Опубликовать статью
+    p#articleStatus(role="status" hidden)
+    #articleWorkspace
+      fieldset#articleFields
+        .article-sheet
+          label(for="postTitle") Заголовок статьи
+          textarea#postTitle(name="title" rows="2" placeholder="Как назвать статью?" maxlength="200" required autofocus)
+          .article-row
+            div
+              label(for="postCategory") Раздел блога
+              select#postCategory(name="category" required)
+            div
+              label(for="postDate") Дата публикации
+              input#postDate(type="date" name="date" required)
+          label(for="postBody") Текст статьи
+          .article-tools(role="group" aria-label="Формат выбранных строк")
+            button(type="button" data-prefix="##" title="Подзаголовок второго уровня") H2
+            button(type="button" data-prefix="###" title="Подзаголовок третьего уровня") H3
+            button(type="button" data-prefix="-") Список
+            button(type="button" data-prefix=">") Важно
+            button(type="button" data-prefix="") Абзац
+          textarea#postBody(name="body" rows="15" maxlength="60000" placeholder="Вставьте текст. Каждая новая строка станет отдельным абзацем." required aria-describedby="postHelp")
+          .article-info
+            small#postHelp Выделите строки и выберите формат на панели.
+            small#readTime
+        .article-sheet
+          h3 Поиск и SEO
+          p Поля заполняются автоматически. Их можно изменить.
+          label(for="postSlug") Адрес статьи
+          .slug-field
+            span /blog/
+            input#postSlug(name="slug" maxlength="100" pattern="[a-z0-9]+(-[a-z0-9]+)*" placeholder="nazvanie-stati" autocapitalize="none" spellcheck="false" required)
+          small#slugHelp Латинские буквы, цифры и дефисы
+          label(for="postSeoTitle") Заголовок в поиске
+          textarea#postSeoTitle(name="seoTitle" rows="2" maxlength="160" required)
+          small#titleCount
+          label(for="postDescription") Описание для поиска и карточки
+          textarea#postDescription(name="description" maxlength="350" rows="4" required)
+          small#descriptionCount
+          label(for="postKeywords") Ключевые фразы
+          textarea#postKeywords(name="keywords" rows="3" maxlength="500" placeholder="Через запятую" required)
+      #articleReview(hidden)
+        iframe#articleFrame(title="Предпросмотр статьи" sandbox="allow-same-origin")
+        .article-sheet
+          h3 Карточка в блоге
+          iframe#cardFrame(title="Карточка статьи" sandbox="allow-same-origin")
+          p#reviewDetails
+      .article-sheet#searchPreview
+        h3 Пример в поиске
+        small#searchUrl
+        strong#searchTitle
+        p#searchDescription

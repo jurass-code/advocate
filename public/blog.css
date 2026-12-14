@@ -1,5 +1,14 @@
 /* ─── Blog Styles ─── */
 
+.breadcrumb-current {
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.article-page, .article-card {
+    overflow-wrap: anywhere;
+}
+
 /* Blog page header */
 .blog-header {
     margin-bottom: 48px;

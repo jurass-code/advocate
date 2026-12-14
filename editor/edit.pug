@@ -8,6 +8,7 @@ html(lang="ru")
     link(rel="stylesheet" href="/variables.css")
     link(rel="stylesheet" href="/edit.css")
     script(src="/edit.js" defer)
+    script(src="/article.js" defer)
   body.editor
     main#entry
       form#login(method="post" action="/edit/login")
@@ -24,6 +25,7 @@ html(lang="ru")
       header
         span.seal(aria-hidden="true") ЮЛ
         select#page(aria-label="Страница")
+        button#newArticle(disabled aria-haspopup="dialog") + Новая статья
         button#preview(aria-pressed="false") Просмотр
         button#undo(disabled title="Отменить последнюю правку") Шаг назад
         button#discard(disabled aria-haspopup="dialog") Отменить изменения
@@ -46,3 +48,4 @@ html(lang="ru")
       .actions
         button#keepChanges(autofocus) Оставить правки
         button#confirmDiscard.primary Отменить изменения
+    include article.pug

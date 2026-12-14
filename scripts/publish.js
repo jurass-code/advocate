@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const exec = require("node:util").promisify(require("node:child_process").execFile);
 const { rewrite, digest } = require("./editor-source");
+const { prepareArticle } = require("./article");
 
 const root = path.resolve(__dirname, "..");
 const active = path.join(root, "jino/pages.json");
@@ -35,7 +36,7 @@ async function push(commit, branch) {
   return { commit, pushed: true };
 }
 
-async function build(temp, pages, changes, files) {
+async function build(temp, pages, changes, files, article) {
   for (const dir of ["templates", "public"]) {
     fs.cpSync(path.join(root, dir), path.join(temp, dir), {
       recursive: true, filter: file => !file.endsWith(".html")
@@ -45,18 +46,36 @@ async function build(temp, pages, changes, files) {
   for (const file of ["build.js", "scripts/build-jino.js", "scripts/editor-source.js"]) {
     fs.copyFileSync(path.join(root, file), path.join(temp, file));
   }
-  for (const page of Object.values(pages)) {
-    if (!files.includes(page.file)) continue;
-    const target = path.join(temp, page.file);
-    fs.writeFileSync(target, rewrite(page, read(target), changes));
+  if (article) {
+    fs.writeFileSync(path.join(temp, article.file), article.template, { flag: "wx" });
+    fs.writeFileSync(path.join(temp, pages["/blog"].file), article.listing);
+  } else {
+    for (const page of Object.values(pages)) {
+      if (!files.includes(page.file)) continue;
+      const target = path.join(temp, page.file);
+      fs.writeFileSync(target, rewrite(page, read(target), changes));
+    }
   }
   const opts = { cwd: temp, timeout: 60000 };
   await exec(process.execPath, ["build.js"], opts);
   await exec(process.execPath, ["scripts/build-jino.js", "--pages-only"], opts);
   const output = path.join(temp, "jino/pages.json");
   const result = JSON.parse(read(output));
+  if (article) {
+    const added = result[article.route];
+    const card = result["/blog"].fields.find(f => f.id === added?.headline);
+    const sitemap = read(path.join(temp, "public/sitemap.xml"));
+    if (!added || !card || clean(added.title) !== clean(article.title) ||
+        clean(card.value) !== clean(article.title) || !sitemap.includes("<loc>" + article.url + "</loc>")) {
+      throw Error("Не удалось проверить статью, карточку или карту сайта.");
+    }
+  }
   for (const [route, page] of Object.entries(pages)) {
-    const actual = result[route]?.fields;
+    let actual = result[route]?.fields;
+    if (article && route === "/blog") {
+      const existing = new Set(page.fields.map(f => f.id));
+      actual = actual.filter(f => existing.has(f.id));
+    }
     if (actual?.length !== page.fields.length || page.fields.some((field, i) =>
       clean(actual[i].value) !== clean(changes[field.id] ?? field.value))) {
       throw Error("Собранный текст не совпал с правками на странице " + route);
@@ -65,24 +84,35 @@ async function build(temp, pages, changes, files) {
   return output;
 }
 
-async function commitSources(temp, files) {
+async function commitSources(temp, files, article) {
   if (await git("status", "--porcelain", "--", ...files)) {
     throw Error("В изменяемых шаблонах есть незакоммиченные правки.");
   }
-  await git("ls-files", "--error-unmatch", "--", ...files);
+  await git("ls-files", "--error-unmatch", "--", ...files.filter(file => file !== article?.file));
   const originals = new Map();
+  let added = false;
   try {
     for (const file of files) {
       const target = path.join(root, file);
       const value = read(path.join(temp, file));
-      originals.set(target, { original: read(target), value });
-      fs.writeFileSync(target, value);
+      if (file === article?.file) {
+        fs.writeFileSync(target, value, { flag: "wx" });
+        originals.set(target, { original: null, value });
+        await git("add", "--intent-to-add", "--", file);
+        added = true;
+      } else {
+        originals.set(target, { original: read(target), value });
+        fs.writeFileSync(target, value);
+      }
     }
     await git("-c", "user.name=Редактор сайта", "-c", "user.email=editor@localhost",
-      "commit", "--only", "-m", "Обновить тексты сайта из редактора", "--", ...files);
+      "commit", "--only", "-m", article ? "Добавить статью " + article.route : "Обновить тексты сайта из редактора", "--", ...files);
   } catch (err) {
+    if (added) await git("restore", "--staged", "--", article.file);
     for (const [target, { original, value }] of originals) {
-      if (read(target) === value) fs.writeFileSync(target, original);
+      if (read(target) !== value) continue;
+      if (original === null) fs.unlinkSync(target);
+      else fs.writeFileSync(target, original);
     }
     throw err;
   }
@@ -123,26 +153,31 @@ async function publish(body, retry = false) {
     }
     const { pages, version } = snapshot();
     if (body?.version !== version) return { error: "Сайт уже изменён. Обновите страницу и проверьте правки.", status: 409 };
-    const changes = body.changes;
+    const article = Object.hasOwn(body, "article") ? prepareArticle(body.article, pages) : null;
+    if (article?.error) return article;
+    if (article && body.changes) return { error: "Публикуйте статью отдельно от правок.", status: 400 };
+    const changes = article ? {} : body.changes;
     const fields = new Set(Object.values(pages).flatMap(p => p.fields.map(f => f.id)));
-    if (!changes || typeof changes !== "object" || Array.isArray(changes) || !Object.keys(changes).length ||
+    if (!changes || typeof changes !== "object" || Array.isArray(changes) || (!article && !Object.keys(changes).length) ||
       Object.entries(changes).some(([id, v]) => !fields.has(id) || typeof v !== "string" ||
         !v.trim() || v.length > 16000 || !/[\p{L}\p{N}]/u.test(v))) {
       return { error: "Проверьте длину текста и наличие букв или цифр.", status: 400 };
     }
-    const files = Object.values(pages).filter(page => page.fields.some(f =>
+    const files = article ? [article.file, pages["/blog"].file, "public/sitemap.xml"] :
+      Object.values(pages).filter(page => page.fields.some(f =>
       Object.hasOwn(changes, f.id) && clean(f.value) !== clean(changes[f.id]))).map(p => p.file);
     if (!files.length) return { error: "Нет изменений для сохранения.", status: 400 };
     stage = "build";
     temp = fs.mkdtempSync(path.join(root, ".editor-build-"));
-    const output = await build(temp, pages, changes, files);
+    const output = await build(temp, pages, changes, files, article);
     stage = "commit";
     const branch = await git("branch", "--show-current");
     if (!branch) throw Error("Выберите ветку Git для сохранения.");
     const remote = (await git("remote")).split("\n").includes("origin");
-    commit = await commitSources(temp, files);
+    commit = await commitSources(temp, files, article);
     stage = "publish";
     fs.renameSync(output, active);
+    if (article) fs.renameSync(path.join(temp, "dist/sitemap.xml"), path.join(root, "jino/public_html/sitemap.xml"));
     if (!remote) return { commit, pushed: false };
     stage = "push";
     fs.writeFileSync(pending, JSON.stringify({ commit, branch }));
