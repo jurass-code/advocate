@@ -29,6 +29,11 @@ async function request(path, body) {
 function update() {
   page.disabled = preview.disabled = byId("logout").disabled = retry.disabled = saving;
   byId("newArticle").disabled = saving;
+  const htmlButton = frame.contentDocument.querySelector(".edit-article-html");
+  if (htmlButton) {
+    htmlButton.hidden = viewing;
+    htmlButton.disabled = saving;
+  }
   statusLine.classList.remove("failed");
   updateSite.disabled = saving || changes.size > 0 || !retry.hidden;
   updateSite.title = changes.size ? "Сначала опубликуйте или отмените правки" :
@@ -65,10 +70,29 @@ frame.addEventListener("load", () => {
     return;
   }
   for (const field of doc.querySelectorAll("[data-field]")) field.dataset.saved = field.textContent;
+  const articleBody = doc.querySelector(".article-body");
+  if (page.value.startsWith("/blog/") && articleBody?.querySelector(":scope > .article-cta")) {
+    const button = doc.createElement("button");
+    button.type = "button";
+    button.className = "edit-article-html";
+    button.textContent = "Редактировать HTML";
+    articleBody.before(button);
+  }
   if (!viewing) doc.querySelectorAll("details").forEach(el => { el.open = true; });
   function select(event) {
     if (saving) {
       event.preventDefault();
+      return;
+    }
+    if (event.target.closest(".edit-article-html") && !viewing) {
+      event.preventDefault();
+      const copy = articleBody.cloneNode(true);
+      const banner = copy.querySelector(":scope > .article-cta");
+      while (banner.nextSibling) banner.nextSibling.remove();
+      banner.remove();
+      for (const span of copy.querySelectorAll("[data-field]")) span.replaceWith(span.textContent);
+      const html = copy.innerHTML.replace(/(<\/(?:p|h[2-6]|div|ul|ol|li|blockquote|table)>)/gi, "$1\n").trim();
+      articleEditor.open(page.value, html);
       return;
     }
     const field = event.target.closest("[data-field]");
@@ -220,7 +244,7 @@ async function save(pushOnly, article) {
     if (article) articleEditor.reset();
     notice = { message, failed };
     try {
-      await start(article ? "/blog/" + article.slug : undefined);
+      await start(article ? article.editRoute || "/blog/" + article.slug : undefined);
       return;
     } catch {
       message += " Обновите страницу редактора.";

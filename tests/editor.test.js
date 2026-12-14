@@ -15,6 +15,24 @@ const draft = {
   seoTitle: "Заголовок для поиска", description: 'Пример с кавычками "текст" и знаком &',
   keywords: "пример, тест", body: "Текст <примера> & #{слово}\n## Раздел\n### Подраздел\n- Раз\n- Два\n> Обратите внимание"
 };
+const htmlDraft = { ...draft, format: "html", body: '<h2>Раздел</h2>\n<p>Пример <strong>важного</strong> текста и <a href="/blog">ссылки</a>.</p>' +
+  '<ul><li>Пункт <em>один</em></li><li>Пункт два</li></ul><blockquote>Цитата &amp; пример</blockquote>' };
+
+test("HTML преобразуется в текст и поддерживаемые теги статьи", () => {
+  const { html } = renderPreview(prepareArticle(htmlDraft, pages));
+  assert.match(html, /Пример <strong>важного<\/strong> текста и <a href="\/blog">ссылки<\/a>/);
+  for (const body of ["<p></p>", "<p>Текст", "<form>Форма</form>", '<p style="color:red">Текст</p>']) {
+    assert.equal(prepareArticle({ ...htmlDraft, body }, pages).status, 400);
+  }
+  assert.equal(prepareArticle({ ...htmlDraft, editRoute: "/blog" }, pages).status, 404);
+  for (const [editRoute, page] of Object.entries(pages)) {
+    if (!page.headline) continue;
+    const body = page.html.split('<div class="article-body">')[1].split('<div class="article-cta">')[0];
+    const updated = prepareArticle({ editRoute, body, format: "html" }, pages);
+    assert.equal(updated.error, undefined, editRoute);
+    assert.ok(renderPreview(updated).html.includes('class="article-cta"'));
+  }
+});
 
 test("Статья и карточка относятся к одному разделу, текст остаётся текстом", () => {
   for (const [category, { icon, label, tag }] of Object.entries(categories)) {
@@ -186,7 +204,7 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.match(preview.html, /Получить консультацию/);
   assert.ok(preview.blog.includes(preview.card));
   assert.ok(!preview.blog.includes("<script"));
-  const withExcerpt = { ...draft, excerpt: "Отдельный анонс для блога",
+  const withExcerpt = { ...htmlDraft, excerpt: "Отдельный анонс для блога",
     bannerTitle: "Остались вопросы?", bannerText: "Запросите консультацию & обсудите <детали>.",
     bannerButton: "Обсудить вопрос" };
   const blogPreview = await (await articleRequest("article-preview", withExcerpt)).json();
@@ -322,16 +340,27 @@ test("Вход, публикация, перезапуск и выход", { tim
   const button = added.fields.find(field => field.value === withExcerpt.bannerButton);
   assert.ok(added.fields.some(field => field.value === withExcerpt.bannerTitle));
   assert.ok(added.fields.some(field => field.value === withExcerpt.bannerText));
+  assert.ok(added.html.includes('Пример <strong>важного</strong> текста и <a href="/blog">ссылки</a>'));
   const edited = await run(await latest(), { [added.headline]: "Новый заголовок статьи",
+    [added.fields.find(f => f.value === "важного").id]: "обычного",
     [button.id]: "Связаться с адвокатом" });
   assert.equal(edited.status, 200, JSON.stringify(edited));
   assert.match(await (await get("/blog")).text(), /Новый заголовок статьи/);
   const renamed = await (await get("/blog/novaya-statya")).text();
   assert.match(renamed, /<h1>Новый заголовок статьи<\/h1>/);
+  assert.ok(renamed.includes("Пример <strong>обычного</strong> текста"));
   assert.match(renamed, /<button class="booking-button open-modal-btn"><i class="fas fa-calendar-check"><\/i>\s*Связаться с адвокатом<\/button>/);
   assert.match(renamed, /<title>Заголовок для поиска<\/title>/);
   assert.match(renamed, /<li class="breadcrumb-current">Новый заголовок статьи<\/li>/);
   assert.match(renamed, /<meta property="og:title" content="Новый заголовок статьи">/);
+  const editRoute = "/blog/novaya-statya";
+  const revision = { format: "html", editRoute, body: "<p>Другой <em>абзац</em>.</p><h3>Подробнее</h3>" };
+  const changed = await (await post("publish", { version: await latest(), article: revision })).json();
+  assert.equal(changed.pushed, true, JSON.stringify(changed));
+  assert.equal(git("diff", "--name-only", "HEAD~", "HEAD"), "templates/blog/novaya-statya.pug");
+  const revised = await (await get(editRoute)).text();
+  assert.ok(require("entities").decodeHTML(revised).includes(revision.body));
+  assert.ok(revised.includes("Связаться с адвокатом"));
   assert.equal(git("status", "--porcelain"), "");
   assert.equal((await post("logout", {})).status, 200);
   assert.equal((await get("/edit/preview?page=/")).status, 401);

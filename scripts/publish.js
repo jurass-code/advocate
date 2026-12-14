@@ -47,8 +47,8 @@ async function build(temp, pages, changes, files, article) {
     fs.copyFileSync(path.join(root, file), path.join(temp, file));
   }
   if (article) {
-    fs.writeFileSync(path.join(temp, article.file), article.template, { flag: "wx" });
-    fs.writeFileSync(path.join(temp, pages["/blog"].file), article.listing);
+    fs.writeFileSync(path.join(temp, article.file), article.template, { flag: article.editing ? "w" : "wx" });
+    if (!article.editing) fs.writeFileSync(path.join(temp, pages["/blog"].file), article.listing);
   } else {
     for (const page of Object.values(pages)) {
       if (!files.includes(page.file)) continue;
@@ -61,7 +61,7 @@ async function build(temp, pages, changes, files, article) {
   await exec(process.execPath, ["scripts/build-jino.js", "--pages-only"], opts);
   const output = path.join(temp, "jino/pages.json");
   const result = JSON.parse(read(output));
-  if (article) {
+  if (article && !article.editing) {
     const added = result[article.route];
     const card = result["/blog"].fields.find(f => f.id === added?.headline);
     const sitemap = read(path.join(temp, "public/sitemap.xml"));
@@ -72,7 +72,14 @@ async function build(temp, pages, changes, files, article) {
   }
   for (const [route, page] of Object.entries(pages)) {
     let actual = result[route]?.fields;
-    if (article && route === "/blog") {
+    if (article?.editing && route === article.route) {
+      const withoutBody = html => html.replace(/(<div class="article-body">)[\s\S]*?(<div class="article-cta">)/, "$1$2");
+      if (!actual || withoutBody(result[route].html) !== withoutBody(page.html)) {
+        throw Error("При сборке изменилась разметка за пределами статьи.");
+      }
+      continue;
+    }
+    if (article && !article.editing && route === "/blog") {
       const existing = new Set(page.fields.map(f => f.id));
       actual = actual.filter(f => existing.has(f.id));
     }
@@ -163,7 +170,11 @@ async function publish(body, retry = false) {
         !v.trim() || v.length > 16000 || !/[\p{L}\p{N}]/u.test(v))) {
       return { error: "Проверьте длину текста и наличие букв или цифр.", status: 400 };
     }
-    const files = article ? [article.file, pages["/blog"].file, "public/sitemap.xml"] :
+    const newArticle = article && !article.editing ? article : null;
+    if (article?.editing && digest(article.template) === pages[article.route].sourceHash) {
+      return { error: "Нет изменений для сохранения.", status: 400 };
+    }
+    const files = article?.editing ? [article.file] : newArticle ? [article.file, pages["/blog"].file, "public/sitemap.xml"] :
       Object.values(pages).filter(page => page.fields.some(f =>
       Object.hasOwn(changes, f.id) && clean(f.value) !== clean(changes[f.id]))).map(p => p.file);
     if (!files.length) return { error: "Нет изменений для сохранения.", status: 400 };
@@ -174,10 +185,10 @@ async function publish(body, retry = false) {
     const branch = await git("branch", "--show-current");
     if (!branch) throw Error("Выберите ветку Git для сохранения.");
     const remote = (await git("remote")).split("\n").includes("origin");
-    commit = await commitSources(temp, files, article);
+    commit = await commitSources(temp, files, newArticle);
     stage = "publish";
     fs.renameSync(output, active);
-    if (article) fs.renameSync(path.join(temp, "dist/sitemap.xml"), path.join(root, "jino/public_html/sitemap.xml"));
+    if (newArticle) fs.renameSync(path.join(temp, "dist/sitemap.xml"), path.join(root, "jino/public_html/sitemap.xml"));
     if (!remote) return { commit, pushed: false };
     stage = "push";
     fs.writeFileSync(pending, JSON.stringify({ commit, branch }));

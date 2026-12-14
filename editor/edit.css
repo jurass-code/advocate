@@ -1,4 +1,10 @@
 /* Only the preview frame contains data-field elements. */
+.edit-article-html {
+  background: var(--bg-badge); color: var(--link-hover); padding: 10px 14px;
+  border: 1px solid var(--border-gold); border-radius: var(--radius-button);
+  font: 600 .92rem var(--font-primary); cursor: pointer; margin: 0 0 18px;
+}
+.edit-article-html:hover { background: var(--btn-secondary-hover); }
 [data-field] { white-space: pre-line; }
 [data-field][role="button"] {
   cursor: text;
@@ -163,6 +169,16 @@ html:has([data-field]) :is(.reviews-nav,.contact-sidebar,.scroll-top-btn) { disp
 #postTitle { font: 500 1.45rem/1.4 var(--font-display); }
 .article-tools { flex-wrap: wrap; background: var(--bg-badge); padding: 6px; gap: 4px; }
 .article-tools button { min-height: 36px; padding: 5px 10px; font-size: .85rem; }
+.body-format { display: flex; align-items: center; justify-content: space-between; margin: 16px 0 8px; }
+.body-format label { margin: 0; }
+#postFormat { flex: 0 0 112px; width: 112px; }
+#postBody.html-source { font: .95rem/1.55 ui-monospace, monospace; tab-size: 2; }
+.edit-body #articleWorkspace { grid-template-columns: minmax(0, 1fr); }
+.edit-body #articleFields .article-sheet:first-child > :not(#bodyEditor),
+.edit-body #articleFields .article-sheet:nth-child(2),
+.edit-body #articleReview .article-sheet, .edit-body #searchPreview, .edit-body #postFormat { display: none; }
+.edit-body #postBody { height: 58dvh; }
+.edit-body #articleFrame { height: calc(100dvh - 128px); }
 #postBody { min-height: 38dvh; line-height: 1.65; padding: 16px; }
 .article-info { justify-content: space-between; }
 #readTime { white-space: nowrap; }

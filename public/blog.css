@@ -295,6 +295,26 @@
     font-style: italic;
 }
 
+.article-body table {
+    display: block;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    margin-bottom: 18px;
+}
+
+.article-body :is(th, td) {
+    text-align: left;
+    vertical-align: top;
+    padding: 8px 12px;
+    border: 1px solid var(--border-medium);
+}
+
+.article-body th {
+    background: var(--bg-badge);
+    color: var(--text-primary);
+}
+
 /* Important block */
 .article-important {
     background: var(--bg-address);

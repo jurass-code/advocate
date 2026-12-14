@@ -6,9 +6,11 @@ const articleEditor = (() => {
   const keywords = byId("postKeywords"), review = byId("articleReview"), articleStatus = byId("articleStatus");
   const excerpt = byId("postExcerpt"), workspace = byId("articleWorkspace"), blogFrame = byId("blogFrame");
   const viewArticle = byId("viewArticle"), viewBlog = byId("viewBlog");
+  const format = byId("postFormat"), help = byId("postHelp");
+  const textHelp = help.textContent, textPlaceholder = body.placeholder;
   const defaults = new Set([slug, seoTitle, description, excerpt, keywords, category]);
   const manual = new Set();
-  let draft, dirty = false, waiting = false, scroll = 0;
+  let draft, editRoute, originalBody, dirty = false, waiting = false, scroll = 0;
 
   function configure(categories) {
     if (category.options.length) return;
@@ -35,9 +37,32 @@ const articleEditor = (() => {
     const space = start.lastIndexOf(" ");
     return (space > limit * .8 ? start.slice(0, space) : start).trimEnd() + "…";
   }
+  function readContent() {
+    if (format.value !== "html") return {
+      content: body.value.replace(/^\s*(?:###?|>|-)\s+/gm, "").trim().replace(/\s+/g, " "),
+      subheads: Array.from(body.value.matchAll(/^###?[ \t]+(.+)$/gm), m => m[1].trim()).slice(0, 3)
+    };
+    const template = document.createElement("template");
+    template.innerHTML = body.value;
+    const fragment = template.content;
+    fragment.querySelectorAll("script,style").forEach(node => node.remove());
+    const subheads = Array.from(fragment.querySelectorAll("h2,h3")).slice(0, 3).map(node => node.textContent.trim());
+    fragment.querySelectorAll("p,div,li,h2,h3,h4,h5,h6,blockquote,br,td,th").forEach(node => node.after(" "));
+    return { content: fragment.textContent.trim().replace(/\s+/g, " "), subheads };
+  }
   function sync() {
+    const html = format.value === "html";
+    byId("textTools").hidden = html;
+    byId("htmlTools").hidden = !html;
+    body.classList.toggle("html-source", html);
+    body.spellcheck = !html;
+    body.placeholder = html ? "<h2>Подзаголовок</h2>\n<p>Текст с <strong>выделением</strong>.</p>" : textPlaceholder;
+    help.textContent = html ? "Вставьте HTML статьи без тегов страницы, скриптов и стилей. Выделите текст для форматирования." : textHelp;
     const heading = title.value.trim().replace(/\s+/g, " ");
-    const content = body.value.replace(/^\s*(?:###?|[->])\s+/gm, "").trim().replace(/\s+/g, " ");
+    const { content, subheads } = readContent();
+    const words = content ? content.split(" ").length : 0;
+    byId("readTime").textContent = words ? Math.max(1, Math.round(words / 250)) + " мин чтения" : "";
+    if (editRoute) return;
     const suggest = (input, value) => { if (!manual.has(input)) input.value = value; };
     suggest(category, suggestCategory(heading + " " + content));
     suggest(slug, address(heading));
@@ -45,7 +70,6 @@ const articleEditor = (() => {
     suggest(description, shorten(content, 160));
     suggest(excerpt, description.value);
     const tag = category.selectedOptions[0].text;
-    const subheads = Array.from(body.value.matchAll(/^###?[ \t]+(.+)$/gm), m => m[1].trim()).slice(0, 3);
     suggest(keywords, [heading, ...subheads, tag, "адвокат", "Санкт-Петербург", "Юлия Летягина"]
       .filter(Boolean).map(s => shorten(s, 80)).join(", "));
     const duplicate = [...page.options].some(o => o.value === "/blog/" + slug.value);
@@ -56,8 +80,6 @@ const articleEditor = (() => {
     byId("searchUrl").textContent = "advocate-letyagina.ru/blog/" + slug.value;
     byId("searchTitle").textContent = seoTitle.value || "Заголовок статьи";
     byId("searchDescription").textContent = description.value || "Здесь появится краткое описание.";
-    const words = content ? content.split(" ").length : 0;
-    byId("readTime").textContent = words ? Math.max(1, Math.round(words / 250)) + " мин чтения" : "";
   }
   form.oninput = event => {
     dirty = true;
@@ -66,11 +88,25 @@ const articleEditor = (() => {
     sync();
   };
   form.onchange = event => {
+    if (event.target === format) sync();
     if (defaults.has(event.target) && !event.target.value.trim()) {
       manual.delete(event.target);
       sync();
     }
   };
+  for (const button of form.querySelectorAll("[data-tag]")) {
+    button.onclick = () => {
+      const tag = button.dataset.tag, start = body.selectionStart;
+      const selected = body.value.slice(start, body.selectionEnd);
+      const open = tag === "a" ? '<a href="https://">' : "<" + tag + ">";
+      const content = tag === "ul" ? "\n  <li>" + selected.split("\n").join("</li>\n  <li>") + "</li>\n" : selected;
+      body.setRangeText(open + content + "</" + tag + ">", start, body.selectionEnd, "end");
+      const offset = start + (tag === "a" ? open.indexOf("https://") : open.length + (tag === "ul" ? 7 : 0));
+      body.focus();
+      body.setSelectionRange(offset, offset + (tag === "a" ? 8 : selected.length));
+      body.dispatchEvent(new Event("input", { bubbles: true }));
+    };
+  }
   for (const button of form.querySelectorAll("[data-prefix]")) {
     button.onclick = () => {
       const start = body.value.lastIndexOf("\n", body.selectionStart - 1) + 1;
@@ -115,8 +151,8 @@ const articleEditor = (() => {
   viewBlog.onclick = () => showBlog(true);
   function showReview(on) {
     showBlog(false);
-    byId("previewViews").hidden = !on;
-    byId("articleHeading").textContent = on ? "Предпросмотр" : "Новая статья";
+    byId("previewViews").hidden = !on || !!editRoute;
+    byId("articleHeading").textContent = on ? "Предпросмотр" : editRoute ? "HTML статьи" : "Новая статья";
     byId("previewArticle").hidden = fields.hidden = on;
     byId("returnToArticle").hidden = byId("publishArticle").hidden = review.hidden = !on;
     workspace.scrollTop = on ? 0 : scroll;
@@ -125,6 +161,7 @@ const articleEditor = (() => {
     dialog.close();
     dirty = false;
     draft = null;
+    editRoute = null;
     manual.clear();
     form.reset();
     scroll = 0;
@@ -133,15 +170,33 @@ const articleEditor = (() => {
     byId("cardFrame").removeAttribute("srcdoc");
     blogFrame.removeAttribute("srcdoc");
   }
-  byId("newArticle").onclick = () => {
+  function open(route, html) {
     if (changes.size || !retry.hidden) {
       statusLine.textContent = changes.size ? "Сначала опубликуйте или отмените текущие правки." : "Сначала повторите пуш.";
       return;
     }
+    editRoute = route;
+    originalBody = html;
+    dialog.classList.toggle("edit-body", !!editRoute);
+    for (const input of fields.querySelectorAll("input,select,textarea")) {
+      input.disabled = !!editRoute && input !== body;
+    }
+    if (editRoute) {
+      format.value = "html";
+      body.value = html;
+    }
+    byId("publishArticle").textContent = editRoute ? "Опубликовать изменения" : "Опубликовать статью";
+    showReview(false);
     busy(false);
     sync();
     dialog.showModal();
-  };
+    if (editRoute) {
+      body.focus();
+      body.setSelectionRange(0, 0);
+      body.scrollTop = 0;
+    }
+  }
+  byId("newArticle").onclick = () => open();
   function close() {
     if (!waiting && (!dirty || confirm("Удалить черновик статьи и закрыть форму?"))) reset();
   }
@@ -159,7 +214,7 @@ const articleEditor = (() => {
       const doc = view.contentDocument;
       doc.addEventListener("click", event => {
         event.preventDefault();
-        if (view === articleFrame && event.target.closest(".article-cta") && !waiting) {
+        if (!editRoute && view === articleFrame && event.target.closest(".article-cta") && !waiting) {
           showReview(false);
           byId("post-bannerTitle").focus({ preventScroll: true });
           byId("articleBanner").scrollIntoView({ block: "center" });
@@ -186,7 +241,7 @@ const articleEditor = (() => {
     event.preventDefault();
     if (waiting || !review.hidden) return;
     previewBanner = event.submitter === byId("previewBanner");
-    draft = Object.fromEntries(new FormData(form));
+    draft = editRoute ? { editRoute, format: "html", body: body.value } : Object.fromEntries(new FormData(form));
     for (const key of Object.keys(draft)) {
       draft[key] = draft[key].trim();
       if (key !== "body") draft[key] = draft[key].replace(/\s+/g, " ");
@@ -197,14 +252,20 @@ const articleEditor = (() => {
       const result = await request("article-preview", { version, article: draft });
       busy(false);
       showReview(true);
+      if (editRoute && draft.body === originalBody) {
+        byId("publishArticle").disabled = true;
+        articleStatus.textContent = "Текст статьи не изменён.";
+        articleStatus.hidden = false;
+      }
       articleFrame.srcdoc = result.html;
+      byId("returnToArticle").focus();
+      if (editRoute) return;
       blogFrame.srcdoc = result.blog;
       cardFrame.srcdoc = '<!doctype html><html lang="ru"><head><link rel="stylesheet" href="/variables.css">' +
         '<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/blog.css">' +
         '<style>body{margin:0;padding:4px;min-height:0;background:transparent;display:block}.article-card{height:auto}</style>' +
         '</head><body class="theme-light">' + result.card + '</body></html>';
       byId("reviewDetails").textContent = category.selectedOptions[0].text + " · /blog/" + draft.slug;
-      byId("returnToArticle").focus();
     } catch (err) {
       busy(false, err.message);
     }
@@ -212,5 +273,5 @@ const articleEditor = (() => {
   byId("publishArticle").onclick = () => {
     if (draft && !waiting && !review.hidden) save(false, draft);
   };
-  return { configure, busy, reset, get dirty() { return dirty; } };
+  return { configure, busy, reset, open, get dirty() { return dirty; } };
 })();

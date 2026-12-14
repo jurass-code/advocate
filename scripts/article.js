@@ -2,6 +2,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 const pug = require("pug");
 const { digest, literal, quoted } = require("./editor-source");
+const { htmlBody } = require("./article-html");
 
 const root = path.resolve(__dirname, "..");
 const site = "https://advocate-letyagina.ru";
@@ -21,7 +22,11 @@ const categories = {
 };
 
 function validate(data) {
-  const limits = { title: 200, slug: 100, seoTitle: 160, description: 350, keywords: 500,
+  const editing = data?.editRoute !== undefined;
+  if (editing ? data.format !== "html" : ![undefined, "html", "text"].includes(data?.format)) {
+    return "Выберите формат статьи.";
+  }
+  const limits = editing ? { body: 60000 } : { title: 200, slug: 100, seoTitle: 160, description: 350, keywords: 500,
     date: 10, category: 16, body: 60000 };
   if (data?.excerpt !== undefined) limits.excerpt = 350;
   for (const [key, field] of Object.entries(bannerFields)) {
@@ -34,14 +39,17 @@ function validate(data) {
       return "Заполните поля статьи и проверьте длину текста.";
     }
   }
+  if (data.format === "html") {
+    if (data.body.split("\n").length > 3000) return "Допустимо до 3 000 строк HTML.";
+  } else if (data.body.split("\n").length > 1000 || data.body.split("\n").some(line => line.length > 16000)) {
+    return "Разделите длинный текст на абзацы до 16 000 символов. Допустимо до 1 000 строк.";
+  }
+  if (editing) return;
   if (!Object.hasOwn(categories, data.category)) return "Выберите раздел блога.";
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(data.slug)) return "Для адреса используйте латинские буквы, цифры и дефисы.";
   const date = new Date(data.date);
   if (!/^\d{4}-\d\d-\d\d$/.test(data.date) || !Number.isFinite(+date) || date.toISOString().slice(0, 10) !== data.date) {
     return "Проверьте дату публикации.";
-  }
-  if (data.body.split("\n").length > 1000 || data.body.split("\n").some(line => line.length > 16000)) {
-    return "Разделите длинный текст на абзацы до 16 000 символов. Допустимо до 1 000 строк.";
   }
 }
 
@@ -78,9 +86,32 @@ function relatedArticles(pages, section, title) {
                 | ${literal(item.reading || "Читать статью")}`).join("\n");
 }
 
+function editArticle(route, pages, body) {
+  const page = typeof route === "string" && route.startsWith("/blog/") && pages[route];
+  if (!page?.headline) return { error: "Статья не найдена.", status: 404 };
+  const source = fs.readFileSync(path.join(root, page.file), "utf8");
+  if (digest(source) !== page.sourceHash) return { error: "Статья уже изменилась. Пересоберите сайт.", status: 409 };
+  const start = source.match(/^([ ]*)(?:div)?\.article-body\r?\n/m);
+  const banner = source.match(/^([ ]*)(?:div)?\.article-cta\r?\n/m);
+  if (!start || !banner || banner.index <= start.index || banner[1] !== start[1] + "  ") {
+    return { error: "Не удалось определить границы текста статьи в шаблоне.", status: 409 };
+  }
+  const markup = htmlBody(body, banner[1]);
+  const template = source.slice(0, start.index + start[0].length) + markup.pug + "\n" + source.slice(banner.index);
+  return { editing: true, route, file: page.file, template, title: page.title };
+}
+
 function prepareArticle(data, pages) {
   const error = validate(data);
   if (error) return { error, status: 400 };
+  let markup;
+  try {
+    if (data.editRoute !== undefined) return editArticle(data.editRoute, pages, data.body);
+    if (data.format === "html") markup = htmlBody(data.body);
+  } catch (err) {
+    if (err.code) throw err;
+    return { error: err.message, status: 400 };
+  }
   const route = "/blog/" + data.slug;
   const file = "templates" + route + ".pug";
   if (pages[route] || fs.existsSync(path.join(root, file))) {
@@ -101,7 +132,7 @@ function prepareArticle(data, pages) {
   const dateLabel = new Date(date).toLocaleDateString("ru-RU", {
     timeZone: "UTC", day: "numeric", month: "long", year: "numeric"
   }).replace(/\s*г\.$/, "");
-  const minutes = Math.max(1, Math.round(body.trim().split(/\s+/).length / 250));
+  const minutes = Math.max(1, Math.round((markup?.content || body).trim().split(/\s+/).length / 250));
   const schema = {
     "@context": "https://schema.org", "@type": "Article", "@id": url + "#article",
     headline: title, description, keywords, image, datePublished: date, dateModified: date,
@@ -202,7 +233,7 @@ block content
             i.far.fa-clock
             | ${minutes} мин чтения
       .article-body
-${paragraphs(body)}
+${markup?.pug || paragraphs(body)}
         .article-cta
           h3
             | ${literal(data.bannerTitle ?? bannerFields.bannerTitle.value)}
@@ -223,6 +254,7 @@ function renderPreview(article) {
   const html = pug.render(article.template, {
     filename: path.join(root, article.file), activePage: "blog", basePath: "/"
   });
+  if (article.editing) return { html, blog: "", card: "" };
   const blog = pug.render(article.listing, {
     filename: path.join(root, "templates/pages/blog.pug"), activePage: "blog", basePath: "/"
   });

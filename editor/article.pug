@@ -23,17 +23,25 @@ dialog#articleDialog(aria-labelledby="articleHeading")
             div
               label(for="postDate") Дата публикации
               input#postDate(type="date" name="date" required)
-          label(for="postBody") Текст статьи
-          .article-tools(role="group" aria-label="Формат выбранных строк")
-            button(type="button" data-prefix="##" title="Подзаголовок второго уровня") H2
-            button(type="button" data-prefix="###" title="Подзаголовок третьего уровня") H3
-            button(type="button" data-prefix="-") Список
-            button(type="button" data-prefix=">") Важно
-            button(type="button" data-prefix="") Абзац
-          textarea#postBody(name="body" rows="15" maxlength="60000" placeholder="Вставьте текст. Каждая новая строка станет отдельным абзацем." required aria-describedby="postHelp")
-          .article-info
-            small#postHelp Выделите строки и выберите формат на панели.
-            small#readTime
+          #bodyEditor
+            .body-format
+              label(for="postBody") Содержание статьи
+              select#postFormat(name="format" aria-label="Формат содержимого")
+                option(value="text") Текст
+                option(value="html") HTML
+            #textTools.article-tools(role="group" aria-label="Формат выбранных строк")
+              button(type="button" data-prefix="##" title="Подзаголовок второго уровня") H2
+              button(type="button" data-prefix="###" title="Подзаголовок третьего уровня") H3
+              button(type="button" data-prefix="-") Список
+              button(type="button" data-prefix=">") Важно
+              button(type="button" data-prefix="") Абзац
+            #htmlTools.article-tools(role="group" aria-label="Разметка HTML" hidden)
+              each caption, tag in {p: "Абзац", h2: "H2", h3: "H3", strong: "Жирный", em: "Курсив", ul: "Список", blockquote: "Цитата", a: "Ссылка"}
+                button(type="button" data-tag=tag)= caption
+            textarea#postBody(name="body" rows="15" maxlength="60000" placeholder="Вставьте текст. Каждая новая строка станет отдельным абзацем." required aria-describedby="postHelp")
+            .article-info
+              small#postHelp Выделите строки и выберите формат на панели.
+              small#readTime
           label(for="postExcerpt") Анонс в блоге
           textarea#postExcerpt(name="excerpt" rows="3" maxlength="350" aria-describedby="excerptHelp" required)
           small#excerptHelp По умолчанию берётся описание для поиска. Здесь можно написать отдельный текст для карточки.
