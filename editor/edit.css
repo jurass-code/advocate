@@ -125,6 +125,13 @@ html:has([data-field]) :is(.reviews-nav,.contact-sidebar,.scroll-top-btn) { disp
 }
 #articleHeading { margin: 0 auto 0 0; }
 #articleStatus { margin: 0; padding: 8px 4%; color: var(--text-white); background: var(--text-secondary); }
+#previewViews {
+  display: flex; justify-content: center; gap: 6px; padding: 6px;
+  background: var(--bg-card); border-bottom: 1px solid var(--border-color);
+}
+#previewViews button { min-height: 40px; padding: 6px 16px; border-color: transparent; }
+#previewViews button[aria-pressed="true"] { color: var(--link-hover); border-color: var(--border-gold); }
+#blogFrame { flex: 1; min-height: 0; width: 100%; border: 0; }
 #articleWorkspace {
   flex: 1; overflow: auto; display: grid; align-content: start;
   grid-template-columns: minmax(0, 1fr) clamp(340px, 32%, 460px);
@@ -155,7 +162,7 @@ html:has([data-field]) :is(.reviews-nav,.contact-sidebar,.scroll-top-btn) { disp
 #readTime { white-space: nowrap; }
 #searchPreview { overflow-wrap: anywhere; align-self: start; }
 #searchTitle { display: block; margin-top: 6px; color: var(--link-hover); font-size: 1.12rem; }
-#articleFrame { width: 100%; height: calc(100dvh - 112px); min-height: 400px; }
+#articleFrame { width: 100%; height: calc(100dvh - 165px); min-height: 400px; }
 #cardFrame { width: 100%; border: 0; display: block; margin-top: 12px; }
 #articleWorkspace:has(#articleReview:not([hidden])) { grid-template-rows: auto 1fr; }
 @media(max-width: 900px) {

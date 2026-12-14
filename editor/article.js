@@ -4,7 +4,9 @@ const articleEditor = (() => {
   const body = byId("postBody"), title = byId("postTitle"), category = byId("postCategory");
   const slug = byId("postSlug"), seoTitle = byId("postSeoTitle"), description = byId("postDescription");
   const keywords = byId("postKeywords"), review = byId("articleReview"), articleStatus = byId("articleStatus");
-  const defaults = new Set([slug, seoTitle, description, keywords, category]);
+  const excerpt = byId("postExcerpt"), workspace = byId("articleWorkspace"), blogFrame = byId("blogFrame");
+  const viewArticle = byId("viewArticle"), viewBlog = byId("viewBlog");
+  const defaults = new Set([slug, seoTitle, description, excerpt, keywords, category]);
   const manual = new Set();
   let draft, dirty = false, waiting = false, scroll = 0;
 
@@ -41,6 +43,7 @@ const articleEditor = (() => {
     suggest(slug, address(heading));
     suggest(seoTitle, heading ? (heading.length <= 53 ? heading + " — Юлия Летягина" : shorten(heading, 70)) : "");
     suggest(description, shorten(content, 160));
+    suggest(excerpt, description.value);
     const tag = category.selectedOptions[0].text;
     const subheads = Array.from(body.value.matchAll(/^###?[ \t]+(.+)$/gm), m => m[1].trim()).slice(0, 3);
     suggest(keywords, [heading, ...subheads, tag, "адвокат", "Санкт-Петербург", "Юлия Летягина"]
@@ -91,11 +94,32 @@ const articleEditor = (() => {
     fields.disabled = value;
     for (const button of form.querySelectorAll(".article-bar button")) button.disabled = value;
   }
+  function revealSection() {
+    if (blogFrame.hidden || !draft) return;
+    const doc = blogFrame.contentDocument;
+    const card = doc.querySelector('.article-card[href="/blog/' + CSS.escape(draft.slug) + '"]');
+    const section = card?.closest(".blog-section");
+    if (section) {
+      const win = doc.defaultView;
+      win.scrollTo({ top: win.scrollY + section.getBoundingClientRect().top - 18, behavior: "instant" });
+    }
+  }
+  function showBlog(on) {
+    workspace.hidden = on;
+    blogFrame.hidden = !on;
+    viewArticle.setAttribute("aria-pressed", String(!on));
+    viewBlog.setAttribute("aria-pressed", String(on));
+    if (on) requestAnimationFrame(revealSection);
+  }
+  viewArticle.onclick = () => showBlog(false);
+  viewBlog.onclick = () => showBlog(true);
   function showReview(on) {
+    showBlog(false);
+    byId("previewViews").hidden = !on;
     byId("articleHeading").textContent = on ? "Предпросмотр" : "Новая статья";
     byId("previewArticle").hidden = fields.hidden = on;
     byId("returnToArticle").hidden = byId("publishArticle").hidden = review.hidden = !on;
-    byId("articleWorkspace").scrollTop = on ? 0 : scroll;
+    workspace.scrollTop = on ? 0 : scroll;
   }
   function reset() {
     dialog.close();
@@ -107,6 +131,7 @@ const articleEditor = (() => {
     showReview(false);
     byId("articleFrame").removeAttribute("srcdoc");
     byId("cardFrame").removeAttribute("srcdoc");
+    blogFrame.removeAttribute("srcdoc");
   }
   byId("newArticle").onclick = () => {
     if (changes.size || !retry.hidden) {
@@ -128,10 +153,20 @@ const articleEditor = (() => {
     byId("previewArticle").focus();
   };
   const cardFrame = byId("cardFrame"), articleFrame = byId("articleFrame");
-  for (const view of [articleFrame, cardFrame]) {
+  for (const view of [articleFrame, cardFrame, blogFrame]) {
     view.onload = () => {
       const doc = view.contentDocument;
-      doc.addEventListener("click", event => event.preventDefault());
+      doc.addEventListener("click", event => {
+        event.preventDefault();
+        const href = event.target.closest("a")?.getAttribute("href");
+        if (href === "/blog") viewBlog.click();
+        if (draft && href === "/blog/" + draft.slug) {
+          viewArticle.click();
+          workspace.scrollTop = 0;
+          articleFrame.contentWindow.scrollTo({ top: 0, behavior: "instant" });
+        }
+      });
+      if (view === blogFrame) revealSection();
       if (view === cardFrame && doc.body) {
         new ResizeObserver(() => { view.style.height = doc.body.offsetHeight + 2 + "px"; }).observe(doc.body);
       }
@@ -145,13 +180,14 @@ const articleEditor = (() => {
       draft[key] = draft[key].trim();
       if (key !== "body") draft[key] = draft[key].replace(/\s+/g, " ");
     }
-    scroll = byId("articleWorkspace").scrollTop;
+    scroll = workspace.scrollTop;
     busy(true, "Готовлю предпросмотр…");
     try {
       const result = await request("article-preview", { version, article: draft });
       busy(false);
       showReview(true);
       articleFrame.srcdoc = result.html;
+      blogFrame.srcdoc = result.blog;
       cardFrame.srcdoc = '<!doctype html><html lang="ru"><head><link rel="stylesheet" href="/variables.css">' +
         '<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/blog.css">' +
         '<style>body{margin:0;padding:4px;min-height:0;background:transparent;display:block}.article-card{height:auto}</style>' +

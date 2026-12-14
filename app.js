@@ -191,8 +191,8 @@ function createApp(root) {
         const article = prepareArticle(body.article, pages);
         if (article.error) return fail(article.status, article.error);
         try {
-          const { html, card } = renderPreview(article);
-          return json(200, { html: withoutScripts(html), card });
+          const { html, blog, card } = renderPreview(article);
+          return json(200, { html: withoutScripts(html), blog: withoutScripts(blog), card });
         } catch {
           return fail(500, "Не удалось собрать предпросмотр. Проверьте текст и шаблон статьи.");
         }

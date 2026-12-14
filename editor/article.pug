@@ -7,6 +7,10 @@ dialog#articleDialog(aria-labelledby="articleHeading")
       button#previewArticle.primary(type="submit") Предпросмотр
       button#publishArticle.primary(type="button" hidden) Опубликовать статью
     p#articleStatus(role="status" hidden)
+    #previewViews(role="group" aria-label="Предпросмотр страницы" hidden)
+      button#viewArticle(type="button" aria-pressed="true" aria-controls="articleWorkspace") Статья
+      button#viewBlog(type="button" aria-pressed="false" aria-controls="blogFrame") Страница блога
+    iframe#blogFrame(title="Блог с новой статьёй" sandbox="allow-same-origin" hidden)
     #articleWorkspace
       fieldset#articleFields
         .article-sheet
@@ -30,6 +34,9 @@ dialog#articleDialog(aria-labelledby="articleHeading")
           .article-info
             small#postHelp Выделите строки и выберите формат на панели.
             small#readTime
+          label(for="postExcerpt") Анонс в блоге
+          textarea#postExcerpt(name="excerpt" rows="3" maxlength="350" aria-describedby="excerptHelp" required)
+          small#excerptHelp По умолчанию берётся описание для поиска. Здесь можно написать отдельный текст для карточки.
         .article-sheet
           h3 Поиск и SEO
           p Поля заполняются автоматически. Их можно изменить.
@@ -41,7 +48,7 @@ dialog#articleDialog(aria-labelledby="articleHeading")
           label(for="postSeoTitle") Заголовок в поиске
           textarea#postSeoTitle(name="seoTitle" rows="2" maxlength="160" required)
           small#titleCount
-          label(for="postDescription") Описание для поиска и карточки
+          label(for="postDescription") Описание для поиска
           textarea#postDescription(name="description" maxlength="350" rows="4" required)
           small#descriptionCount
           label(for="postKeywords") Ключевые фразы

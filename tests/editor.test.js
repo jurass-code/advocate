@@ -19,10 +19,12 @@ const draft = {
 test("Статья и карточка относятся к одному разделу, текст остаётся текстом", () => {
   for (const [category, { icon, label, tag }] of Object.entries(categories)) {
     const prepared = prepareArticle({ ...draft, category }, pages);
-    const { html, card } = renderPreview(prepared);
+    const { html, card, blog } = renderPreview(prepared);
     assert.ok(prepared.listing.split("i.fas.fa-" + icon + "\n")[1].split(".blog-grid\n")[1]
       .startsWith('        a.article-card(href="/blog/novaya-statya")'));
     assert.ok(card.includes('class="article-tag">' + (tag || label)));
+    assert.ok(blog.includes('<div class="blog-grid">' + card));
+    assert.ok(card.includes('Пример с кавычками "текст" и знаком &amp;'));
     assert.ok(html.includes('property="article:section" content="' + (tag || label) + '"'));
     assert.deepEqual([...html.matchAll(/property="article:tag" content="([^"]+)"/g)].map(m => m[1]), ["пример", "тест"]);
     const schema = JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
@@ -180,9 +182,18 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.match(preview.html, /<title>Заголовок для поиска<\/title>/);
   assert.ok(!preview.html.includes("<script"));
   assert.match(preview.card, /14 декабря 2026/);
+  assert.ok(preview.blog.includes(preview.card));
+  assert.ok(!preview.blog.includes("<script"));
+  const withExcerpt = { ...draft, excerpt: "Отдельный анонс для блога" };
+  const blogPreview = await (await articleRequest("article-preview", withExcerpt)).json();
+  assert.ok(blogPreview.card.includes(withExcerpt.excerpt));
+  assert.ok(blogPreview.blog.includes(blogPreview.card));
+  assert.ok(!blogPreview.html.includes(withExcerpt.excerpt));
+  assert.ok(!pages["/blog"].html.includes(withExcerpt.excerpt));
   assert.equal((await get("/blog/novaya-statya")).status, 404);
   assert.equal(git("status", "--porcelain"), "");
-  for (const invalid of [{ slug: "../blog" }, { category: "bad" }, { date: "2026-02-30" }, { body: "" }]) {
+  for (const invalid of [{ slug: "../blog" }, { category: "bad" }, { date: "2026-02-30" }, { body: "" },
+    { excerpt: "а".repeat(351) }, { excerpt: "Первая\nВторая" }]) {
     assert.equal((await articleRequest("publish", { ...draft, ...invalid })).status, 400);
   }
   assert.equal((await articleRequest("article-preview", { ...draft, slug: article.slice(6) })).status, 409);
@@ -286,8 +297,9 @@ test("Вход, публикация, перезапуск и выход", { tim
   assert.equal((await get("/new.css")).status, 200);
   assert.equal(git("status", "--porcelain"), "");
   const latest = async () => (await (await get("/edit/pages")).json()).version;
-  const created = await (await post("publish", { version: await latest(), article: draft })).json();
+  const created = await (await post("publish", { version: await latest(), article: withExcerpt })).json();
   assert.equal(created.pushed, true, JSON.stringify(created));
+  assert.ok((await (await get("/blog")).text()).includes(withExcerpt.excerpt));
   assert.equal(git("--git-dir=" + remote, "rev-parse", "main"), created.commit);
   assert.deepEqual(git("diff", "--name-only", "HEAD~", "HEAD").split("\n"),
     ["public/sitemap.xml", "templates/blog/novaya-statya.pug", "templates/pages/blog.pug"]);

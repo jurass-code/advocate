@@ -18,6 +18,7 @@ const categories = {
 function validate(data) {
   const limits = { title: 200, slug: 100, seoTitle: 160, description: 350, keywords: 500,
     date: 10, category: 16, body: 60000 };
+  if (data?.excerpt !== undefined) limits.excerpt = 350;
   for (const [key, max] of Object.entries(limits)) {
     const value = data?.[key];
     if (typeof value !== "string" || value.length > max || !/[\p{L}\p{N}]/u.test(value) ||
@@ -109,7 +110,7 @@ function prepareArticle(data, pages) {
   .article-card-title
     | ${literal(title)}
   .article-card-excerpt
-    | ${literal(description)}
+    | ${literal(data.excerpt ?? description)}
   .article-card-footer
     span.article-read-time
       i.far.fa-clock
@@ -212,7 +213,10 @@ function renderPreview(article) {
   const html = pug.render(article.template, {
     filename: path.join(root, article.file), activePage: "blog", basePath: "/"
   });
-  return { html, card: pug.render(article.card) };
+  const blog = pug.render(article.listing, {
+    filename: path.join(root, "templates/pages/blog.pug"), activePage: "blog", basePath: "/"
+  });
+  return { html, blog, card: pug.render(article.card) };
 }
 
 module.exports = { categories, prepareArticle, renderPreview };
