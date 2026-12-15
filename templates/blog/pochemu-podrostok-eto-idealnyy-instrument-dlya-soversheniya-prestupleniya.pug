@@ -1,0 +1,171 @@
+extends ../base.pug
+
+block head_meta
+  meta(charset="UTF-8")
+  meta(name="viewport" content="width=device-width, initial-scale=1.0")
+  title= "Почему подросток это идеальный «инструмент» для совершения…"
+  meta(name="description" content="В своей практике я часто вижу одну и ту же схему: за спиной несовершеннолетнего стоит взрослый «кукловод». Или как принято говорить — куратор. Почему вербуют…")
+  meta(name="keywords" content="Почему подросток это идеальный «инструмент» для совершения преступления?, Уголовное право, адвокат, Санкт-Петербург, Юлия Летягина")
+  meta(name="author" content="Юлия Летягина")
+  meta(name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1")
+  link(rel="canonical" href="https://advocate-letyagina.ru/blog/pochemu-podrostok-eto-idealnyy-instrument-dlya-soversheniya-prestupleniya")
+  meta(property="og:title" content="Почему подросток это идеальный «инструмент» для совершения преступления?")
+  meta(property="og:description" content="В своей практике я часто вижу одну и ту же схему: за спиной несовершеннолетнего стоит взрослый «кукловод». Или как принято говорить — куратор. Почему вербуют…")
+  meta(property="og:type" content="article")
+  meta(property="og:url" content="https://advocate-letyagina.ru/blog/pochemu-podrostok-eto-idealnyy-instrument-dlya-soversheniya-prestupleniya")
+  meta(property="og:image" content="https://advocate-letyagina.ru/photo.jpg")
+  meta(property="og:image:alt" content="Адвокат Юлия Летягина")
+  meta(property="og:locale" content="ru_RU")
+  meta(property="og:site_name" content="Адвокат Юлия Летягина")
+  meta(property="article:published_time" content="2026-12-15")
+  meta(property="article:author" content="Юлия Летягина")
+  meta(property="article:section" content="Уголовное право")
+  meta(property="article:tag" content="Почему подросток это идеальный «инструмент» для совершения преступления?")
+  meta(property="article:tag" content="Уголовное право")
+  meta(property="article:tag" content="адвокат")
+  meta(property="article:tag" content="Санкт-Петербург")
+  meta(property="article:tag" content="Юлия Летягина")
+  meta(name="twitter:card" content="summary_large_image")
+  meta(name="twitter:title" content="Почему подросток это идеальный «инструмент» для совершения преступления?")
+  meta(name="twitter:description" content="В своей практике я часто вижу одну и ту же схему: за спиной несовершеннолетнего стоит взрослый «кукловод». Или как принято говорить — куратор. Почему вербуют…")
+  meta(name="twitter:image" content="https://advocate-letyagina.ru/photo.jpg")
+
+block extra_css
+  link(rel="stylesheet" href="../blog.css")
+
+block jsonld
+  script(type="application/ld+json").
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": "https://advocate-letyagina.ru/blog/pochemu-podrostok-eto-idealnyy-instrument-dlya-soversheniya-prestupleniya\u0023article",
+      "headline": "Почему подросток это идеальный «инструмент» для совершения преступления?",
+      "description": "В своей практике я часто вижу одну и ту же схему: за спиной несовершеннолетнего стоит взрослый «кукловод». Или как принято говорить — куратор. Почему вербуют…",
+      "keywords": "Почему подросток это идеальный «инструмент» для совершения преступления?, Уголовное право, адвокат, Санкт-Петербург, Юлия Летягина",
+      "image": "https://advocate-letyagina.ru/photo.jpg",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": {
+        "@type": "Person",
+        "@id": "https://advocate-letyagina.ru/\u0023person",
+        "name": "Юлия Андреевна Летягина"
+      },
+      "publisher": {
+        "@id": "https://advocate-letyagina.ru/\u0023organization"
+      },
+      "isPartOf": {
+        "@id": "https://advocate-letyagina.ru/blog\u0023blog"
+      },
+      "url": "https://advocate-letyagina.ru/blog/pochemu-podrostok-eto-idealnyy-instrument-dlya-soversheniya-prestupleniya",
+      "inLanguage": "ru-RU",
+      "articleSection": "Уголовное право",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная",
+            "item": "https://advocate-letyagina.ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Блог",
+            "item": "https://advocate-letyagina.ru/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Почему подросток это идеальный «инструмент» для совершения преступления?",
+            "item": "https://advocate-letyagina.ru/blog/pochemu-podrostok-eto-idealnyy-instrument-dlya-soversheniya-prestupleniya"
+          }
+        ]
+      }
+    }
+
+block content
+  .card
+    nav(aria-label="Навигация")
+      ol.breadcrumb
+        li
+          a.breadcrumb-link(href="/")
+            i.fas.fa-home
+            | Главная
+        li.breadcrumb-sep
+          i.fas.fa-chevron-right
+        li
+          a.breadcrumb-link(href="/blog") Блог
+        li.breadcrumb-sep
+          i.fas.fa-chevron-right
+        li.breadcrumb-current
+          | Почему подросток это идеальный «инструмент» для совершения преступления?
+    a.back-link(href="/blog")
+      i.fas.fa-arrow-left
+      | Вернуться в блог
+    .article-page
+      .article-header
+        .article-header-meta
+          span.article-tag Уголовное право
+        h1
+          | Почему подросток это идеальный «инструмент» для совершения преступления?
+        .article-header-info
+          span.article-author
+            i.fas.fa-user-tie
+            | Юлия Летягина, адвокат
+          span.article-meta-item
+            i.far.fa-calendar
+            | 15 декабря 2026
+          span.article-meta-item
+            i.far.fa-clock
+            | 1 мин чтения
+      .article-body
+        p
+          | В своей практике я часто вижу одну и ту же схему: за спиной несовершеннолетнего стоит взрослый «кукловод». Или как принято говорить — куратор. Почему вербуют именно подростков и почему они действуют группами? Давайте разбираться.
+        p
+          | 1. Почему вербуют подростков?
+        p
+          | — возрастная уязвимость. Подросток ищет самоутверждение и легкие деньги. Вербовщики играют на желании «быть крутым» и принадлежать к «элите».
+        p
+          | — юридическая иллюзия. Многие искренне верят в миф о полной неприкосновенности до 18 лет. Это ложь. Ответственность наступает с 16 лет, по некоторым составам уже с 14.
+        p
+          | — подростка легко заменить, он не задает лишних вопросов и боится взрослых «наставников».
+        p
+          | 2. Почему преступления совершаются в группе? Почти каждый состав преступления всегда с группой лиц.
+        p
+          | — психология толпы. В группе снижается чувство личной ответственности («мы же вместе») и отключается страх. Подростку проще переступить черту, когда рядом сверстники.
+        p
+          | — стадный инстинкт. Страх изгнания из социальной группы сильнее страха наказания.
+        p
+          | — распределение ролей. Кто-то «на шухере», кто-то «на стреме». В итоге крайним оказывается тот, кто просто стоял рядом.
+        p
+          | Самое парадоксальное это то, что преступления совершают подростки из вполне благополучных семей.
+        p
+          | Зачастую даже взрослый родитель думает что его ребенок в данном случае жертва, а не соучастник преступления.
+        p
+          | Совет родителям: контролируйте круг общения и финансовые всплески ребенка. Если ваш подросток оказался в такой ситуации — не ждите, звоните адвокату. Промедление здесь стоит реальных сроков.
+        .article-cta
+          h3
+            | Нужна помощь адвоката?
+          p
+            | Обсудите свою ситуацию с адвокатом по уголовным делам
+          button.booking-button.open-modal-btn
+            i.fas.fa-calendar-check
+            | Получить консультацию
+      .related-articles
+        .related-articles-title Читайте также
+        .related-list
+          a.related-item(href="/blog/advokat-do-vozbuzhdeniya-ugolovnogo-dela")
+            i.fas.fa-file-alt
+            .related-item-text
+              .related-item-title
+                | Почему необходимо обращаться к адвокату до возбуждения уголовного дела?
+              .related-item-tag
+                | 5 минут чтения
+          a.related-item(href="/blog/chto-delat-kogda-propal-chelovek")
+            i.fas.fa-file-alt
+            .related-item-text
+              .related-item-title
+                | Что делать, когда пропал человек? И почему все говорят ждать трое суток?
+              .related-item-tag
+                | 2 минуты чтения
