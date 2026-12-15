@@ -1,0 +1,169 @@
+extends ../base.pug
+
+block head_meta
+  meta(charset="UTF-8")
+  meta(name="viewport" content="width=device-width, initial-scale=1.0")
+  title Соседи сверлят днём и ночью. Как это остановить? — Юлия Летягина
+  meta(name="description" content="Прежде всего отмечу, что единого закона о тишине нет. Уровень шума регулируют ФЗ №52-ФЗ и санитарные нормы. Допустимым уровнем шума в квартире в дневное время…")
+  meta(name="keywords" content="Соседи сверлят днём и ночью. Как это остановить?, Административные дела, адвокат, Санкт-Петербург, Юлия Летягина")
+  meta(name="author" content="Юлия Летягина")
+  meta(name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1")
+  link(rel="canonical" href="https://advocate-letyagina.ru/blog/sosedi-sverlyat-dnyom-i-nochyu-kak-eto-ostanovit")
+  meta(property="og:title" content="Соседи сверлят днём и ночью. Как это остановить?")
+  meta(property="og:description" content="Прежде всего отмечу, что единого закона о тишине нет. Уровень шума регулируют ФЗ №52-ФЗ и санитарные нормы. Допустимым уровнем шума в квартире в дневное время…")
+  meta(property="og:type" content="article")
+  meta(property="og:url" content="https://advocate-letyagina.ru/blog/sosedi-sverlyat-dnyom-i-nochyu-kak-eto-ostanovit")
+  meta(property="og:image" content="https://advocate-letyagina.ru/photo.jpg")
+  meta(property="og:image:alt" content="Адвокат Юлия Летягина")
+  meta(property="og:locale" content="ru_RU")
+  meta(property="og:site_name" content="Адвокат Юлия Летягина")
+  meta(property="article:published_time" content="2026-12-15")
+  meta(property="article:author" content="Юлия Летягина")
+  meta(property="article:section" content="КоАП")
+  meta(property="article:tag" content="Соседи сверлят днём и ночью. Как это остановить?")
+  meta(property="article:tag" content="Административные дела")
+  meta(property="article:tag" content="адвокат")
+  meta(property="article:tag" content="Санкт-Петербург")
+  meta(property="article:tag" content="Юлия Летягина")
+  meta(name="twitter:card" content="summary_large_image")
+  meta(name="twitter:title" content="Соседи сверлят днём и ночью. Как это остановить?")
+  meta(name="twitter:description" content="Прежде всего отмечу, что единого закона о тишине нет. Уровень шума регулируют ФЗ №52-ФЗ и санитарные нормы. Допустимым уровнем шума в квартире в дневное время…")
+  meta(name="twitter:image" content="https://advocate-letyagina.ru/photo.jpg")
+
+block extra_css
+  link(rel="stylesheet" href="../blog.css")
+
+block jsonld
+  script(type="application/ld+json").
+    {
+      "@context": "https://schema.org",
+      "@type": "Article",
+      "@id": "https://advocate-letyagina.ru/blog/sosedi-sverlyat-dnyom-i-nochyu-kak-eto-ostanovit\u0023article",
+      "headline": "Соседи сверлят днём и ночью. Как это остановить?",
+      "description": "Прежде всего отмечу, что единого закона о тишине нет. Уровень шума регулируют ФЗ №52-ФЗ и санитарные нормы. Допустимым уровнем шума в квартире в дневное время…",
+      "keywords": "Соседи сверлят днём и ночью. Как это остановить?, Административные дела, адвокат, Санкт-Петербург, Юлия Летягина",
+      "image": "https://advocate-letyagina.ru/photo.jpg",
+      "datePublished": "2026-12-15",
+      "dateModified": "2026-12-15",
+      "author": {
+        "@type": "Person",
+        "@id": "https://advocate-letyagina.ru/\u0023person",
+        "name": "Юлия Андреевна Летягина"
+      },
+      "publisher": {
+        "@id": "https://advocate-letyagina.ru/\u0023organization"
+      },
+      "isPartOf": {
+        "@id": "https://advocate-letyagina.ru/blog\u0023blog"
+      },
+      "url": "https://advocate-letyagina.ru/blog/sosedi-sverlyat-dnyom-i-nochyu-kak-eto-ostanovit",
+      "inLanguage": "ru-RU",
+      "articleSection": "КоАП",
+      "breadcrumb": {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Главная",
+            "item": "https://advocate-letyagina.ru/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Блог",
+            "item": "https://advocate-letyagina.ru/blog"
+          },
+          {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Соседи сверлят днём и ночью. Как это остановить?",
+            "item": "https://advocate-letyagina.ru/blog/sosedi-sverlyat-dnyom-i-nochyu-kak-eto-ostanovit"
+          }
+        ]
+      }
+    }
+
+block content
+  .card
+    nav(aria-label="Навигация")
+      ol.breadcrumb
+        li
+          a.breadcrumb-link(href="/")
+            i.fas.fa-home
+            | Главная
+        li.breadcrumb-sep
+          i.fas.fa-chevron-right
+        li
+          a.breadcrumb-link(href="/blog") Блог
+        li.breadcrumb-sep
+          i.fas.fa-chevron-right
+        li.breadcrumb-current
+          | Соседи сверлят днём и ночью. Как это остановить?
+    a.back-link(href="/blog")
+      i.fas.fa-arrow-left
+      | Вернуться в блог
+    .article-page
+      .article-header
+        .article-header-meta
+          span.article-tag КоАП
+        h1
+          | Соседи сверлят днём и ночью. Как это остановить?
+        .article-header-info
+          span.article-author
+            i.fas.fa-user-tie
+            | Юлия Летягина, адвокат
+          span.article-meta-item
+            i.far.fa-calendar
+            | 15 декабря 2026
+          span.article-meta-item
+            i.far.fa-clock
+            | 2 мин чтения
+      .article-body
+        p
+          | Прежде всего отмечу, что единого закона о тишине нет. Уровень шума регулируют ФЗ №52-ФЗ и санитарные нормы.
+        p
+          | Допустимым уровнем шума в квартире в дневное время считается уровень до 40 дБА, а в ночное время — до 30 дБА, а максимально допустимым — 55 дБА в дневное время и 45 дБА в ночное время (СанПиН 1.2.3685-21, утв. Постановлением Главного государственного санитарного врача РФ от 28.01.2021 N 2).
+        p
+          | Региональные власти имеют право расширить временные рамки и продлить режим тишины. Например, в Санкт-Петербурге в будни он установлен в период с 22 до 8 часов, в выходные — с 22 до 12. Днём предусмотрен тихий час с 13 до 15 часов.
+        p
+          | Кроме того, региональные законы более конкретизированы. Так, в Санкт-Петербурге в ночное время, в выходные и праздничные дни запрещено громко включать телевизор, двигать мебель, свистеть, стучать, петь (Закон Санкт-Петербурга от 31.05.2010 № 273-70 «Об административных правонарушениях в Санкт-Петербурге»).
+        p
+          | Итак, если вам не удалось договориться с шумным соседом — ниже план действий. Лучше, если все жалобы будут коллективными.
+        p
+          | 1. Письменная претензия нарушителю.#[br] Вручаем под подпись либо направляем письмом на адрес.
+        p
+          | 2. Обращение в УК или ТСЖ.#[br] Они не могут штрафовать, но проведут беседу и зафиксируют нарушение. Жалоба должна быть письменной и мотивированной.#[br] Кстати, в большинстве ЖК есть сотрудники частного охранного предприятия. Если шумят в неположенное время, самый быстрый вариант позвонить в УК и сообщить о нарушении. Охранник дойдёт до квартиры и разъяснит, что они нарушают закон, попросит прекратить противоправные действия.
+        p
+          | 3. Звоним 112 или участковому, сообщаем о нарушениях.#[br] Обязательно дайте письменные показания, расскажите в какие дни и в какое время шумят. Укажите как это влияет на ваше самочувствие.#[br] Контакты участкового можно найти на стенде в подъезде, на сайте УМВД или в отделе полиции. При бездействии полиции вы вправе подать жалобу в прокуратуру.
+        p
+          | 4. Можно также обратиться в территориальное Управление Роспотребнадзора по субъекту РФ. Удобнее направить электронное обращение. В жалобе укажите все известные факты нарушения покоя и тишины — и ночью, и днём. Попросите принять меры и привлечь виновное лицо к административной ответственности.
+        p
+          | КоАП РФ Статья 6.4. Нарушение санитарно-эпидемиологических требований к эксплуатации жилых помещений и общественных помещений, зданий, сооружений и транспорта#[br] Нарушение санитарно-эпидемиологических требований к эксплуатации жилых помещений и общественных помещений, зданий, сооружений и транспорта -#[br] влечет наложение административного штрафа на граждан в размере от пятисот до одной тысячи рублей; на должностных лиц - от одной тысячи до двух тысяч рублей; на лиц, осуществляющих предпринимательскую деятельность без образования юридического лица, - от одной тысячи до двух тысяч рублей или административное приостановление деятельности на срок до девяноста суток; на юридических лиц - от десяти тысяч до двадцати тысяч рублей или административное приостановление деятельности на срок до девяноста суток.
+        p
+          | Отдельно стоит учитывать, что в рамках проверки по жалобе могут быть выявлены и иные нарушения. Например, незаконная перепланировка или неправомерное нахождение иностранных лиц на территории РФ. Это расширяет предмет разбирательства и повышает вероятность привлечения соседей к ответственности, а значит и прекращения шума. Именно поэтому обжаловать нарушение целесообразно по всем доступным направлениям, а не ограничиваться одним обращением.
+        .article-cta
+          h3
+            | Нужна помощь адвоката?
+          p
+            | Обсудите свою ситуацию с адвокатом по гражданским делам
+          button.booking-button.open-modal-btn
+            i.fas.fa-calendar-check
+            | Получить консультацию
+      .related-articles
+        .related-articles-title Читайте также
+        .related-list
+          a.related-item(href="/blog/bolezni-prepyatstvuyushchie-administrativnomu-arestu")
+            i.fas.fa-file-alt
+            .related-item-text
+              .related-item-title
+                | Чихать на арест: какие заболевания препятствуют отбыванию административного ареста
+              .related-item-tag
+                | 4 минуты чтения
+          a.related-item(href="/blog/chto-delat-esli-na-vashe-avto-upalo-derevo-ili-opora-lep-vo-vremya-grozy")
+            i.fas.fa-file-alt
+            .related-item-text
+              .related-item-title
+                | Что делать, если на ваше авто упало дерево или опора ЛЭП во время грозы?
+              .related-item-tag
+                | 2 мин чтения
